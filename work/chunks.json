@@ -1,0 +1,2893 @@
+[
+ {
+  "start": 0.53,
+  "end": 2.21,
+  "text": "This t-shirt was",
+  "words": [
+   {
+    "word": " This",
+    "start": 0.53,
+    "end": 1.03,
+    "p": 0.363
+   },
+   {
+    "word": " t",
+    "start": 1.03,
+    "end": 1.25,
+    "p": 0.435
+   },
+   {
+    "word": "-shirt",
+    "start": 1.25,
+    "end": 1.61,
+    "p": 0.868
+   },
+   {
+    "word": " was",
+    "start": 1.61,
+    "end": 2.01,
+    "p": 0.955
+   }
+  ]
+ },
+ {
+  "start": 2.79,
+  "end": 5.25,
+  "text": "This digit was once a black",
+  "words": [
+   {
+    "word": " This",
+    "start": 2.79,
+    "end": 3.61,
+    "p": 0.539
+   },
+   {
+    "word": " digit",
+    "start": 3.61,
+    "end": 4.07,
+    "p": 0.372
+   },
+   {
+    "word": " was",
+    "start": 4.07,
+    "end": 4.61,
+    "p": 0.957
+   },
+   {
+    "word": " once",
+    "start": 4.61,
+    "end": 4.87,
+    "p": 0.96
+   },
+   {
+    "word": " a",
+    "start": 4.87,
+    "end": 5.03,
+    "p": 0.949
+   },
+   {
+    "word": " black",
+    "start": 5.03,
+    "end": 5.15,
+    "p": 0.373
+   }
+  ]
+ },
+ {
+  "start": 6.69,
+  "end": 8.67,
+  "text": "This t-shirt was sponsored by",
+  "words": [
+   {
+    "word": " This",
+    "start": 6.69,
+    "end": 7.13,
+    "p": 0.417
+   },
+   {
+    "word": " t",
+    "start": 7.13,
+    "end": 7.35,
+    "p": 0.578
+   },
+   {
+    "word": "-shirt",
+    "start": 7.35,
+    "end": 7.65,
+    "p": 0.934
+   },
+   {
+    "word": " was",
+    "start": 7.65,
+    "end": 8.03,
+    "p": 0.895
+   },
+   {
+    "word": " sponsored",
+    "start": 8.03,
+    "end": 8.31,
+    "p": 0.735
+   },
+   {
+    "word": " by",
+    "start": 8.31,
+    "end": 8.55,
+    "p": 0.979
+   }
+  ]
+ },
+ {
+  "start": 13.77,
+  "end": 30.49,
+  "text": "everything start as fibres everything start as fibres strands thinner than your hair cotton from plants wool from sheets and polyester from the plastic",
+  "words": [
+   {
+    "word": " everything",
+    "start": 13.77,
+    "end": 14.47,
+    "p": 0.5
+   },
+   {
+    "word": " start",
+    "start": 14.47,
+    "end": 14.89,
+    "p": 0.566
+   },
+   {
+    "word": " as",
+    "start": 14.89,
+    "end": 15.21,
+    "p": 0.973
+   },
+   {
+    "word": " fibres",
+    "start": 15.21,
+    "end": 15.77,
+    "p": 0.81
+   },
+   {
+    "word": " everything",
+    "start": 21.63,
+    "end": 22.13,
+    "p": 0.71
+   },
+   {
+    "word": " start",
+    "start": 22.13,
+    "end": 22.57,
+    "p": 0.803
+   },
+   {
+    "word": " as",
+    "start": 22.57,
+    "end": 22.85,
+    "p": 0.987
+   },
+   {
+    "word": " fibres",
+    "start": 22.85,
+    "end": 23.77,
+    "p": 0.986
+   },
+   {
+    "word": " strands",
+    "start": 23.77,
+    "end": 24.27,
+    "p": 0.944
+   },
+   {
+    "word": " thinner",
+    "start": 24.27,
+    "end": 24.61,
+    "p": 0.964
+   },
+   {
+    "word": " than",
+    "start": 24.61,
+    "end": 24.87,
+    "p": 0.977
+   },
+   {
+    "word": " your",
+    "start": 24.87,
+    "end": 25.19,
+    "p": 0.972
+   },
+   {
+    "word": " hair",
+    "start": 25.19,
+    "end": 25.91,
+    "p": 0.996
+   },
+   {
+    "word": " cotton",
+    "start": 25.91,
+    "end": 26.47,
+    "p": 0.661
+   },
+   {
+    "word": " from",
+    "start": 26.47,
+    "end": 26.83,
+    "p": 0.979
+   },
+   {
+    "word": " plants",
+    "start": 26.83,
+    "end": 27.43,
+    "p": 0.971
+   },
+   {
+    "word": " wool",
+    "start": 27.43,
+    "end": 27.79,
+    "p": 0.932
+   },
+   {
+    "word": " from",
+    "start": 27.79,
+    "end": 28.13,
+    "p": 0.987
+   },
+   {
+    "word": " sheets",
+    "start": 28.13,
+    "end": 28.63,
+    "p": 0.412
+   },
+   {
+    "word": " and",
+    "start": 28.63,
+    "end": 29.09,
+    "p": 0.957
+   },
+   {
+    "word": " polyester",
+    "start": 29.09,
+    "end": 29.61,
+    "p": 0.599
+   },
+   {
+    "word": " from",
+    "start": 29.61,
+    "end": 29.87,
+    "p": 0.985
+   },
+   {
+    "word": " the",
+    "start": 29.87,
+    "end": 30.07,
+    "p": 0.915
+   },
+   {
+    "word": " plastic",
+    "start": 30.07,
+    "end": 30.37,
+    "p": 0.957
+   }
+  ]
+ },
+ {
+  "start": 34.45,
+  "end": 39.03,
+  "text": "Thousand of fibers are clean, comb and twisted into your arms.",
+  "words": [
+   {
+    "word": " Thousand",
+    "start": 34.45,
+    "end": 35.03,
+    "p": 0.64
+   },
+   {
+    "word": " of",
+    "start": 35.03,
+    "end": 35.31,
+    "p": 0.973
+   },
+   {
+    "word": " fibers",
+    "start": 35.31,
+    "end": 35.75,
+    "p": 0.722
+   },
+   {
+    "word": " are",
+    "start": 35.75,
+    "end": 36.21,
+    "p": 0.978
+   },
+   {
+    "word": " clean,",
+    "start": 36.21,
+    "end": 36.67,
+    "p": 0.778
+   },
+   {
+    "word": " comb",
+    "start": 37.05,
+    "end": 37.19,
+    "p": 0.884
+   },
+   {
+    "word": " and",
+    "start": 37.19,
+    "end": 37.77,
+    "p": 0.584
+   },
+   {
+    "word": " twisted",
+    "start": 37.77,
+    "end": 38.29,
+    "p": 0.989
+   },
+   {
+    "word": " into",
+    "start": 38.29,
+    "end": 38.67,
+    "p": 0.956
+   },
+   {
+    "word": " your",
+    "start": 38.67,
+    "end": 38.87,
+    "p": 0.6
+   },
+   {
+    "word": " arms.",
+    "start": 38.87,
+    "end": 38.99,
+    "p": 0.845
+   }
+  ]
+ },
+ {
+  "start": 40.47,
+  "end": 41.61,
+  "text": "Thanks for watching!",
+  "words": [
+   {
+    "word": " Thanks",
+    "start": 41.35,
+    "end": 41.39,
+    "p": 0.017
+   },
+   {
+    "word": " for",
+    "start": 41.39,
+    "end": 41.41,
+    "p": 0.862
+   },
+   {
+    "word": " watching!",
+    "start": 41.41,
+    "end": 41.43,
+    "p": 0.957
+   }
+  ]
+ },
+ {
+  "start": 43.11,
+  "end": 45.01,
+  "text": "More grease, more stress.",
+  "words": [
+   {
+    "word": " More",
+    "start": 43.11,
+    "end": 43.51,
+    "p": 0.366
+   },
+   {
+    "word": " grease,",
+    "start": 43.51,
+    "end": 43.87,
+    "p": 0.377
+   },
+   {
+    "word": " more",
+    "start": 44.53,
+    "end": 44.63,
+    "p": 0.987
+   },
+   {
+    "word": " stress.",
+    "start": 44.63,
+    "end": 44.87,
+    "p": 0.472
+   }
+  ]
+ },
+ {
+  "start": 46.07,
+  "end": 47.73,
+  "text": "more grease, more strength",
+  "words": [
+   {
+    "word": " more",
+    "start": 46.07,
+    "end": 46.57,
+    "p": 0.437
+   },
+   {
+    "word": " grease,",
+    "start": 46.57,
+    "end": 46.79,
+    "p": 0.248
+   },
+   {
+    "word": " more",
+    "start": 47.29,
+    "end": 47.43,
+    "p": 0.98
+   },
+   {
+    "word": " strength",
+    "start": 47.43,
+    "end": 47.61,
+    "p": 0.25
+   }
+  ]
+ },
+ {
+  "start": 50.59,
+  "end": 52.27,
+  "text": "The doors are not fibres.",
+  "words": [
+   {
+    "word": " The",
+    "start": 50.59,
+    "end": 50.99,
+    "p": 0.315
+   },
+   {
+    "word": " doors",
+    "start": 50.99,
+    "end": 51.19,
+    "p": 0.143
+   },
+   {
+    "word": " are",
+    "start": 51.19,
+    "end": 51.37,
+    "p": 0.967
+   },
+   {
+    "word": " not",
+    "start": 51.37,
+    "end": 51.63,
+    "p": 0.926
+   },
+   {
+    "word": " fibres.",
+    "start": 51.63,
+    "end": 52.25,
+    "p": 0.666
+   }
+  ]
+ },
+ {
+  "start": 52.67,
+  "end": 54.89,
+  "text": "Clean, clean, clean, clean, clean, clean.",
+  "words": [
+   {
+    "word": " Clean,",
+    "start": 52.67,
+    "end": 53.67,
+    "p": 0.364
+   },
+   {
+    "word": " clean,",
+    "start": 54.05,
+    "end": 54.35,
+    "p": 0.148
+   },
+   {
+    "word": " clean,",
+    "start": 54.49,
+    "end": 54.49,
+    "p": 0.803
+   },
+   {
+    "word": " clean,",
+    "start": 54.67,
+    "end": 54.67,
+    "p": 0.871
+   },
+   {
+    "word": " clean,",
+    "start": 54.67,
+    "end": 54.67,
+    "p": 0.922
+   },
+   {
+    "word": " clean.",
+    "start": 54.67,
+    "end": 54.67,
+    "p": 0.943
+   }
+  ]
+ },
+ {
+  "start": 56.37,
+  "end": 60.59,
+  "text": "A thousand of fibers are clean, combed and twisted into yarns.",
+  "words": [
+   {
+    "word": " A",
+    "start": 56.37,
+    "end": 56.79,
+    "p": 0.152
+   },
+   {
+    "word": " thousand",
+    "start": 56.79,
+    "end": 57.01,
+    "p": 0.83
+   },
+   {
+    "word": " of",
+    "start": 57.01,
+    "end": 57.33,
+    "p": 0.908
+   },
+   {
+    "word": " fibers",
+    "start": 57.33,
+    "end": 57.75,
+    "p": 0.94
+   },
+   {
+    "word": " are",
+    "start": 57.75,
+    "end": 58.27,
+    "p": 0.976
+   },
+   {
+    "word": " clean,",
+    "start": 58.27,
+    "end": 58.67,
+    "p": 0.152
+   },
+   {
+    "word": " combed",
+    "start": 58.93,
+    "end": 59.39,
+    "p": 0.574
+   },
+   {
+    "word": " and",
+    "start": 59.39,
+    "end": 59.57,
+    "p": 0.848
+   },
+   {
+    "word": " twisted",
+    "start": 59.57,
+    "end": 59.95,
+    "p": 0.995
+   },
+   {
+    "word": " into",
+    "start": 59.95,
+    "end": 60.29,
+    "p": 0.983
+   },
+   {
+    "word": " yarns.",
+    "start": 60.29,
+    "end": 60.55,
+    "p": 0.894
+   }
+  ]
+ },
+ {
+  "start": 61.03,
+  "end": 63.27,
+  "text": "More twist, more strength.",
+  "words": [
+   {
+    "word": " More",
+    "start": 61.03,
+    "end": 62.07,
+    "p": 0.295
+   },
+   {
+    "word": " twist,",
+    "start": 62.07,
+    "end": 62.39,
+    "p": 0.86
+   },
+   {
+    "word": " more",
+    "start": 62.89,
+    "end": 63.05,
+    "p": 0.982
+   },
+   {
+    "word": " strength.",
+    "start": 63.05,
+    "end": 63.25,
+    "p": 0.518
+   }
+  ]
+ },
+ {
+  "start": 69.87,
+  "end": 72.51,
+  "text": "then they all become fabrics.",
+  "words": [
+   {
+    "word": " then",
+    "start": 69.87,
+    "end": 70.49,
+    "p": 0.072
+   },
+   {
+    "word": " they",
+    "start": 70.49,
+    "end": 70.71,
+    "p": 0.399
+   },
+   {
+    "word": " all",
+    "start": 70.71,
+    "end": 70.83,
+    "p": 0.512
+   },
+   {
+    "word": " become",
+    "start": 70.83,
+    "end": 71.13,
+    "p": 0.967
+   },
+   {
+    "word": " fabrics.",
+    "start": 71.13,
+    "end": 71.59,
+    "p": 0.722
+   }
+  ]
+ },
+ {
+  "start": 75.49,
+  "end": 77.35,
+  "text": "Thanks for watching!",
+  "words": [
+   {
+    "word": " Thanks",
+    "start": 76.17,
+    "end": 76.63,
+    "p": 0.009
+   },
+   {
+    "word": " for",
+    "start": 76.63,
+    "end": 76.99,
+    "p": 0.894
+   },
+   {
+    "word": " watching!",
+    "start": 76.99,
+    "end": 77.01,
+    "p": 0.956
+   }
+  ]
+ },
+ {
+  "start": 77.89,
+  "end": 81.55,
+  "text": "And in the end, it becomes that picture.",
+  "words": [
+   {
+    "word": " And",
+    "start": 80.11,
+    "end": 80.45,
+    "p": 0.142
+   },
+   {
+    "word": " in",
+    "start": 80.45,
+    "end": 80.53,
+    "p": 0.463
+   },
+   {
+    "word": " the",
+    "start": 80.53,
+    "end": 80.61,
+    "p": 0.999
+   },
+   {
+    "word": " end,",
+    "start": 80.61,
+    "end": 80.79,
+    "p": 0.999
+   },
+   {
+    "word": " it",
+    "start": 80.99,
+    "end": 81.11,
+    "p": 0.469
+   },
+   {
+    "word": " becomes",
+    "start": 81.11,
+    "end": 81.11,
+    "p": 0.949
+   },
+   {
+    "word": " that",
+    "start": 81.11,
+    "end": 81.37,
+    "p": 0.286
+   },
+   {
+    "word": " picture.",
+    "start": 81.37,
+    "end": 81.53,
+    "p": 0.36
+   }
+  ]
+ },
+ {
+  "start": 82.83,
+  "end": 85.07,
+  "text": "V-Wing process the threads.",
+  "words": [
+   {
+    "word": " V",
+    "start": 82.83,
+    "end": 83.23,
+    "p": 0.134
+   },
+   {
+    "word": "-Wing",
+    "start": 83.23,
+    "end": 83.53,
+    "p": 0.633
+   },
+   {
+    "word": " process",
+    "start": 83.53,
+    "end": 84.07,
+    "p": 0.344
+   },
+   {
+    "word": " the",
+    "start": 84.07,
+    "end": 84.71,
+    "p": 0.843
+   },
+   {
+    "word": " threads.",
+    "start": 84.71,
+    "end": 84.99,
+    "p": 0.603
+   }
+  ]
+ },
+ {
+  "start": 86.05,
+  "end": 87.29,
+  "text": "Did they all become fat?",
+  "words": [
+   {
+    "word": " Did",
+    "start": 86.05,
+    "end": 86.47,
+    "p": 0.043
+   },
+   {
+    "word": " they",
+    "start": 86.47,
+    "end": 86.63,
+    "p": 0.372
+   },
+   {
+    "word": " all",
+    "start": 86.63,
+    "end": 86.77,
+    "p": 0.501
+   },
+   {
+    "word": " become",
+    "start": 86.77,
+    "end": 87.03,
+    "p": 0.984
+   },
+   {
+    "word": " fat?",
+    "start": 87.03,
+    "end": 87.21,
+    "p": 0.367
+   }
+  ]
+ },
+ {
+  "start": 87.95,
+  "end": 89.85,
+  "text": "Viewing process checks.",
+  "words": [
+   {
+    "word": " Viewing",
+    "start": 87.95,
+    "end": 88.79,
+    "p": 0.488
+   },
+   {
+    "word": " process",
+    "start": 88.79,
+    "end": 89.23,
+    "p": 0.793
+   },
+   {
+    "word": " checks.",
+    "start": 89.23,
+    "end": 89.61,
+    "p": 0.941
+   }
+  ]
+ },
+ {
+  "start": 91.59,
+  "end": 92.71,
+  "text": "Almost.",
+  "words": [
+   {
+    "word": " Almost.",
+    "start": 91.59,
+    "end": 92.27,
+    "p": 0.27
+   }
+  ]
+ },
+ {
+  "start": 102.97,
+  "end": 103.61,
+  "text": "Good.",
+  "words": [
+   {
+    "word": " Good.",
+    "start": 102.97,
+    "end": 103.35,
+    "p": 0.088
+   }
+  ]
+ },
+ {
+  "start": 104.49,
+  "end": 105.81,
+  "text": "The neon becomes happy.",
+  "words": [
+   {
+    "word": " The",
+    "start": 104.49,
+    "end": 104.89,
+    "p": 0.37
+   },
+   {
+    "word": " neon",
+    "start": 104.89,
+    "end": 105.17,
+    "p": 0.885
+   },
+   {
+    "word": " becomes",
+    "start": 105.17,
+    "end": 105.53,
+    "p": 0.901
+   },
+   {
+    "word": " happy.",
+    "start": 105.53,
+    "end": 105.79,
+    "p": 0.505
+   }
+  ]
+ },
+ {
+  "start": 106.77,
+  "end": 109.65,
+  "text": "weaving process that takes over an hour.",
+  "words": [
+   {
+    "word": " weaving",
+    "start": 106.77,
+    "end": 107.33,
+    "p": 0.457
+   },
+   {
+    "word": " process",
+    "start": 107.33,
+    "end": 107.81,
+    "p": 0.648
+   },
+   {
+    "word": " that",
+    "start": 107.81,
+    "end": 108.21,
+    "p": 0.944
+   },
+   {
+    "word": " takes",
+    "start": 108.21,
+    "end": 108.53,
+    "p": 0.992
+   },
+   {
+    "word": " over",
+    "start": 108.53,
+    "end": 109.21,
+    "p": 0.699
+   },
+   {
+    "word": " an",
+    "start": 109.21,
+    "end": 109.43,
+    "p": 0.36
+   },
+   {
+    "word": " hour.",
+    "start": 109.43,
+    "end": 109.63,
+    "p": 0.836
+   }
+  ]
+ },
+ {
+  "start": 111.49,
+  "end": 112.07,
+  "text": "So",
+  "words": [
+   {
+    "word": " So",
+    "start": 111.49,
+    "end": 111.87,
+    "p": 0.649
+   }
+  ]
+ },
+ {
+  "start": 116.13,
+  "end": 117.47,
+  "text": "In the end, we got back.",
+  "words": [
+   {
+    "word": " In",
+    "start": 116.13,
+    "end": 116.49,
+    "p": 0.076
+   },
+   {
+    "word": " the",
+    "start": 116.49,
+    "end": 116.59,
+    "p": 0.992
+   },
+   {
+    "word": " end,",
+    "start": 116.59,
+    "end": 116.77,
+    "p": 0.996
+   },
+   {
+    "word": " we",
+    "start": 116.97,
+    "end": 117.01,
+    "p": 0.967
+   },
+   {
+    "word": " got",
+    "start": 117.01,
+    "end": 117.15,
+    "p": 0.747
+   },
+   {
+    "word": " back.",
+    "start": 117.15,
+    "end": 117.35,
+    "p": 0.377
+   }
+  ]
+ },
+ {
+  "start": 118.05,
+  "end": 120.85,
+  "text": "leaving causes the jams over and under.",
+  "words": [
+   {
+    "word": " leaving",
+    "start": 118.05,
+    "end": 118.61,
+    "p": 0.437
+   },
+   {
+    "word": " causes",
+    "start": 118.61,
+    "end": 119.07,
+    "p": 0.948
+   },
+   {
+    "word": " the",
+    "start": 119.07,
+    "end": 119.37,
+    "p": 0.981
+   },
+   {
+    "word": " jams",
+    "start": 119.37,
+    "end": 119.67,
+    "p": 0.236
+   },
+   {
+    "word": " over",
+    "start": 119.67,
+    "end": 120.23,
+    "p": 0.957
+   },
+   {
+    "word": " and",
+    "start": 120.23,
+    "end": 120.47,
+    "p": 0.599
+   },
+   {
+    "word": " under.",
+    "start": 120.47,
+    "end": 120.69,
+    "p": 0.484
+   }
+  ]
+ },
+ {
+  "start": 121.29,
+  "end": 123.81,
+  "text": "I like, like your jeans.",
+  "words": [
+   {
+    "word": " I",
+    "start": 121.99,
+    "end": 122.47,
+    "p": 0.384
+   },
+   {
+    "word": " like,",
+    "start": 122.47,
+    "end": 122.95,
+    "p": 0.964
+   },
+   {
+    "word": " like",
+    "start": 122.95,
+    "end": 123.21,
+    "p": 0.818
+   },
+   {
+    "word": " your",
+    "start": 123.21,
+    "end": 123.43,
+    "p": 0.767
+   },
+   {
+    "word": " jeans.",
+    "start": 123.43,
+    "end": 123.63,
+    "p": 0.769
+   }
+  ]
+ },
+ {
+  "start": 124.37,
+  "end": 125.45,
+  "text": "Like your teams?",
+  "words": [
+   {
+    "word": " Like",
+    "start": 124.37,
+    "end": 124.87,
+    "p": 0.447
+   },
+   {
+    "word": " your",
+    "start": 124.87,
+    "end": 125.05,
+    "p": 0.837
+   },
+   {
+    "word": " teams?",
+    "start": 125.05,
+    "end": 125.31,
+    "p": 0.621
+   }
+  ]
+ },
+ {
+  "start": 128.45,
+  "end": 129.21,
+  "text": "Thanks for watching!",
+  "words": [
+   {
+    "word": " Thanks",
+    "start": 128.45,
+    "end": 129.13,
+    "p": 0.015
+   },
+   {
+    "word": " for",
+    "start": 129.13,
+    "end": 129.13,
+    "p": 0.83
+   },
+   {
+    "word": " watching!",
+    "start": 129.13,
+    "end": 129.15,
+    "p": 0.94
+   }
+  ]
+ },
+ {
+  "start": 131.41,
+  "end": 132.01,
+  "text": "",
+  "words": []
+ },
+ {
+  "start": 133.51,
+  "end": 143.03,
+  "text": "Knitting loops then together like the t-shirts.",
+  "words": [
+   {
+    "word": " Knitting",
+    "start": 139.73,
+    "end": 140.41,
+    "p": 0.742
+   },
+   {
+    "word": " loops",
+    "start": 140.41,
+    "end": 140.77,
+    "p": 0.913
+   },
+   {
+    "word": " then",
+    "start": 140.77,
+    "end": 141.09,
+    "p": 0.704
+   },
+   {
+    "word": " together",
+    "start": 141.09,
+    "end": 141.63,
+    "p": 0.89
+   },
+   {
+    "word": " like",
+    "start": 141.63,
+    "end": 141.99,
+    "p": 0.76
+   },
+   {
+    "word": " the",
+    "start": 141.99,
+    "end": 142.33,
+    "p": 0.861
+   },
+   {
+    "word": " t",
+    "start": 142.33,
+    "end": 142.55,
+    "p": 0.548
+   },
+   {
+    "word": "-shirts.",
+    "start": 142.55,
+    "end": 142.89,
+    "p": 0.854
+   }
+  ]
+ },
+ {
+  "start": 143.51,
+  "end": 146.53,
+  "text": "knitting loops them together like this tissue.",
+  "words": [
+   {
+    "word": " knitting",
+    "start": 143.51,
+    "end": 144.05,
+    "p": 0.134
+   },
+   {
+    "word": " loops",
+    "start": 144.05,
+    "end": 144.49,
+    "p": 0.845
+   },
+   {
+    "word": " them",
+    "start": 144.49,
+    "end": 144.75,
+    "p": 0.825
+   },
+   {
+    "word": " together",
+    "start": 144.75,
+    "end": 145.25,
+    "p": 0.989
+   },
+   {
+    "word": " like",
+    "start": 145.25,
+    "end": 145.61,
+    "p": 0.913
+   },
+   {
+    "word": " this",
+    "start": 145.61,
+    "end": 146.03,
+    "p": 0.726
+   },
+   {
+    "word": " tissue.",
+    "start": 146.03,
+    "end": 146.33,
+    "p": 0.131
+   }
+  ]
+ },
+ {
+  "start": 151.13,
+  "end": 151.87,
+  "text": "Thanks for watching!",
+  "words": [
+   {
+    "word": " Thanks",
+    "start": 151.13,
+    "end": 151.77,
+    "p": 0.016
+   },
+   {
+    "word": " for",
+    "start": 151.77,
+    "end": 151.79,
+    "p": 0.776
+   },
+   {
+    "word": " watching!",
+    "start": 151.79,
+    "end": 151.79,
+    "p": 0.937
+   }
+  ]
+ },
+ {
+  "start": 153.75,
+  "end": 154.61,
+  "text": "Thanks for watching!",
+  "words": [
+   {
+    "word": " Thanks",
+    "start": 153.75,
+    "end": 154.57,
+    "p": 0.013
+   },
+   {
+    "word": " for",
+    "start": 154.57,
+    "end": 154.59,
+    "p": 0.838
+   },
+   {
+    "word": " watching!",
+    "start": 154.59,
+    "end": 154.59,
+    "p": 0.946
+   }
+  ]
+ },
+ {
+  "start": 155.47,
+  "end": 158.29,
+  "text": "It's washed, dyed and painted.",
+  "words": [
+   {
+    "word": " It's",
+    "start": 155.47,
+    "end": 156.19,
+    "p": 0.51
+   },
+   {
+    "word": " washed,",
+    "start": 156.19,
+    "end": 156.57,
+    "p": 0.716
+   },
+   {
+    "word": " dyed",
+    "start": 156.87,
+    "end": 157.09,
+    "p": 0.938
+   },
+   {
+    "word": " and",
+    "start": 157.09,
+    "end": 157.63,
+    "p": 0.696
+   },
+   {
+    "word": " painted.",
+    "start": 157.63,
+    "end": 158.01,
+    "p": 0.95
+   }
+  ]
+ },
+ {
+  "start": 163.09,
+  "end": 165.99,
+  "text": "it's wash, clean and dye.",
+  "words": [
+   {
+    "word": " it's",
+    "start": 163.09,
+    "end": 163.81,
+    "p": 0.659
+   },
+   {
+    "word": " wash,",
+    "start": 163.81,
+    "end": 164.17,
+    "p": 0.801
+   },
+   {
+    "word": " clean",
+    "start": 164.47,
+    "end": 164.75,
+    "p": 0.923
+   },
+   {
+    "word": " and",
+    "start": 164.75,
+    "end": 165.37,
+    "p": 0.909
+   },
+   {
+    "word": " dye.",
+    "start": 165.37,
+    "end": 165.61,
+    "p": 0.382
+   }
+  ]
+ },
+ {
+  "start": 166.71,
+  "end": 169.29,
+  "text": "it's wash, dyed and clean",
+  "words": [
+   {
+    "word": " it's",
+    "start": 166.71,
+    "end": 167.37,
+    "p": 0.744
+   },
+   {
+    "word": " wash,",
+    "start": 167.37,
+    "end": 167.81,
+    "p": 0.629
+   },
+   {
+    "word": " dyed",
+    "start": 167.99,
+    "end": 168.21,
+    "p": 0.246
+   },
+   {
+    "word": " and",
+    "start": 168.21,
+    "end": 168.75,
+    "p": 0.897
+   },
+   {
+    "word": " clean",
+    "start": 168.75,
+    "end": 169.01,
+    "p": 0.845
+   }
+  ]
+ },
+ {
+  "start": 171.53,
+  "end": 172.31,
+  "text": "Thanks for watching!",
+  "words": [
+   {
+    "word": " Thanks",
+    "start": 172.15,
+    "end": 172.19,
+    "p": 0.015
+   },
+   {
+    "word": " for",
+    "start": 172.19,
+    "end": 172.21,
+    "p": 0.683
+   },
+   {
+    "word": " watching!",
+    "start": 172.21,
+    "end": 172.23,
+    "p": 0.917
+   }
+  ]
+ },
+ {
+  "start": 172.77,
+  "end": 178.19,
+  "text": "it's washed, it's washed, dyed and cleaned",
+  "words": [
+   {
+    "word": " it's",
+    "start": 172.77,
+    "end": 173.45,
+    "p": 0.647
+   },
+   {
+    "word": " washed,",
+    "start": 173.45,
+    "end": 173.93,
+    "p": 0.824
+   },
+   {
+    "word": " it's",
+    "start": 175.93,
+    "end": 176.27,
+    "p": 0.699
+   },
+   {
+    "word": " washed,",
+    "start": 176.27,
+    "end": 176.67,
+    "p": 0.972
+   },
+   {
+    "word": " dyed",
+    "start": 176.91,
+    "end": 177.13,
+    "p": 0.685
+   },
+   {
+    "word": " and",
+    "start": 177.13,
+    "end": 177.71,
+    "p": 0.834
+   },
+   {
+    "word": " cleaned",
+    "start": 177.71,
+    "end": 177.95,
+    "p": 0.574
+   }
+  ]
+ },
+ {
+  "start": 178.71,
+  "end": 179.91,
+  "text": "To feel soft",
+  "words": [
+   {
+    "word": " To",
+    "start": 178.71,
+    "end": 179.19,
+    "p": 0.286
+   },
+   {
+    "word": " feel",
+    "start": 179.19,
+    "end": 179.51,
+    "p": 0.781
+   },
+   {
+    "word": " soft",
+    "start": 179.51,
+    "end": 179.81,
+    "p": 0.972
+   }
+  ]
+ },
+ {
+  "start": 180.71,
+  "end": 181.67,
+  "text": "It's worse",
+  "words": [
+   {
+    "word": " It's",
+    "start": 180.71,
+    "end": 181.35,
+    "p": 0.517
+   },
+   {
+    "word": " worse",
+    "start": 181.35,
+    "end": 181.37,
+    "p": 0.473
+   }
+  ]
+ },
+ {
+  "start": 182.11,
+  "end": 184.95,
+  "text": "Dye and clean to feel soft",
+  "words": [
+   {
+    "word": " Dye",
+    "start": 182.11,
+    "end": 182.87,
+    "p": 0.527
+   },
+   {
+    "word": " and",
+    "start": 182.87,
+    "end": 183.27,
+    "p": 0.845
+   },
+   {
+    "word": " clean",
+    "start": 183.27,
+    "end": 183.67,
+    "p": 0.875
+   },
+   {
+    "word": " to",
+    "start": 183.67,
+    "end": 184.27,
+    "p": 0.911
+   },
+   {
+    "word": " feel",
+    "start": 184.27,
+    "end": 184.49,
+    "p": 0.976
+   },
+   {
+    "word": " soft",
+    "start": 184.49,
+    "end": 184.93,
+    "p": 0.99
+   }
+  ]
+ },
+ {
+  "start": 192.33,
+  "end": 196.31,
+  "text": "it's wash, light and clean to feel soft.",
+  "words": [
+   {
+    "word": " it's",
+    "start": 192.33,
+    "end": 193.05,
+    "p": 0.753
+   },
+   {
+    "word": " wash,",
+    "start": 193.05,
+    "end": 193.47,
+    "p": 0.474
+   },
+   {
+    "word": " light",
+    "start": 193.59,
+    "end": 193.85,
+    "p": 0.849
+   },
+   {
+    "word": " and",
+    "start": 193.85,
+    "end": 194.43,
+    "p": 0.848
+   },
+   {
+    "word": " clean",
+    "start": 194.43,
+    "end": 194.89,
+    "p": 0.976
+   },
+   {
+    "word": " to",
+    "start": 194.89,
+    "end": 195.23,
+    "p": 0.542
+   },
+   {
+    "word": " feel",
+    "start": 195.23,
+    "end": 195.61,
+    "p": 0.635
+   },
+   {
+    "word": " soft.",
+    "start": 195.61,
+    "end": 196.13,
+    "p": 0.965
+   }
+  ]
+ },
+ {
+  "start": 196.63,
+  "end": 199.39,
+  "text": "wrinkle free and stretchy.",
+  "words": [
+   {
+    "word": " wrinkle",
+    "start": 196.63,
+    "end": 197.35,
+    "p": 0.713
+   },
+   {
+    "word": " free",
+    "start": 197.35,
+    "end": 197.89,
+    "p": 0.857
+   },
+   {
+    "word": " and",
+    "start": 197.89,
+    "end": 198.25,
+    "p": 0.902
+   },
+   {
+    "word": " stretchy.",
+    "start": 198.25,
+    "end": 198.47,
+    "p": 0.975
+   }
+  ]
+ },
+ {
+  "start": 199.97,
+  "end": 201.65,
+  "text": "Stretchy and weak.",
+  "words": [
+   {
+    "word": " Stretchy",
+    "start": 200.67,
+    "end": 201.05,
+    "p": 0.547
+   },
+   {
+    "word": " and",
+    "start": 201.05,
+    "end": 201.29,
+    "p": 0.772
+   },
+   {
+    "word": " weak.",
+    "start": 201.29,
+    "end": 201.43,
+    "p": 0.642
+   }
+  ]
+ },
+ {
+  "start": 203.55,
+  "end": 212.85,
+  "text": "it's it's wash,dye and clean to feel soft and the it's",
+  "words": [
+   {
+    "word": " it's",
+    "start": 203.55,
+    "end": 204.73,
+    "p": 0.498
+   },
+   {
+    "word": " it's",
+    "start": 204.73,
+    "end": 206.07,
+    "p": 0.582
+   },
+   {
+    "word": " wash",
+    "start": 206.07,
+    "end": 206.53,
+    "p": 0.56
+   },
+   {
+    "word": ",dye",
+    "start": 206.53,
+    "end": 207.15,
+    "p": 0.681
+   },
+   {
+    "word": " and",
+    "start": 207.15,
+    "end": 207.65,
+    "p": 0.784
+   },
+   {
+    "word": " clean",
+    "start": 207.65,
+    "end": 208.05,
+    "p": 0.818
+   },
+   {
+    "word": " to",
+    "start": 208.05,
+    "end": 208.89,
+    "p": 0.901
+   },
+   {
+    "word": " feel",
+    "start": 208.89,
+    "end": 209.29,
+    "p": 0.908
+   },
+   {
+    "word": " soft",
+    "start": 209.29,
+    "end": 209.87,
+    "p": 0.987
+   },
+   {
+    "word": " and",
+    "start": 209.87,
+    "end": 211.21,
+    "p": 0.794
+   },
+   {
+    "word": " the",
+    "start": 211.21,
+    "end": 212.27,
+    "p": 0.406
+   },
+   {
+    "word": " it's",
+    "start": 212.27,
+    "end": 212.83,
+    "p": 0.792
+   }
+  ]
+ },
+ {
+  "start": 215.33,
+  "end": 217.37,
+  "text": "It's clean.",
+  "words": [
+   {
+    "word": " It's",
+    "start": 215.33,
+    "end": 216.07,
+    "p": 0.703
+   },
+   {
+    "word": " clean.",
+    "start": 216.07,
+    "end": 216.41,
+    "p": 0.947
+   }
+  ]
+ },
+ {
+  "start": 221.59,
+  "end": 228.85,
+  "text": "It's wash, dyed and clean to feel soft, stretchy and the winkle feel.",
+  "words": [
+   {
+    "word": " It's",
+    "start": 221.59,
+    "end": 222.93,
+    "p": 0.636
+   },
+   {
+    "word": " wash,",
+    "start": 222.93,
+    "end": 223.31,
+    "p": 0.238
+   },
+   {
+    "word": " dyed",
+    "start": 223.47,
+    "end": 223.67,
+    "p": 0.721
+   },
+   {
+    "word": " and",
+    "start": 223.67,
+    "end": 224.17,
+    "p": 0.909
+   },
+   {
+    "word": " clean",
+    "start": 224.17,
+    "end": 224.47,
+    "p": 0.629
+   },
+   {
+    "word": " to",
+    "start": 224.47,
+    "end": 224.81,
+    "p": 0.946
+   },
+   {
+    "word": " feel",
+    "start": 224.81,
+    "end": 225.09,
+    "p": 0.938
+   },
+   {
+    "word": " soft,",
+    "start": 225.09,
+    "end": 225.87,
+    "p": 0.974
+   },
+   {
+    "word": " stretchy",
+    "start": 226.61,
+    "end": 226.97,
+    "p": 0.976
+   },
+   {
+    "word": " and",
+    "start": 226.97,
+    "end": 227.61,
+    "p": 0.873
+   },
+   {
+    "word": " the",
+    "start": 227.61,
+    "end": 227.73,
+    "p": 0.856
+   },
+   {
+    "word": " winkle",
+    "start": 227.73,
+    "end": 228.07,
+    "p": 0.732
+   },
+   {
+    "word": " feel.",
+    "start": 228.07,
+    "end": 228.33,
+    "p": 0.491
+   }
+  ]
+ },
+ {
+  "start": 235.85,
+  "end": 237.63,
+  "text": "designer mix",
+  "words": [
+   {
+    "word": " designer",
+    "start": 235.85,
+    "end": 236.57,
+    "p": 0.176
+   },
+   {
+    "word": " mix",
+    "start": 236.57,
+    "end": 237.15,
+    "p": 0.501
+   }
+  ]
+ },
+ {
+  "start": 244.45,
+  "end": 246.59,
+  "text": "Designers make the fabric",
+  "words": [
+   {
+    "word": " Designers",
+    "start": 244.45,
+    "end": 245.49,
+    "p": 0.818
+   },
+   {
+    "word": " make",
+    "start": 245.49,
+    "end": 245.77,
+    "p": 0.854
+   },
+   {
+    "word": " the",
+    "start": 245.77,
+    "end": 245.97,
+    "p": 0.961
+   },
+   {
+    "word": " fabric",
+    "start": 245.97,
+    "end": 246.33,
+    "p": 0.956
+   }
+  ]
+ },
+ {
+  "start": 246.91,
+  "end": 248.09,
+  "text": "on the computer.",
+  "words": [
+   {
+    "word": " on",
+    "start": 246.91,
+    "end": 247.31,
+    "p": 0.874
+   },
+   {
+    "word": " the",
+    "start": 247.31,
+    "end": 247.49,
+    "p": 0.989
+   },
+   {
+    "word": " computer.",
+    "start": 247.49,
+    "end": 247.87,
+    "p": 0.984
+   }
+  ]
+ },
+ {
+  "start": 248.47,
+  "end": 250.87,
+  "text": "Designer makes the fabric on the computer.",
+  "words": [
+   {
+    "word": " Designer",
+    "start": 248.47,
+    "end": 249.09,
+    "p": 0.551
+   },
+   {
+    "word": " makes",
+    "start": 249.09,
+    "end": 249.39,
+    "p": 0.835
+   },
+   {
+    "word": " the",
+    "start": 249.39,
+    "end": 249.59,
+    "p": 0.947
+   },
+   {
+    "word": " fabric",
+    "start": 249.59,
+    "end": 249.85,
+    "p": 0.988
+   },
+   {
+    "word": " on",
+    "start": 249.85,
+    "end": 250.17,
+    "p": 0.98
+   },
+   {
+    "word": " the",
+    "start": 250.17,
+    "end": 250.25,
+    "p": 0.965
+   },
+   {
+    "word": " computer.",
+    "start": 250.25,
+    "end": 250.67,
+    "p": 0.99
+   }
+  ]
+ },
+ {
+  "start": 251.43,
+  "end": 252.09,
+  "text": "And...",
+  "words": [
+   {
+    "word": " And...",
+    "start": 251.43,
+    "end": 251.97,
+    "p": 0.311
+   }
+  ]
+ },
+ {
+  "start": 255.55,
+  "end": 258.81,
+  "text": "Designers make the fabric on the computer.",
+  "words": [
+   {
+    "word": " Designers",
+    "start": 255.55,
+    "end": 256.57,
+    "p": 0.589
+   },
+   {
+    "word": " make",
+    "start": 256.57,
+    "end": 257.17,
+    "p": 0.906
+   },
+   {
+    "word": " the",
+    "start": 257.17,
+    "end": 257.39,
+    "p": 0.932
+   },
+   {
+    "word": " fabric",
+    "start": 257.39,
+    "end": 257.67,
+    "p": 0.98
+   },
+   {
+    "word": " on",
+    "start": 257.67,
+    "end": 258.07,
+    "p": 0.989
+   },
+   {
+    "word": " the",
+    "start": 258.07,
+    "end": 258.21,
+    "p": 0.978
+   },
+   {
+    "word": " computer.",
+    "start": 258.21,
+    "end": 258.63,
+    "p": 0.992
+   }
+  ]
+ },
+ {
+  "start": 259.65,
+  "end": 260.97,
+  "text": "Added the fabrics.",
+  "words": [
+   {
+    "word": " Added",
+    "start": 259.65,
+    "end": 260.27,
+    "p": 0.333
+   },
+   {
+    "word": " the",
+    "start": 260.27,
+    "end": 260.47,
+    "p": 0.919
+   },
+   {
+    "word": " fabrics.",
+    "start": 260.47,
+    "end": 260.81,
+    "p": 0.803
+   }
+  ]
+ },
+ {
+  "start": 262.47,
+  "end": 267.23,
+  "text": "designer make the fabric on the computer and the machines cut the",
+  "words": [
+   {
+    "word": " designer",
+    "start": 262.47,
+    "end": 263.15,
+    "p": 0.235
+   },
+   {
+    "word": " make",
+    "start": 263.15,
+    "end": 263.49,
+    "p": 0.685
+   },
+   {
+    "word": " the",
+    "start": 263.49,
+    "end": 263.73,
+    "p": 0.98
+   },
+   {
+    "word": " fabric",
+    "start": 263.73,
+    "end": 264.07,
+    "p": 0.971
+   },
+   {
+    "word": " on",
+    "start": 264.07,
+    "end": 264.43,
+    "p": 0.979
+   },
+   {
+    "word": " the",
+    "start": 264.43,
+    "end": 264.71,
+    "p": 0.957
+   },
+   {
+    "word": " computer",
+    "start": 264.71,
+    "end": 264.97,
+    "p": 0.995
+   },
+   {
+    "word": " and",
+    "start": 264.97,
+    "end": 265.81,
+    "p": 0.776
+   },
+   {
+    "word": " the",
+    "start": 265.81,
+    "end": 266.09,
+    "p": 0.954
+   },
+   {
+    "word": " machines",
+    "start": 266.09,
+    "end": 266.45,
+    "p": 0.749
+   },
+   {
+    "word": " cut",
+    "start": 266.45,
+    "end": 266.91,
+    "p": 0.974
+   },
+   {
+    "word": " the",
+    "start": 266.91,
+    "end": 267.19,
+    "p": 0.867
+   }
+  ]
+ },
+ {
+  "start": 267.75,
+  "end": 268.63,
+  "text": "Fabrics.",
+  "words": [
+   {
+    "word": " Fabrics.",
+    "start": 267.75,
+    "end": 268.47,
+    "p": 0.788
+   }
+  ]
+ },
+ {
+  "start": 274.73,
+  "end": 276.59,
+  "text": "Design on me!",
+  "words": [
+   {
+    "word": " Design",
+    "start": 275.37,
+    "end": 275.87,
+    "p": 0.495
+   },
+   {
+    "word": " on",
+    "start": 275.87,
+    "end": 276.15,
+    "p": 0.341
+   },
+   {
+    "word": " me!",
+    "start": 276.15,
+    "end": 276.35,
+    "p": 0.954
+   }
+  ]
+ },
+ {
+  "start": 280.63,
+  "end": 283.67,
+  "text": "designer makes the fabrics on the computer",
+  "words": [
+   {
+    "word": " designer",
+    "start": 280.63,
+    "end": 281.31,
+    "p": 0.528
+   },
+   {
+    "word": " makes",
+    "start": 281.31,
+    "end": 281.81,
+    "p": 0.979
+   },
+   {
+    "word": " the",
+    "start": 281.81,
+    "end": 282.05,
+    "p": 0.904
+   },
+   {
+    "word": " fabrics",
+    "start": 282.05,
+    "end": 282.47,
+    "p": 0.989
+   },
+   {
+    "word": " on",
+    "start": 282.47,
+    "end": 282.95,
+    "p": 0.988
+   },
+   {
+    "word": " the",
+    "start": 282.95,
+    "end": 283.23,
+    "p": 0.991
+   },
+   {
+    "word": " computer",
+    "start": 283.23,
+    "end": 283.49,
+    "p": 0.998
+   }
+  ]
+ },
+ {
+  "start": 286.31,
+  "end": 288.89,
+  "text": "Designers make the fan peak on the computer.",
+  "words": [
+   {
+    "word": " Designers",
+    "start": 286.83,
+    "end": 287.23,
+    "p": 0.846
+   },
+   {
+    "word": " make",
+    "start": 287.23,
+    "end": 287.53,
+    "p": 0.85
+   },
+   {
+    "word": " the",
+    "start": 287.53,
+    "end": 287.73,
+    "p": 0.957
+   },
+   {
+    "word": " fan",
+    "start": 287.73,
+    "end": 287.87,
+    "p": 0.663
+   },
+   {
+    "word": " peak",
+    "start": 287.87,
+    "end": 288.05,
+    "p": 0.317
+   },
+   {
+    "word": " on",
+    "start": 288.05,
+    "end": 288.43,
+    "p": 0.967
+   },
+   {
+    "word": " the",
+    "start": 288.43,
+    "end": 288.47,
+    "p": 0.956
+   },
+   {
+    "word": " computer.",
+    "start": 288.47,
+    "end": 288.79,
+    "p": 0.963
+   }
+  ]
+ },
+ {
+  "start": 289.37,
+  "end": 290.05,
+  "text": "And",
+  "words": [
+   {
+    "word": " And",
+    "start": 289.37,
+    "end": 289.79,
+    "p": 0.284
+   }
+  ]
+ },
+ {
+  "start": 291.99,
+  "end": 293.29,
+  "text": "And the machines...",
+  "words": [
+   {
+    "word": " And",
+    "start": 291.99,
+    "end": 292.35,
+    "p": 0.338
+   },
+   {
+    "word": " the",
+    "start": 292.35,
+    "end": 292.61,
+    "p": 0.963
+   },
+   {
+    "word": " machines...",
+    "start": 292.61,
+    "end": 293.25,
+    "p": 0.571
+   }
+  ]
+ },
+ {
+  "start": 293.89,
+  "end": 298.73,
+  "text": "cards all day.",
+  "words": [
+   {
+    "word": " cards",
+    "start": 293.89,
+    "end": 295.03,
+    "p": 0.568
+   },
+   {
+    "word": " all",
+    "start": 295.03,
+    "end": 296.11,
+    "p": 0.543
+   },
+   {
+    "word": " day.",
+    "start": 296.11,
+    "end": 296.43,
+    "p": 0.895
+   }
+  ]
+ },
+ {
+  "start": 301.85,
+  "end": 304.19,
+  "text": "and the machine cuts...",
+  "words": [
+   {
+    "word": " and",
+    "start": 301.85,
+    "end": 302.25,
+    "p": 0.64
+   },
+   {
+    "word": " the",
+    "start": 302.25,
+    "end": 302.47,
+    "p": 0.981
+   },
+   {
+    "word": " machine",
+    "start": 302.47,
+    "end": 302.87,
+    "p": 0.978
+   },
+   {
+    "word": " cuts...",
+    "start": 302.87,
+    "end": 304.17,
+    "p": 0.546
+   }
+  ]
+ },
+ {
+  "start": 304.95,
+  "end": 310.21,
+  "text": "And the machines cut to a hundred of layers at once",
+  "words": [
+   {
+    "word": " And",
+    "start": 304.95,
+    "end": 305.63,
+    "p": 0.416
+   },
+   {
+    "word": " the",
+    "start": 305.63,
+    "end": 305.95,
+    "p": 0.976
+   },
+   {
+    "word": " machines",
+    "start": 305.95,
+    "end": 306.27,
+    "p": 0.765
+   },
+   {
+    "word": " cut",
+    "start": 306.27,
+    "end": 307.07,
+    "p": 0.97
+   },
+   {
+    "word": " to",
+    "start": 307.07,
+    "end": 307.81,
+    "p": 0.708
+   },
+   {
+    "word": " a",
+    "start": 307.81,
+    "end": 308.07,
+    "p": 0.627
+   },
+   {
+    "word": " hundred",
+    "start": 308.07,
+    "end": 308.27,
+    "p": 0.873
+   },
+   {
+    "word": " of",
+    "start": 308.27,
+    "end": 308.67,
+    "p": 0.949
+   },
+   {
+    "word": " layers",
+    "start": 308.67,
+    "end": 309.21,
+    "p": 0.988
+   },
+   {
+    "word": " at",
+    "start": 309.21,
+    "end": 309.63,
+    "p": 0.971
+   },
+   {
+    "word": " once",
+    "start": 309.63,
+    "end": 309.87,
+    "p": 0.993
+   }
+  ]
+ },
+ {
+  "start": 313.95,
+  "end": 314.63,
+  "text": "Thanks for watching!",
+  "words": [
+   {
+    "word": " Thanks",
+    "start": 314.51,
+    "end": 314.55,
+    "p": 0.013
+   },
+   {
+    "word": " for",
+    "start": 314.55,
+    "end": 314.57,
+    "p": 0.8
+   },
+   {
+    "word": " watching!",
+    "start": 314.57,
+    "end": 314.59,
+    "p": 0.939
+   }
+  ]
+ },
+ {
+  "start": 315.71,
+  "end": 317.03,
+  "text": "",
+  "words": []
+ },
+ {
+  "start": 321.57,
+  "end": 324.83,
+  "text": "then the skier's hand so 100",
+  "words": [
+   {
+    "word": " then",
+    "start": 321.57,
+    "end": 322.01,
+    "p": 0.674
+   },
+   {
+    "word": " the",
+    "start": 322.01,
+    "end": 322.33,
+    "p": 0.829
+   },
+   {
+    "word": " skier's",
+    "start": 322.33,
+    "end": 322.97,
+    "p": 0.494
+   },
+   {
+    "word": " hand",
+    "start": 322.97,
+    "end": 323.37,
+    "p": 0.54
+   },
+   {
+    "word": " so",
+    "start": 323.37,
+    "end": 324.23,
+    "p": 0.612
+   },
+   {
+    "word": " 100",
+    "start": 324.23,
+    "end": 324.67,
+    "p": 0.6
+   }
+  ]
+ },
+ {
+  "start": 327.87,
+  "end": 331.05,
+  "text": "then skills hand, so let's see",
+  "words": [
+   {
+    "word": " then",
+    "start": 327.87,
+    "end": 328.55,
+    "p": 0.784
+   },
+   {
+    "word": " skills",
+    "start": 328.55,
+    "end": 328.87,
+    "p": 0.799
+   },
+   {
+    "word": " hand,",
+    "start": 328.87,
+    "end": 329.51,
+    "p": 0.444
+   },
+   {
+    "word": " so",
+    "start": 329.93,
+    "end": 330.17,
+    "p": 0.847
+   },
+   {
+    "word": " let's",
+    "start": 330.17,
+    "end": 330.73,
+    "p": 0.733
+   },
+   {
+    "word": " see",
+    "start": 330.73,
+    "end": 330.91,
+    "p": 0.993
+   }
+  ]
+ },
+ {
+  "start": 332.97,
+  "end": 335.77,
+  "text": "then skis, hands, so everything.",
+  "words": [
+   {
+    "word": " then",
+    "start": 332.97,
+    "end": 333.57,
+    "p": 0.358
+   },
+   {
+    "word": " skis,",
+    "start": 333.57,
+    "end": 334.01,
+    "p": 0.1
+   },
+   {
+    "word": " hands,",
+    "start": 334.15,
+    "end": 334.61,
+    "p": 0.796
+   },
+   {
+    "word": " so",
+    "start": 334.91,
+    "end": 335.09,
+    "p": 0.553
+   },
+   {
+    "word": " everything.",
+    "start": 335.09,
+    "end": 335.45,
+    "p": 0.469
+   }
+  ]
+ },
+ {
+  "start": 340.33,
+  "end": 343.59,
+  "text": "And I'm making a thousand of comments.",
+  "words": [
+   {
+    "word": " And",
+    "start": 340.33,
+    "end": 340.85,
+    "p": 0.127
+   },
+   {
+    "word": " I'm",
+    "start": 340.85,
+    "end": 341.41,
+    "p": 0.609
+   },
+   {
+    "word": " making",
+    "start": 341.41,
+    "end": 341.93,
+    "p": 0.951
+   },
+   {
+    "word": " a",
+    "start": 341.93,
+    "end": 342.25,
+    "p": 0.811
+   },
+   {
+    "word": " thousand",
+    "start": 342.25,
+    "end": 342.63,
+    "p": 0.924
+   },
+   {
+    "word": " of",
+    "start": 342.63,
+    "end": 343.07,
+    "p": 0.85
+   },
+   {
+    "word": " comments.",
+    "start": 343.07,
+    "end": 343.49,
+    "p": 0.186
+   }
+  ]
+ },
+ {
+  "start": 343.95,
+  "end": 344.83,
+  "text": "birthday",
+  "words": [
+   {
+    "word": " birthday",
+    "start": 343.95,
+    "end": 344.55,
+    "p": 0.268
+   }
+  ]
+ },
+ {
+  "start": 345.33,
+  "end": 346.81,
+  "text": "Are you going to get it?",
+  "words": [
+   {
+    "word": " Are",
+    "start": 345.33,
+    "end": 345.73,
+    "p": 0.042
+   },
+   {
+    "word": " you",
+    "start": 345.73,
+    "end": 345.91,
+    "p": 0.915
+   },
+   {
+    "word": " going",
+    "start": 345.91,
+    "end": 346.09,
+    "p": 0.262
+   },
+   {
+    "word": " to",
+    "start": 346.09,
+    "end": 346.15,
+    "p": 0.908
+   },
+   {
+    "word": " get",
+    "start": 346.15,
+    "end": 346.37,
+    "p": 0.175
+   },
+   {
+    "word": " it?",
+    "start": 346.37,
+    "end": 346.57,
+    "p": 0.409
+   }
+  ]
+ },
+ {
+  "start": 347.75,
+  "end": 348.93,
+  "text": "from a plan.",
+  "words": [
+   {
+    "word": " from",
+    "start": 347.75,
+    "end": 348.17,
+    "p": 0.642
+   },
+   {
+    "word": " a",
+    "start": 348.17,
+    "end": 348.39,
+    "p": 0.96
+   },
+   {
+    "word": " plan.",
+    "start": 348.39,
+    "end": 348.63,
+    "p": 0.614
+   }
+  ]
+ },
+ {
+  "start": 349.51,
+  "end": 350.31,
+  "text": "to affect",
+  "words": [
+   {
+    "word": " to",
+    "start": 349.51,
+    "end": 349.95,
+    "p": 0.682
+   },
+   {
+    "word": " affect",
+    "start": 349.95,
+    "end": 350.21,
+    "p": 0.501
+   }
+  ]
+ },
+ {
+  "start": 350.73,
+  "end": 351.79,
+  "text": "Last page, that's it.",
+  "words": [
+   {
+    "word": " Last",
+    "start": 350.73,
+    "end": 351.15,
+    "p": 0.096
+   },
+   {
+    "word": " page,",
+    "start": 351.15,
+    "end": 351.37,
+    "p": 0.616
+   },
+   {
+    "word": " that's",
+    "start": 351.37,
+    "end": 351.65,
+    "p": 0.907
+   },
+   {
+    "word": " it.",
+    "start": 351.65,
+    "end": 351.65,
+    "p": 0.999
+   }
+  ]
+ },
+ {
+  "start": 352.85,
+  "end": 353.41,
+  "text": "Huh?",
+  "words": [
+   {
+    "word": " Huh?",
+    "start": 352.85,
+    "end": 353.27,
+    "p": 0.06
+   }
+  ]
+ },
+ {
+  "start": 353.85,
+  "end": 354.83,
+  "text": ".",
+  "words": [
+   {
+    "word": " .",
+    "start": 353.85,
+    "end": 353.87,
+    "p": 0.031
+   }
+  ]
+ },
+ {
+  "start": 355.17,
+  "end": 357.67,
+  "text": "from a plant to your wardrobe.",
+  "words": [
+   {
+    "word": " from",
+    "start": 355.17,
+    "end": 355.95,
+    "p": 0.53
+   },
+   {
+    "word": " a",
+    "start": 355.95,
+    "end": 356.27,
+    "p": 0.645
+   },
+   {
+    "word": " plant",
+    "start": 356.27,
+    "end": 356.55,
+    "p": 0.846
+   },
+   {
+    "word": " to",
+    "start": 356.55,
+    "end": 356.85,
+    "p": 0.983
+   },
+   {
+    "word": " your",
+    "start": 356.85,
+    "end": 357.11,
+    "p": 0.951
+   },
+   {
+    "word": " wardrobe.",
+    "start": 357.11,
+    "end": 357.43,
+    "p": 0.303
+   }
+  ]
+ },
+ {
+  "start": 358.99,
+  "end": 360.77,
+  "text": "Follow for more textile secrets.",
+  "words": [
+   {
+    "word": " Follow",
+    "start": 358.99,
+    "end": 359.39,
+    "p": 0.587
+   },
+   {
+    "word": " for",
+    "start": 359.39,
+    "end": 359.65,
+    "p": 0.941
+   },
+   {
+    "word": " more",
+    "start": 359.65,
+    "end": 359.89,
+    "p": 0.975
+   },
+   {
+    "word": " textile",
+    "start": 359.89,
+    "end": 360.23,
+    "p": 0.551
+   },
+   {
+    "word": " secrets.",
+    "start": 360.23,
+    "end": 360.61,
+    "p": 0.969
+   }
+  ]
+ }
+]

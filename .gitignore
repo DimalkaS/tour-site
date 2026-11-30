@@ -1,0 +1,7 @@
+# Fibre-to-Fashion video edit: large media stays out of git
+raw/
+work/*.wav
+work/*.npy
+work/fonts/
+work/transcribe.log
+final/*.mp4
