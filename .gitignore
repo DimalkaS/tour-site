@@ -9,3 +9,4 @@ work/check/f/
 work/scenes/
 work/check/*.png
 work/*.wav
+__pycache__/
