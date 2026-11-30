@@ -5,3 +5,4 @@ work/*.npy
 work/fonts/
 work/transcribe.log
 final/*.mp4
+work/check/f/
