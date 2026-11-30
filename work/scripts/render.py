@@ -6,6 +6,7 @@ import sys, json, math, subprocess, os
 import numpy as np, cv2, skia
 sys.path.insert(0, os.path.dirname(__file__))
 import timeline as T
+import matte as MT
 
 W_, H_ = 1080, 1920
 FPS = T.FPS
@@ -589,13 +590,58 @@ def zoom_at(L, piece, t):
         if k <= t < k + .35: punch = 1 + .08 * (1 - e_out((t - k) / .35))
     return base * push * punch
 
+def grade(x):
+    """Same look as ffmpeg eq=contrast=1.06:saturation=1.12."""
+    x = x.astype(np.float32); Y = x @ np.float32([.299, .587, .114])
+    Yc = (Y - 128) * 1.06 + 128
+    return np.clip(Yc[..., None] + (x - Y[..., None]) * 1.12, 0, 255)
+
+# ---- designed backdrop (replaces the wall) ----
+_bh, _bw = 480, 270
+_yy, _xx = np.mgrid[0:_bh, 0:_bw].astype(np.float32)
+_g = (_yy / _bh)[..., None]
+_BASE = (np.float32([20, 17, 46]) * (1 - _g) + np.float32([52, 26, 98]) * _g)
+_TEX = None
+def _texture():
+    global _TEX
+    if _TEX is None:   # faint woven-thread diagonal texture, full res
+        yy, xx = np.mgrid[0:H_, 0:W_].astype(np.float32)
+        a = (np.sin((xx + yy * .6) * .055) > .96) | (np.sin((xx - yy * .6) * .055) > .96)
+        _TEX = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 1.0) * 6
+    return _TEX
+BLOBS = [((255, 61, 127), .22, .30, .30, .21, .13), ((139, 92, 246), .80, .62, .34, .17, .11),
+         ((255, 122, 26), .70, .18, .22, .13, .19), ((255, 61, 127), .25, .85, .28, .19, .15)]
+def backdrop(t):
+    img = _BASE.copy()
+    for col, cx, cy, r, sx, sy in BLOBS:
+        x = (cx + .08 * math.sin(t * sx * 2.4 + cx * 7)) * _bw
+        y = (cy + .06 * math.cos(t * sy * 2.4 + cy * 5)) * _bh
+        rr = r * _bw * (1 + .08 * math.sin(t * .9 + cx * 3))
+        w = np.exp(-((_xx - x) ** 2 + (_yy - y) ** 2) / (2 * rr * rr))[..., None] * .42
+        img = img * (1 - w) + np.float32(col) * w
+    big = cv2.resize(img, (W_, H_), interpolation=cv2.INTER_CUBIC)
+    return big + _texture()[..., None]
+
+_prev_a = {}
 def compose(img, L, piece, k, t):
     fd = FACE[str(piece["idx"])]; k = min(k, len(fd["x"]) - 1)
-    fx, fy = fd["x"][k], fd["y"][k]
+    fx, fy, fs = fd["x"][k], fd["y"][k], fd["s"][k]
+    # background removal (MODNet + plate refine), light temporal smoothing within a piece
+    a = MT.modnet(img)
+    key = piece["idx"]
+    if key in _prev_a and _prev_a[key][0] == k - 1: a = .72 * a + .28 * _prev_a[key][1]
+    _prev_a[key] = (k, a)
+    F, a = MT.refine(img, a, face=(fx, fy, fs))
     z = zoom_at(L, piece, t)
     M = np.float32([[z, 0, fx - z * fx], [0, z, fy - z * fy]])
-    out = cv2.warpAffine(img, M, (W_, H_), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    rgba = np.empty((H_, W_, 4), np.uint8); rgba[..., :3] = out; rgba[..., 3] = 255
+    Fw = cv2.warpAffine(F, M, (W_, H_), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    aw = cv2.warpAffine(a, M, (W_, H_), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[..., None]
+    bg = backdrop(t)
+    sh = cv2.resize(cv2.GaussianBlur(cv2.resize(aw[..., 0], (_bw, _bh)), (0, 0), 6), (W_, H_))
+    sh = np.roll(np.roll(sh, 26, axis=0), 18, axis=1)[..., None]
+    bg = bg * (1 - .45 * sh)                                          # soft drop shadow behind the host
+    out = grade(Fw) * aw + bg * (1 - aw)
+    rgba = np.empty((H_, W_, 4), np.uint8); rgba[..., :3] = np.clip(out, 0, 255); rgba[..., 3] = 255
     surf = skia.Surface(rgba, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
     c = surf.getCanvas(); boxes = Boxes()
     vignette(c)
@@ -613,7 +659,7 @@ def compose(img, L, piece, k, t):
 
 def piece_frames(p):
     cmd = ["ffmpeg", "-v", "error", "-ss", f"{p['src_in']:.4f}", "-i", "raw/host.mp4", "-frames:v", str(p["frames"]),
-           "-vf", f"fps={FPS},eq=contrast=1.06:saturation=1.12", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+           "-vf", f"fps={FPS}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     pr = subprocess.Popen(cmd, stdout=subprocess.PIPE)
     for _ in range(p["frames"]):
         b = pr.stdout.read(W_ * H_ * 3)
@@ -647,7 +693,7 @@ def still(t):
     p = [q for q in L["pieces"] if q["out_start"] <= t + 1e-6][-1]
     k = int(round((t - p["out_start"]) * FPS))
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{p['src_in'] + k / FPS:.4f}", "-i", "raw/host.mp4", "-frames:v", "1",
-                          "-vf", "eq=contrast=1.06:saturation=1.12", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     img = np.frombuffer(raw, np.uint8).reshape(H_, W_, 3)
     a, _ = compose(img, L, p, k, t)
     os.makedirs("work/check", exist_ok=True)

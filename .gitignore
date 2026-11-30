@@ -10,3 +10,5 @@ work/scenes/
 work/check/*.png
 work/*.wav
 __pycache__/
+work/plate.png
+work/plate_valid.png
