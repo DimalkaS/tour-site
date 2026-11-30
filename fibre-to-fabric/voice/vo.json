@@ -1,0 +1,12 @@
+[
+ {"id": "L1", "t": 0.4, "en": "Every shirt starts as something very small."},
+ {"id": "L2", "t": 3.6, "en": "Look closer: fabric is yarn, yarn is fibre, and fibre comes from a seed."},
+ {"id": "L3", "t": 11.7, "en": "A cotton seed grows for 5 months, until its bolls burst open."},
+ {"id": "L4", "t": 16.8, "en": "The soft white bolls are picked."},
+ {"id": "L5", "t": 21.8, "en": "A gin pulls the fibre away from its seeds."},
+ {"id": "L6", "t": 25.1, "en": "Carding combs the tangles straight, into a rope called sliver."},
+ {"id": "L7", "t": 29.4, "en": "Spinning draws it thin and twists it tight. Now it's yarn."},
+ {"id": "L8", "t": 36.3, "en": "On the loom, warp and weft cross over and under, again and again."},
+ {"id": "L9", "t": 44.2, "en": "Then the cloth is dyed, washed and finished."},
+ {"id": "L10", "t": 49.6, "en": "7 steps, from one seed to the shirt you're wearing."}
+]

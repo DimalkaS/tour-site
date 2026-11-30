@@ -1,0 +1,12 @@
+[
+ {"id": "L1", "text": "Every shirt starts as something very small.", "voice": "af_heart", "speed": 0.9},
+ {"id": "L2", "text": "Look closer. Fabric is yarn, yarn is fibre, and fibre comes from a seed.", "voice": "af_heart", "speed": 0.92},
+ {"id": "L3", "text": "A cotton seed grows for five months, until its bolls burst open.", "voice": "af_heart", "speed": 0.9},
+ {"id": "L4", "text": "The soft white bolls are picked.", "voice": "af_heart", "speed": 0.9},
+ {"id": "L5", "text": "A gin pulls the fibre away from its seeds.", "voice": "af_heart", "speed": 0.92},
+ {"id": "L6", "text": "Carding combs the tangles straight, into a rope called sliver.", "voice": "af_heart", "speed": 0.92},
+ {"id": "L7", "text": "Spinning draws it thin and twists it tight. Now it's yarn.", "voice": "af_heart", "speed": 0.9},
+ {"id": "L8", "text": "On the loom, warp and weft cross over and under, again and again.", "voice": "af_heart", "speed": 0.9},
+ {"id": "L9", "text": "Then the cloth is dyed, washed and finished.", "voice": "af_heart", "speed": 0.9},
+ {"id": "L10", "text": "Seven steps, from one seed to the shirt you're wearing.", "voice": "af_heart", "speed": 0.9}
+]

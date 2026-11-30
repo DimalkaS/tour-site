@@ -1,0 +1,23 @@
+FIBRE TO FABRIC — a 60 s film in the Pictogram Motion style of the Lemo-Opuscar library
+
+Picture
+- Made entirely in code (Canvas2D): engine.js (adapted from the library's Pictogram Motion engine), film.js.
+  No generated images, no photos, no third-party artwork. No real brand, logo or event appears.
+
+Fonts (SIL Open Font License 1.1; licence texts in fonts/; files from the @fontsource npm packages)
+- Inter Tight — The Inter Project Authors (OFL)
+- DM Mono — The DM Mono Project Authors (OFL)
+
+Voice
+- Kokoro-82M v1.0 (hexgrad, Apache-2.0) via kokoro-onnx (MIT), voice af_heart. Text-to-speech, not a human recording.
+
+Music and sound
+- Original score and foley (mix.py): numpy/scipy synthesis and physically modelled plucked strings
+  (Lemo-Opuscar core/audio/pluck.py, Karplus–Strong: harp, koto presets). No samples.
+
+Tools
+- Rendering: Playwright headless Chromium; ffmpeg 7.0.2 static build (GPL), taken from the imageio-ffmpeg wheel.
+
+Facts
+- General cotton process (grow, pick, gin, card, spin, weave, dye). "About five months" from sowing to open bolls is
+  a common approximate figure; magnifications (×20, ×200, ×2000) are illustrative.
