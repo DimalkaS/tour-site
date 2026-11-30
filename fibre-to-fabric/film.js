@@ -42,7 +42,7 @@
 
   // ───────── sound / cue events (film seconds) ─────────
   const EV = [
-    { t: 0.0, type: 'open' }, { t: 0.5, type: 'title' }, { t: 2.5, type: 'target' },
+    { t: 0.0, type: 'open' }, { t: 0.0, type: 'title' }, { t: 2.5, type: 'target' },
     ...PUSH.map(([a]) => ({ t: a, type: 'push' })), ...PUSH.map(([, b]) => ({ t: b, type: 'land' })),
     { t: 8.5, type: 'seed' }, { t: 9.5, type: 'quarter' }, { t: 9.5, type: 'chapter' },
     { t: 11.5, type: 'rows' }, { t: 12.0, type: 'land_soft' }, { t: 12.5, type: 'sprout' }, { t: 13.0, type: 'leaf' }, { t: 13.5, type: 'leaf' },
@@ -129,7 +129,7 @@
     const lt = t, P = PAL.night;
     bg(ctx, 'night', 5, 'loom', lt);
     assemble(ctx, lt, (c) => { stageDisc(c, P.t[3], lt); c.save(); clipDisc(c); shirtLevel(c); c.restore(); }, 0.0, 0.45);
-    textBlock(ctx, lt, TX, 470, { title: ['ONE', 'SHIRT'], px: 230, fg: P.fg, meta: 'A COTTON T-SHIRT', d0: 0.5 });
+    textBlock(ctx, lt, TX, 470, { title: ['ONE', 'SHIRT'], px: 230, fg: P.fg, meta: 'A COTTON T-SHIRT', d0: 0.05 });
     // the target cell on the chest: a gold square that ticks in on 2.5
     const p = E.oExp(inv(2.5, 2.8, t));
     if (p > 0) {
@@ -189,7 +189,7 @@
     ctx.restore();
     if (e < 0.98) { const hh = half; ctx.strokeStyle = rgba(PAL.night.accent, 1 - e); ctx.lineWidth = 6; ctx.strokeRect(cx - hh, cy - hh, hh * 2, hh * 2); }
   }
-  const LABELS = [{ t: 3.4, w: 'FABRIC', x: '×20' }, { t: 5.3, w: 'YARN', x: '×200' }, { t: 7.2, w: 'FIBRE', x: '×2000' }];
+  const LABELS = [{ t: 3.4, w: 'FABRIC', x: '×20' }, { t: 5.3, w: 'YARN', x: '×200' }, { t: 6.6, w: 'FIBRE', x: '×2000' }];
   function push(ctx, t) {
     const lt = t - 3, P = PAL.night;
     bg(ctx, 'night', 5, 'loom', t);
@@ -218,7 +218,7 @@
     const bw = E.ioExp(inv(0, 0.3, lt)) * 900;
     ctx.fillStyle = blk; ctx.fillRect(0, 360, bw, 1080 - 360 - 230);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 360, bw, 490); ctx.clip();
-    textBlock(ctx, lt, TX, 640, { title: c.name, px: 250, fg, meta: 'CHAPTER ' + c.n, sub: c.sub, spx: 52, d0: 0.1, k: 0.8 });
+    textBlock(ctx, lt, TX, 640, { title: c.name, px: 250, fg, meta: 'CHAPTER ' + c.n, sub: c.sub, spx: 52, d0: 0.0, k: 0.6 });
     ctx.restore();
   }
 
@@ -729,9 +729,9 @@
     const t = A + lt, s = SHOTS[shotIdx(t)], out = [];
     const add = (id, text, x0, y0, x1, y1, pass) => out.push(pass ? { id, text, x0, y0, x1, y1, pass: true } : { id, text, x0, y0, x1, y1 });
     const inShot = (a, b) => t >= a && t < b;
-    if (inShot(1.1, 2.88)) add('t0', 'ONE SHIRT', 120, 250, 900, 700);
+    if (inShot(0.6, 2.88)) add('t0', 'ONE SHIRT', 120, 250, 900, 700);
     LABELS.forEach((L, i) => { if (inShot(L.t + 0.5, 9.38)) add('p' + i, L.w + ' ' + L.x, 120, 180 + i * 190, 900, 380 + i * 190); });
-    if (s.kind === 'chap' && t - s.t0 > 0.65 && t < s.t1 - 0.12) add('c' + s.i, CHAP[s.i].name + ' ' + CHAP[s.i].sub, 120, 420, 900, 760);
+    if (s.kind === 'chap' && t - s.t0 > 0.45 && t < s.t1 - 0.12) add('c' + s.i, CHAP[s.i].name + ' ' + CHAP[s.i].sub, 120, 420, 900, 760);
     const stepTitle = { grow: 1.1, pick: 0.75, gin: 0.75, card: 1.0, spin: 1.0, weave: 1.0, dye: 1.2 };
     if (stepTitle[s.kind] != null && t - s.t0 > stepTitle[s.kind] && t < s.t1 - 0.12) add(s.kind, s.kind.toUpperCase(), 120, 250, 900, 620);
     if (s.kind === 'wall' && inShot(52.4, 52.95)) STEPS.forEach((x, i) => { const [tx, ty] = tilePos(i); add('w' + i, x.name, tx, ty, tx + TW, ty + TH, true); });   // a recap of names already read
