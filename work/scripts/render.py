@@ -7,6 +7,9 @@ import numpy as np, cv2, skia
 sys.path.insert(0, os.path.dirname(__file__))
 import timeline as T
 import matte as MT
+import look as LK
+GRADE = os.environ.get('GRADE', '1') == '1'
+DENOISE = 'hqdn3d=2.5:2:4:3' if GRADE else 'null'
 
 W_, H_ = 1080, 1920
 FPS = T.FPS
@@ -640,7 +643,11 @@ def compose(img, L, piece, k, t):
     sh = cv2.resize(cv2.GaussianBlur(cv2.resize(aw[..., 0], (_bw, _bh)), (0, 0), 6), (W_, H_))
     sh = np.roll(np.roll(sh, 26, axis=0), 18, axis=1)[..., None]
     bg = bg * (1 - .45 * sh)                                          # soft drop shadow behind the host
-    out = grade(Fw) * aw + bg * (1 - aw)
+    if GRADE:
+        out = LK.look(Fw, LK.take_gain(piece["idx"])) * aw + bg * (1 - aw)
+        out = LK.light_wrap(out, aw, bg)
+    else:
+        out = grade(Fw) * aw + bg * (1 - aw)
     rgba = np.empty((H_, W_, 4), np.uint8); rgba[..., :3] = np.clip(out, 0, 255); rgba[..., 3] = 255
     surf = skia.Surface(rgba, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
     c = surf.getCanvas(); boxes = Boxes()
@@ -659,7 +666,7 @@ def compose(img, L, piece, k, t):
 
 def piece_frames(p):
     cmd = ["ffmpeg", "-v", "error", "-ss", f"{p['src_in']:.4f}", "-i", "raw/host.mp4", "-frames:v", str(p["frames"]),
-           "-vf", f"fps={FPS}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+           "-vf", f"fps={FPS},{DENOISE}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     pr = subprocess.Popen(cmd, stdout=subprocess.PIPE)
     for _ in range(p["frames"]):
         b = pr.stdout.read(W_ * H_ * 3)
@@ -693,11 +700,11 @@ def still(t):
     p = [q for q in L["pieces"] if q["out_start"] <= t + 1e-6][-1]
     k = int(round((t - p["out_start"]) * FPS))
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{p['src_in'] + k / FPS:.4f}", "-i", "raw/host.mp4", "-frames:v", "1",
-                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+                          "-vf", DENOISE, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     img = np.frombuffer(raw, np.uint8).reshape(H_, W_, 3)
     a, _ = compose(img, L, p, k, t)
     os.makedirs("work/check", exist_ok=True)
-    cv2.imwrite(f"work/check/still_{t:.2f}.png", cv2.cvtColor(a, cv2.COLOR_RGBA2BGR))
+    cv2.imwrite(f"work/check/still_{t:.2f}{os.environ.get('TAG', '')}.png", cv2.cvtColor(a, cv2.COLOR_RGBA2BGR))
 
 if __name__ == "__main__":
     if sys.argv[1] == "stills":

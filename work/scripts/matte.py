@@ -54,7 +54,7 @@ def refine(img, a, face=None):
     # 1b. wall-coloured pixels (light, low-saturation) connected to the background are background too
     hsv = cv2.cvtColor(img, cv2.COLOR_RGB2HSV).astype(np.float32)
     h_, s_, v_ = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-    wallish = (v_ > 110) & (s_ < 72)
+    wallish = (v_ > 110) & (s_ < 46)          # wall is near-neutral; pale skin is warmer than this
     # bottom-left corner holds the door frame + wall shadow beside the arm: key darker warm-grey tones there only
     corner = np.zeros((H_, W_), bool); corner[1450:, :330] = True
     wallish |= corner & (v_ > 70) & (s_ < 85) & (h_ >= 6) & (h_ <= 32)
