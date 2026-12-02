@@ -58,14 +58,15 @@ export function Guardian() {
     <section
       ref={root}
       id="guardian"
-      data-bg="#260C09"
+      data-bg="#E3C995"
       aria-labelledby="guardian-title"
-      className="scene relative h-[100svh] overflow-hidden"
+      className="scene theme-light relative h-[100svh] overflow-hidden"
+      style={{ background: 'linear-gradient(180deg,#F3E7BE 0%,#E3C995 55%,#D6A875 100%)' }}
     >
-      <div className="gd-temple absolute bottom-0 left-1/2 w-[190vw] -translate-x-1/2 opacity-30 md:w-[min(112vw,170svh)]">
+      <div className="gd-temple absolute bottom-0 left-1/2 w-[190vw] -translate-x-1/2 opacity-60 md:w-[min(112vw,170svh)]">
         <Asset name="temple_columns" className="w-full" />
       </div>
-      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 65% 45%, rgba(38,12,9,0) 0%, rgba(38,12,9,.65) 55%, #260C09 90%)' }} />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 30% 50%, rgba(243,231,190,.92) 0%, rgba(243,231,190,.55) 40%, rgba(243,231,190,0) 75%)' }} />
       <div
         className="gd-shine absolute right-[-10%] top-[10%] h-[90vmin] w-[90vmin] rounded-full opacity-0"
         style={{ background: 'radial-gradient(circle, rgba(233,181,45,.28), rgba(233,181,45,0) 65%)' }}
@@ -73,7 +74,7 @@ export function Guardian() {
 
       {/* temple pylon — SVG line drawing */}
       <svg
-        className="gd-gate absolute bottom-0 right-[-18%] h-[92svh] w-auto text-gold/70 md:right-[3%]"
+        className="gd-gate absolute bottom-0 right-[-18%] h-[92svh] w-auto text-rookwood/45 md:right-[3%]"
         viewBox="0 0 600 700"
         fill="none"
         stroke="currentColor"
@@ -92,22 +93,22 @@ export function Guardian() {
         <path d="M288 220C262 208 244 210 228 218M312 220C338 208 356 210 372 218" />
       </svg>
 
-      <ParticleField mode="dust" density={0.35} />
+      <ParticleField mode="sand" density={0.4} />
 
       <div className="gd-anubis absolute bottom-0 right-[-24%] h-[72svh] opacity-90 md:opacity-100 aspect-[1/2] md:right-[9%] md:h-[90svh]">
         <Asset name="anubis" alt="Anubis, jackal-headed guardian, holding a was-sceptre and an ankh" className="h-full w-full" />
         <span className="gd-eye" style={{ left: '52.8%', top: '20.9%' }} aria-hidden="true" />
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-burgundy via-burgundy/70 to-transparent md:hidden" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-chiffon via-chiffon/80 to-transparent md:hidden" />
 
       <div className="absolute bottom-[9svh] left-0 max-w-2xl px-6 md:bottom-auto md:left-[7vw] md:top-1/2 md:-translate-y-1/2">
-        <p className="gd-fadein kicker text-ochre">{CONTENT.guardian.kicker}</p>
+        <p className="gd-fadein kicker">{CONTENT.guardian.kicker}</p>
         <h2 id="guardian-title" className="gd-title heading mt-4 text-[clamp(2.6rem,8vw,7rem)] leading-[0.95] [perspective:600px]">
           <SplitChars text={CONTENT.guardian.title} />
         </h2>
         <span className="gd-fadein mt-6 block h-px w-32 bg-gradient-to-r from-goldenrod to-transparent" aria-hidden="true" />
-        <p className="gd-fadein mt-6 max-w-md font-body text-lg text-chiffon/85 md:text-xl">{CONTENT.guardian.body}</p>
+        <p className="gd-fadein mt-6 max-w-md font-body text-lg text-mahogany/85 md:text-xl">{CONTENT.guardian.body}</p>
       </div>
     </section>
   )

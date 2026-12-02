@@ -6,13 +6,13 @@ import { GlyphIcon, HieroglyphWall } from '../components/Glyphs'
 import { SplitChars } from '../components/SplitChars'
 import { GLYPHS } from '../lib/glyphs'
 
-// deterministic layout for the floating glyph particles: [left%, top%, size(px), depth]
+// floating glyph particles: [left%, top%, size(px), depth]
 const PARTICLES: [number, number, number, number][] = [
-  [12, 22, 26, 0.9], [22, 64, 18, 0.5], [30, 14, 14, 0.3], [78, 18, 22, 0.8], [86, 58, 28, 1],
-  [70, 72, 16, 0.4], [16, 44, 14, 0.35], [92, 34, 16, 0.45], [64, 10, 12, 0.25], [8, 78, 20, 0.7],
-  [38, 82, 14, 0.3], [58, 86, 18, 0.6], [44, 30, 12, 0.2], [82, 84, 22, 0.85],
+  [52, 18, 24, 0.9], [92, 22, 20, 0.7], [60, 70, 16, 0.4], [88, 62, 26, 1], [70, 12, 14, 0.3],
+  [96, 82, 18, 0.6], [48, 48, 14, 0.25], [78, 88, 20, 0.8], [6, 86, 16, 0.35], [40, 10, 12, 0.2],
 ]
 
+/** Chapter II — editorial split: story on the left, the pharaoh in golden light on the right. */
 export function Pharaoh() {
   const root = useRef<HTMLElement>(null)
 
@@ -25,56 +25,32 @@ export function Pharaoh() {
         const { reduce, mobile } = ctx.conditions as unknown as MQConditions
         if (reduce) return
 
-        // idle float on the hieroglyph particles (independent of scroll)
         q('.ph-float').forEach((el: Element, i: number) => {
-          gsap.to(el, {
-            y: i % 2 ? -16 : 14,
-            rotation: i % 3 ? 8 : -10,
-            duration: 3 + (i % 5) * 0.7,
-            ease: 'sine.inOut',
-            repeat: -1,
-            yoyo: true,
-          })
+          gsap.to(el, { y: i % 2 ? -16 : 14, rotation: i % 3 ? 8 : -10, duration: 3 + (i % 5) * 0.7, ease: 'sine.inOut', repeat: -1, yoyo: true })
         })
+
+        // begin revealing on approach, then hold (pin) while the light builds
+        if (!mobile) gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: '+=110%', pin: true, anticipatePin: 1 } })
 
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: {
-            trigger: root.current,
-            start: 'top top',
-            end: mobile ? '+=120%' : '+=190%',
-            scrub: 1,
-            pin: true,
-            anticipatePin: 1,
-          },
+          scrollTrigger: mobile
+            ? { trigger: root.current, start: 'top 80%', end: 'bottom 70%', scrub: 0.8 }
+            : { trigger: root.current, start: 'top 70%', end: () => `+=${window.innerHeight * 1.8}`, scrub: 1, invalidateOnRefresh: true },
         })
 
-        // the pharaoh emerges from the dark
-        tl.fromTo(
-          q('.ph-figure'),
-          mobile ? { scale: 0.8, opacity: 0.25 } : { scale: 0.74, opacity: 0.35, filter: 'brightness(0.2)' },
-          mobile
-            ? { scale: 1, opacity: 1, duration: 0.45, ease: 'power2.out' }
-            : { scale: 1, opacity: 1, filter: 'brightness(1)', duration: 0.34, ease: 'power2.out' },
-          0,
-        )
-          .fromTo(q('.ph-light'), { opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1.15, duration: 0.55 }, 0.08)
-          .fromTo(q('.ph-facelight'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.32)
-          .to(q('.ph-wall'), { yPercent: -10, duration: 1 }, 0)
-          .fromTo(q('.ph-obelisk'), { yPercent: 24, opacity: 0 }, { yPercent: -6, opacity: 0.9, duration: 1 }, 0)
-          .fromTo(
-            q('.ph-title .char'),
-            { opacity: 0, yPercent: 80, rotateX: -90 },
-            { opacity: 1, yPercent: 0, rotateX: 0, duration: 0.25, stagger: 0.008, ease: 'power2.out' },
-            0.34,
-          )
-          .fromTo(q('.ph-fadein'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.18, stagger: 0.06 }, 0.42)
-          .to(q('.ph-figure'), { scale: 1.08, duration: 0.4 }, 0.6)
+        tl.fromTo(q('.ph-figure'), { clipPath: 'inset(100% 0% 0% 0%)', yPercent: 8 }, { clipPath: 'inset(0% 0% 0% 0%)', yPercent: 0, duration: 0.4, ease: 'power2.out' }, 0)
+          .fromTo(q('.ph-light'), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.1, duration: 0.55 }, 0.05)
+          .fromTo(q('.ph-facelight'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3)
+          .fromTo(q('.ph-arch'), { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: 'power2.out' }, 0)
+          .to(q('.ph-wall'), { yPercent: -8, duration: 1 }, 0)
+          .fromTo(q('.ph-title .char'), { opacity: 0, yPercent: 80, rotateX: -90 }, { opacity: 1, yPercent: 0, rotateX: 0, duration: 0.25, stagger: 0.008, ease: 'power2.out' }, 0.12)
+          .fromTo(q('.ph-fadein'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.15, stagger: 0.05 }, 0.2)
+          .to(q('.ph-figure'), { scale: 1.05, duration: 0.4 }, 0.6)
 
-        // multi-layer parallax: deeper glyphs travel further
         q('.ph-glyph').forEach((el: Element) => {
           const depth = Number((el as HTMLElement).dataset.depth)
-          tl.fromTo(el, { y: depth * 160 }, { y: -depth * 260, duration: 1 }, 0)
+          tl.fromTo(el, { y: depth * 140 }, { y: -depth * 220, duration: 1 }, 0)
         })
       })
     },
@@ -85,50 +61,57 @@ export function Pharaoh() {
     <section
       ref={root}
       id="pharaoh"
-      data-bg="#260C09"
+      data-bg="#E9D9AE"
       aria-labelledby="pharaoh-title"
-      className="scene relative h-[100svh] overflow-hidden"
+      className="scene theme-light relative min-h-[100svh] overflow-hidden md:h-[100svh]"
+      style={{ background: 'linear-gradient(180deg,#F3E7BE 0%,#E9D3A2 55%,#D6A875 100%)' }}
     >
-      <HieroglyphWall className="ph-wall absolute inset-x-0 top-[-5%] h-[120%] text-gold/[0.06]" count={108} />
+      <HieroglyphWall className="ph-wall absolute inset-x-0 top-[-5%] h-[120%] text-rookwood/[0.07]" count={108} />
+      <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse at 72% 40%, rgba(243,231,190,.9), rgba(243,231,190,0) 55%)' }} />
 
-      <div
-        className="ph-light absolute left-1/2 top-[42%] h-[110vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(233,181,45,.42) 0%, rgba(184,135,56,.18) 30%, rgba(38,12,9,0) 62%)' }}
-      />
+      <div className="relative mx-auto grid h-full max-w-7xl items-center gap-6 px-6 pb-0 pt-28 md:grid-cols-[1fr_1.05fr] md:gap-10 md:px-10 md:pt-0">
+        {/* story */}
+        <div className="relative z-10 order-2 pb-16 md:order-1 md:pb-0">
+          <p className="ph-fadein kicker">{CONTENT.pharaoh.kicker}</p>
+          <h2 id="pharaoh-title" className="ph-title heading mt-5 text-[clamp(2.4rem,5.6vw,5.4rem)] leading-[0.98] [perspective:600px]">
+            <SplitChars text={CONTENT.pharaoh.title} />
+          </h2>
+          <span className="ph-fadein mt-7 block h-px w-28 bg-gradient-to-r from-gold to-transparent" aria-hidden="true" />
+          <p className="ph-fadein mt-6 max-w-md font-body text-xl leading-relaxed text-mahogany/85 md:text-2xl">{CONTENT.pharaoh.body}</p>
+          <ul className="ph-fadein mt-8 flex gap-3 text-rookwood/70" aria-hidden="true">
+            {['ankh', 'djed', 'falcon', 'ra', 'feather'].map((g) => (
+              <li key={g} className="grid h-11 w-11 place-items-center rounded-full border border-gold/60 bg-chiffon/60">
+                <GlyphIcon name={g} className="h-5 w-5" />
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <div className="ph-obelisk absolute bottom-[-2%] left-[5%] hidden h-[84svh] aspect-[160/820] md:block">
-        <Asset name="egyptian_obelisk" className="h-full w-full" />
+        {/* the pharaoh, framed by a temple arch */}
+        <div className="relative order-1 flex h-[58svh] items-end justify-center md:order-2 md:h-full">
+          <div className="ph-arch absolute bottom-0 left-1/2 h-[92%] w-[min(88%,460px)] -translate-x-1/2 origin-bottom rounded-t-full border border-gold/50 bg-gradient-to-b from-mahogany to-rookwood shadow-[inset_0_0_0_10px_rgba(243,231,190,.25),0_40px_80px_-30px_rgba(74,32,26,.6)]" aria-hidden="true" />
+          <div
+            className="ph-light absolute bottom-[18%] left-1/2 h-[80%] w-[80%] -translate-x-1/2 rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(233,181,45,.55) 0%, rgba(233,181,45,.15) 40%, rgba(233,181,45,0) 68%)' }}
+          />
+          <div className="ph-figure relative h-[96%] aspect-[600/760] max-w-full origin-bottom">
+            <Asset name="pharaoh" alt="A pharaoh in the royal nemes headdress and broad golden collar" className="h-full w-full" />
+            <div
+              className="ph-facelight pointer-events-none absolute left-[28%] top-[16%] h-[42%] w-[44%] rounded-full mix-blend-screen"
+              style={{ background: 'radial-gradient(circle, rgba(243,231,190,.38), rgba(233,181,45,.12) 45%, rgba(233,181,45,0) 70%)' }}
+            />
+          </div>
+        </div>
       </div>
-      <div className="ph-obelisk absolute bottom-[-2%] right-[5%] hidden h-[84svh] aspect-[160/820] md:block">
-        <Asset name="egyptian_obelisk" className="h-full w-full" />
-      </div>
-
-      <div className="ph-figure absolute bottom-0 left-1/2 h-[min(84svh,128vw)] aspect-[600/760] -translate-x-1/2 origin-bottom">
-        <Asset name="pharaoh" alt="A pharaoh in the royal nemes headdress and broad golden collar" className="h-full w-full" />
-        <div
-          className="ph-facelight pointer-events-none absolute left-[28%] top-[16%] h-[42%] w-[44%] rounded-full mix-blend-screen"
-          style={{ background: 'radial-gradient(circle, rgba(243,231,190,.38), rgba(233,181,45,.12) 45%, rgba(233,181,45,0) 70%)' }}
-        />
-      </div>
-
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-burgundy via-burgundy/80 to-transparent" />
 
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {PARTICLES.map(([l, t, s, d], i) => (
-          <span key={i} className="ph-glyph absolute text-goldenrod" data-depth={d} style={{ left: `${l}%`, top: `${t}%`, width: s, opacity: 0.25 + d * 0.55 }}>
+          <span key={i} className="ph-glyph absolute text-gold" data-depth={d} style={{ left: `${l}%`, top: `${t}%`, width: s, opacity: 0.35 + d * 0.5 }}>
             <span className="ph-float block">
               <GlyphIcon name={GLYPHS[(i * 3) % GLYPHS.length].name} className="block w-full" />
             </span>
           </span>
         ))}
-      </div>
-
-      <div className="absolute inset-x-0 bottom-[7svh] px-6 text-center">
-        <p className="ph-fadein kicker text-ochre">{CONTENT.pharaoh.kicker}</p>
-        <h2 id="pharaoh-title" className="ph-title heading mt-3 text-[clamp(2rem,6.4vw,5.6rem)] [perspective:600px]">
-          <SplitChars text={CONTENT.pharaoh.title} />
-        </h2>
-        <p className="ph-fadein mx-auto mt-3 max-w-lg font-body text-lg italic text-chiffon/80 md:text-xl">{CONTENT.pharaoh.body}</p>
       </div>
     </section>
   )

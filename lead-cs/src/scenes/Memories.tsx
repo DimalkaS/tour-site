@@ -117,20 +117,20 @@ export function Memories() {
   let photoIndex = -1
 
   return (
-    <section ref={root} id="memories" data-bg="#4A201A" aria-labelledby="memories-title" className="scene relative overflow-hidden md:h-[100svh]">
-      <Frieze className="absolute inset-x-0 top-[4svh] opacity-40" />
-      <Frieze reverse className="absolute inset-x-0 bottom-[4svh] hidden opacity-40 md:block" />
+    <section ref={root} id="memories" data-bg="#F3E7BE" aria-labelledby="memories-title" style={{ background: 'linear-gradient(180deg,#F3E7BE 0%,#EBDDB2 55%,#E3C995 100%)' }} className="scene theme-light relative overflow-hidden md:h-[100svh]">
+      <Frieze className="absolute inset-x-0 top-[4svh] opacity-60" />
+      <Frieze reverse className="absolute inset-x-0 bottom-[4svh] hidden opacity-60 md:block" />
 
       <div className="mm-track relative flex flex-col items-center gap-14 px-5 pb-24 md:h-full md:w-max md:flex-row md:gap-[6vw] md:px-0 md:pb-0">
         <span className="mm-thread absolute left-0 top-1/2 hidden h-px w-full origin-left bg-gradient-to-r from-gold/0 via-gold/50 to-gold/0 md:block" aria-hidden="true" />
 
         <header className="relative z-10 max-w-xl shrink-0 pt-28 md:w-[46vw] md:max-w-none md:pl-[9vw] md:pr-[2vw] md:pt-0">
-          <p className="kicker text-ochre">{memories.kicker}</p>
+          <p className="kicker">{memories.kicker}</p>
           <h2 id="memories-title" className="mm-title heading mt-4 text-[clamp(2.4rem,6.2vw,5.8rem)] leading-[0.98] [perspective:600px]">
             <SplitChars text={memories.title} />
           </h2>
-          <p className="mt-6 max-w-md font-body text-lg text-chiffon/80 md:text-xl">{memories.body}</p>
-          <p className="mt-8 flex items-center gap-3 font-head text-[11px] uppercase tracking-[0.3em] text-gold">
+          <p className="mt-6 max-w-md font-body text-lg text-mahogany/80 md:text-xl">{memories.body}</p>
+          <p className="mt-8 flex items-center gap-3 font-head text-[11px] uppercase tracking-[0.3em] text-rookwood">
             <GlyphIcon name="eye" className="h-4 w-4" /> {memories.credit}
           </p>
         </header>
@@ -142,7 +142,7 @@ export function Memories() {
                 <span className="grid h-14 w-14 place-items-center rounded-full border border-goldenrod/70 bg-burgundy text-goldenrod shadow-[0_0_0_6px_rgba(38,12,9,.8),0_0_30px_rgba(233,181,45,.25)]" aria-hidden="true">
                   <GlyphIcon name={['ra', 'water', 'cobra', 'ankh'][i % 4]} className="h-7 w-7" />
                 </span>
-                <p className="font-display text-xl leading-tight text-chiffon md:text-2xl">{item.text}</p>
+                <p className="font-display text-xl leading-tight text-mahogany md:text-2xl">{item.text}</p>
               </div>
             )
           }
@@ -164,8 +164,8 @@ export function Memories() {
                 </span>
               </button>
               <figcaption className="mt-4 flex items-baseline gap-3">
-                <span className="font-display text-sm text-gold">{ROMAN[n]}</span>
-                <span className="font-body text-lg italic text-chiffon/85">{item.caption}</span>
+                <span className="font-display text-sm text-rookwood">{ROMAN[n]}</span>
+                <span className="font-body text-lg italic text-mahogany/85">{item.caption}</span>
               </figcaption>
             </figure>
           )

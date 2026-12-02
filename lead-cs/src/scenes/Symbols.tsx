@@ -67,6 +67,7 @@ export function Symbols() {
             const art = item.querySelector('.sy-art')
             const st = { trigger: item, containerAnimation: move, start: 'left 92%', end: 'center 58%', scrub: true }
             gsap.fromTo(art, ENTRANCES[key].from, { ...ENTRANCES[key].to, ease: 'power2.out', scrollTrigger: st })
+            gsap.fromTo(item.querySelector('.medallion'), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, ease: 'power2.out', scrollTrigger: { ...st, end: 'left 50%' } })
             gsap.fromTo(item.querySelectorAll('.sy-copy > *'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: 0.1, ease: 'power2.out', scrollTrigger: { ...st, start: 'left 75%' } })
           })
         } else {
@@ -77,6 +78,7 @@ export function Symbols() {
           })
           q('.sy-item').forEach((item: Element) => {
             const key = (item as HTMLElement).dataset.key!
+            gsap.fromTo(item.querySelector('.medallion'), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.1, scrollTrigger: { trigger: item, start: 'top 80%', toggleActions: 'play none none reverse' } })
             gsap.fromTo(item.querySelector('.sy-art'), ENTRANCES[key].from, {
               ...ENTRANCES[key].to,
               duration: 1.3,
@@ -100,23 +102,24 @@ export function Symbols() {
     <section
       ref={root}
       id="symbols"
-      data-bg="#4A201A"
+      data-bg="#F3E7BE"
       aria-labelledby="symbols-title"
-      className="scene relative overflow-hidden md:h-[100svh]"
+      className="scene theme-light relative overflow-hidden md:h-[100svh]"
+      style={{ background: 'linear-gradient(180deg,#F3E7BE 0%,#EBDDB2 60%,#E3C995 100%)' }}
     >
       <div
         className="pointer-events-none absolute inset-0"
-        style={{ background: 'radial-gradient(ellipse at 50% 55%, rgba(184,135,56,.14), rgba(74,32,26,0) 60%)' }}
+        style={{ background: 'radial-gradient(ellipse at 50% 55%, rgba(233,181,45,.18), rgba(233,181,45,0) 60%)' }}
       />
       <div className="sy-track relative flex flex-col md:h-full md:w-max md:flex-row md:items-center">
         <span className="sy-line absolute left-0 top-[62%] hidden h-px w-full origin-left bg-gradient-to-r from-gold/0 via-gold/50 to-gold/0 md:block" aria-hidden="true" />
 
         <div className="sy-intro flex shrink-0 flex-col justify-center px-6 pb-6 pt-28 md:w-[52vw] md:py-0 md:pl-[9vw] md:pr-[4vw]">
-          <p className="kicker text-ochre">{symbols.kicker}</p>
+          <p className="kicker">{symbols.kicker}</p>
           <h2 id="symbols-title" className="sy-title heading mt-4 text-[clamp(2.6rem,7vw,6.5rem)] leading-[0.95] [perspective:600px]">
             <SplitChars text={symbols.title} />
           </h2>
-          <p className="mt-6 max-w-md font-body text-lg text-chiffon/80 md:text-xl">{symbols.body}</p>
+          <p className="mt-6 max-w-md font-body text-lg text-mahogany/80 md:text-xl">{symbols.body}</p>
           <p className="mt-10 hidden items-center gap-3 font-head text-xs uppercase tracking-[0.35em] text-gold md:flex" aria-hidden="true">
             Scroll <span className="block h-px w-16 bg-gold" /> →
           </p>
@@ -128,18 +131,19 @@ export function Symbols() {
             data-key={s.key}
             className="sy-item relative flex shrink-0 flex-col items-center justify-center px-6 py-14 text-center md:h-full md:w-[42vw] md:py-0"
           >
-            <span className="pointer-events-none absolute left-1/2 top-[8%] -translate-x-1/2 font-display text-[clamp(5rem,14vw,12rem)] leading-none text-gold/[0.08] md:top-[10%]" aria-hidden="true">
+            <span className="pointer-events-none absolute left-1/2 top-[8%] -translate-x-1/2 font-display text-[clamp(5rem,14vw,12rem)] leading-none text-rookwood/[0.07] md:top-[10%]" aria-hidden="true">
               {ROMAN[i]}
             </span>
-            <div className="sy-float">
+            <div className="sy-float relative">
+              <span className="medallion" aria-hidden="true" />
               <div className={`sy-art relative ${s.key === 'wings' ? 'h-[22svh] w-[86vw] md:h-[26svh] md:w-[40vw]' : 'h-[36svh] w-[70vw] md:h-[46svh] md:w-[30vw]'}`}>
                 <Asset name={s.asset as AssetName} alt={s.name} className="h-full w-full drop-shadow-[0_20px_40px_rgba(38,12,9,0.6)]" />
               </div>
             </div>
             <div className="sy-copy mt-8 md:mt-12">
-              <p className="font-head text-xs uppercase tracking-[0.4em] text-gold">{ROMAN[i]}</p>
-              <h3 className="mt-2 font-display text-2xl text-chiffon md:text-3xl">{s.name}</h3>
-              <p className="mx-auto mt-2 max-w-xs font-body text-lg italic text-chiffon/70">{s.meaning}</p>
+              <p className="font-head text-xs uppercase tracking-[0.4em] text-rookwood">{ROMAN[i]}</p>
+              <h3 className="mt-2 font-display text-2xl text-mahogany md:text-3xl">{s.name}</h3>
+              <p className="mx-auto mt-2 max-w-xs font-body text-lg italic text-mahogany/75">{s.meaning}</p>
             </div>
           </article>
         ))}

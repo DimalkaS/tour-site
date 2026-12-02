@@ -31,7 +31,7 @@ export function Finale() {
 
         // the sun sets behind the horizon while the legacy rises
         tl.fromTo(q('.fn-sun'), { yPercent: -25 }, { yPercent: 105, duration: 1 }, 0)
-          .fromTo(q('.fn-dusk'), { opacity: 0 }, { opacity: 0.75, duration: 1 }, 0)
+          .fromTo(q('.fn-dusk'), { opacity: 0 }, { opacity: 0.45, duration: 1 }, 0)
           .fromTo(q('.fn-pyramids'), { scale: 1.18, yPercent: 6 }, { scale: 1, yPercent: 0, duration: 1 }, 0)
           .fromTo(
             q('.fn-logo .logo-piece'),
@@ -66,27 +66,27 @@ export function Finale() {
     <section ref={root} id="finale" data-bg="#4A201A" aria-labelledby="finale-title" className="scene relative h-[100svh] overflow-hidden">
       <div
         className="absolute inset-0"
-        style={{ background: 'linear-gradient(180deg,#260C09 0%,#4A201A 26%,#642A24 46%,#B88738 62%,#E9B52D 71%,#D6A875 72%)' }}
+        style={{ background: 'linear-gradient(180deg,#4A201A 0%,#642A24 22%,#A77E61 42%,#D6A875 56%,#E9B52D 66%,#F3E7BE 71.5%,#D6A875 72%)' }}
       />
       <div className="absolute inset-x-0 top-0 h-[72%] overflow-hidden">
         <div className="fn-sun absolute left-1/2 top-[34%] w-[min(70vmin,560px)] -translate-x-1/2">
           <Asset name="sun" className="w-full" />
         </div>
       </div>
-      <div className="fn-dusk pointer-events-none absolute inset-0 bg-gradient-to-b from-burgundy via-burgundy/60 to-transparent opacity-0" />
+      <div className="fn-dusk pointer-events-none absolute inset-0 bg-gradient-to-b from-mahogany via-rookwood/40 to-transparent opacity-0" />
 
       <div
         className="fn-pyramids absolute left-1/2 w-[210vw] -translate-x-1/2 origin-bottom md:w-[min(150vw,160svh)]"
         style={{ bottom: 'calc(28% - min(210vw, 160svh) * 0.045)' }}
       >
-        <Asset name="pyramids" className="w-full [filter:brightness(.22)_sepia(.6)_saturate(1.4)]" />
+        <Asset name="pyramids" className="w-full [filter:brightness(.32)_sepia(.7)_saturate(1.5)]" />
       </div>
-      <div className="absolute inset-x-0 bottom-0 top-[71.5%] bg-gradient-to-b from-mahogany to-burgundy" />
+      <div className="absolute inset-x-0 bottom-0 top-[71.5%] bg-gradient-to-b from-rookwood to-mahogany" />
       <div className="absolute inset-x-0 top-[71.5%] h-px bg-gradient-to-r from-transparent via-goldenrod/80 to-transparent" />
 
       <ParticleField mode="dust" density={0.55} />
 
-      <div className="absolute inset-x-0 top-[11svh] flex flex-col items-center px-5 text-center md:top-[9svh]">
+      <div className="absolute inset-x-0 top-[11svh] flex flex-col [text-shadow:0_4px_30px_rgba(38,12,9,.5)] items-center px-5 text-center md:top-[9svh]">
         <Logo className="fn-logo text-[clamp(2.4rem,9vw,6.5rem)]" />
         <h2 id="finale-title" className="fn-title heading mt-5 text-[clamp(1.7rem,4.8vw,3.8rem)] [perspective:600px]">
           <SplitChars text={CONTENT.finale.title} />

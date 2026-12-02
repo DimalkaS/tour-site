@@ -104,7 +104,7 @@ export function AncientWorld() {
     <section
       ref={root}
       id="ancient"
-      data-bg="#4A201A"
+      data-bg="#D6A875"
       aria-labelledby="ancient-title"
       className="scene relative h-[100svh] overflow-hidden"
     >
@@ -112,7 +112,7 @@ export function AncientWorld() {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg,#260C09 0%,#4A201A 28%,#642A24 52%,#A77E61 74%,#D6A875 86%,#E9B52D 100%)',
+            'linear-gradient(180deg,#642A24 0%,#A77E61 30%,#D6A875 52%,#E9B52D 76%,#F3E7BE 100%)',
         }}
       />
       <div
@@ -151,14 +151,14 @@ export function AncientWorld() {
       <GlyphColumn className="aw-col absolute right-[3vw] top-[12%] hidden text-goldenrod/80 sm:flex" offset={5} />
 
       <div className="aw-text absolute inset-x-0 top-[11svh] px-6 text-center [text-shadow:0_2px_18px_rgba(38,12,9,.85)]">
-        <p className="aw-fadein kicker text-ochre">{CONTENT.ancient.kicker}</p>
+        <p className="aw-fadein kicker text-chiffon">{CONTENT.ancient.kicker}</p>
         <h2 id="ancient-title" className="aw-title heading mt-4 text-[clamp(2.2rem,7vw,6rem)] [perspective:600px]">
           <SplitChars text={CONTENT.ancient.title} />
         </h2>
-        <p className="aw-fadein mx-auto mt-5 max-w-xl font-body text-lg text-chiffon/85 md:text-xl">{CONTENT.ancient.body}</p>
+        <p className="aw-fadein mx-auto mt-5 max-w-xl font-body text-lg text-chiffon md:text-xl">{CONTENT.ancient.body}</p>
       </div>
 
-      <div className="aw-veil absolute inset-0 origin-bottom bg-burgundy" style={{ transform: 'scaleY(0)' }} />
+      <div className="aw-veil absolute inset-0 origin-bottom" style={{ transform: 'scaleY(0)', background: 'linear-gradient(to top,#F3E7BE 0%,#F3E7BE 35%,rgba(243,231,190,.6) 70%,rgba(243,231,190,0) 100%)' }} />
     </section>
   )
 }

@@ -69,7 +69,7 @@ export function Opening() {
           .to(q('.op-sun-wrap'), { yPercent: -30, ease: 'none' }, 0)
           .to(q('.op-content'), { yPercent: -25, opacity: 0, ease: 'none' }, 0)
           .to(q('.op-enter-wrap'), { opacity: 0, ease: 'none', duration: 0.3 }, 0)
-          .to(q('.op-fade'), { opacity: 1, ease: 'none', duration: 0.5 }, 0.5)
+          .to(q('.op-fade'), { opacity: 0.45, ease: 'none', duration: 0.5 }, 0.5)
       })
     },
     { scope: root },
@@ -79,9 +79,10 @@ export function Opening() {
     <section
       ref={root}
       id="opening"
-      data-bg="#260C09"
+      data-bg="#642A24"
       aria-labelledby="opening-title"
       className="scene relative h-[100svh] overflow-hidden"
+      style={{ background: 'linear-gradient(180deg,#4A201A 0%,#642A24 34%,#A77E61 62%,#D6A875 82%)' }}
     >
       <div className="op-cam-intro absolute inset-0">
         <div className="op-cam-scroll absolute inset-0 origin-[50%_72%]">
@@ -89,24 +90,24 @@ export function Opening() {
             className="op-glow absolute left-1/2 top-[66%] h-[150vmax] w-[150vmax] -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
               background:
-                'radial-gradient(circle, rgba(233,181,45,.38) 0%, rgba(184,135,56,.16) 18%, rgba(100,42,36,.12) 32%, rgba(38,12,9,0) 52%)',
+                'radial-gradient(circle, rgba(243,231,190,.55) 0%, rgba(233,181,45,.4) 14%, rgba(233,181,45,.12) 32%, rgba(233,181,45,0) 52%)',
             }}
           />
-          <HieroglyphWall className="op-wall absolute inset-0 text-gold/[0.07]" count={84} />
+          <HieroglyphWall className="op-wall absolute inset-0 text-chiffon/[0.08]" count={84} />
           <div className="op-sun-wrap absolute left-1/2 top-[66%] w-[min(78vw,600px)] -translate-x-1/2 -translate-y-1/2">
             <Asset name="sun" eager className="op-sun w-full" />
           </div>
           <div className="op-pyramids absolute bottom-[-2%] left-1/2 w-[190vw] -translate-x-1/2 md:w-[min(118vw,130svh)]">
             <Asset name="pyramids" eager alt="" className="w-full" />
           </div>
-          <div className="absolute inset-x-0 bottom-0 h-[22%] bg-gradient-to-t from-burgundy via-burgundy/70 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-[22%] bg-gradient-to-t from-[#A77E61] via-[#A77E61]/60 to-transparent" />
         </div>
       </div>
 
       <ParticleField className="op-sand" mode="sand" density={0.8} />
 
-      <div className="op-content absolute inset-x-0 top-[17svh] flex flex-col items-center px-4 text-center md:top-[14svh]">
-        <p className="op-kicker kicker mb-5 text-ochre">{CONTENT.opening.kicker}</p>
+      <div className="op-content absolute [text-shadow:0_4px_30px_rgba(38,12,9,.45)] inset-x-0 top-[17svh] flex flex-col items-center px-4 text-center md:top-[14svh]">
+        <p className="op-kicker kicker mb-5 text-chiffon/90">{CONTENT.opening.kicker}</p>
         <Logo as="h1" id="opening-title" className="op-logo text-[clamp(2.6rem,12.5vw,10.5rem)] [perspective:600px]" />
         <span className="op-rule mt-5 block h-px w-[min(60vw,420px)] origin-center bg-gradient-to-r from-transparent via-goldenrod to-transparent" aria-hidden="true" />
         <p className="op-tagline mt-5 font-body text-lg italic text-chiffon/85 md:text-2xl">{CONTENT.opening.tagline}</p>
@@ -123,7 +124,7 @@ export function Opening() {
         </div>
       </div>
 
-      <div className="op-fade pointer-events-none absolute inset-0 bg-mahogany opacity-0" />
+      <div className="op-fade pointer-events-none absolute inset-0 bg-rookwood opacity-0" />
       <div className="op-veil pointer-events-none absolute inset-0 bg-[#0d0302]" />
     </section>
   )

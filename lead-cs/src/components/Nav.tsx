@@ -72,7 +72,7 @@ export function Nav() {
         <button
           type="button"
           onClick={() => scrollToTarget(0)}
-          className="pointer-events-auto font-display text-sm font-semibold tracking-[0.25em] text-chiffon/90 transition-colors hover:text-goldenrod"
+          className="nav-pill pointer-events-auto font-display text-sm font-semibold tracking-[0.25em] text-chiffon transition-colors hover:text-goldenrod"
           aria-label={`${EVENT_NAME} — back to top`}
         >
           {EVENT_NAME}
@@ -84,7 +84,7 @@ export function Nav() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="site-menu"
-          className="pointer-events-auto group flex items-center gap-3 font-head text-xs font-semibold uppercase tracking-[0.35em] text-chiffon/90 hover:text-goldenrod"
+          className="nav-pill pointer-events-auto group flex items-center gap-3 font-head text-xs font-semibold uppercase tracking-[0.35em] text-chiffon hover:text-goldenrod"
         >
           <span>{open ? 'Close' : 'Menu'}</span>
           <span className="relative block h-3 w-7" aria-hidden="true">
@@ -94,7 +94,7 @@ export function Nav() {
         </button>
       </header>
 
-      <div className="pointer-events-none fixed bottom-5 left-5 z-40 hidden items-center gap-3 font-head text-[11px] uppercase tracking-[0.3em] text-chiffon/70 md:left-10 md:flex" aria-hidden="true">
+      <div className="pointer-events-none nav-pill fixed bottom-5 left-5 z-40 hidden items-center gap-3 font-head text-[11px] uppercase tracking-[0.3em] text-chiffon/80 md:left-10 md:flex" aria-hidden="true">
         <span ref={counter} className="font-display text-base text-goldenrod">01</span>
         <span className="h-px w-10 bg-gold/60" />
         <span ref={label}>{CONTENT.nav[0].label}</span>

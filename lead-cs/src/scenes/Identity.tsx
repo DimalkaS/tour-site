@@ -63,13 +63,14 @@ export function Identity() {
     <section
       ref={root}
       id="identity"
-      data-bg="#260C09"
+      data-bg="#642A24"
       aria-labelledby="identity-title"
       className="scene relative flex h-[100svh] items-center justify-center overflow-hidden"
+      style={{ background: 'radial-gradient(ellipse at 50% 45%, #8a4a2e 0%, #642A24 40%, #4A201A 100%)' }}
     >
       <div
         className="id-glow pointer-events-none absolute left-1/2 top-1/2 h-[120vmin] w-[120vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(233,181,45,.26) 0%, rgba(184,135,56,.1) 32%, rgba(38,12,9,0) 62%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(233,181,45,.38) 0%, rgba(233,181,45,.14) 32%, rgba(233,181,45,0) 62%)' }}
       />
 
       <Frieze className="id-frieze absolute inset-x-0 top-[7svh] opacity-80" />
@@ -82,7 +83,7 @@ export function Identity() {
         <span className="id-vline absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-gold/0 via-gold/60 to-gold/0" />
         <span className="id-vline absolute right-0 top-0 h-full w-px origin-bottom bg-gradient-to-b from-gold/0 via-gold/60 to-gold/0" />
         {['left-0 top-0', 'right-0 top-0', 'left-0 bottom-0', 'right-0 bottom-0'].map((pos) => (
-          <span key={pos} className={`id-corner absolute ${pos} -m-2 block h-4 w-4 rotate-45 border border-goldenrod bg-burgundy`} />
+          <span key={pos} className={`id-corner absolute ${pos} -m-2 block h-4 w-4 rotate-45 border border-goldenrod bg-mahogany`} />
         ))}
       </div>
 
@@ -90,7 +91,7 @@ export function Identity() {
         <div className="id-wing w-[min(76vw,540px)]">
           <Asset name="winged_sun" className="w-full" />
         </div>
-        <p className="id-sub kicker mt-6 text-ochre">{CONTENT.identity.kicker}</p>
+        <p className="id-sub kicker mt-6 text-chiffon/90">{CONTENT.identity.kicker}</p>
         <Logo as="h2" id="identity-title" className="id-logo mt-4 text-[clamp(2.8rem,12.5vw,11rem)] drop-shadow-[0_10px_40px_rgba(233,181,45,0.25)]" />
         <div className="id-sub mt-6 flex items-center gap-4 text-goldenrod" aria-hidden="true">
           <span className="h-px w-16 bg-gradient-to-r from-transparent to-gold md:w-28" />
