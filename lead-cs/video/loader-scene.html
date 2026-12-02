@@ -1,0 +1,515 @@
+<!doctype html>
+<!--
+  LEAD CS 13.0 — "The Guardian Awakens" loading loop.
+  Deterministic animation: window.renderFrame(t) draws the exact frame for
+  time t (0–8 s). video/render.cjs steps it at 24 fps and encodes the video.
+  Open this file in a browser to preview it live (it loops automatically).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>LEAD CS 13.0 — Guardian loader</title>
+<style>
+  html, body { margin: 0; background: #0d0302; overflow: hidden; }
+  svg { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="colL" x1="0" x2="1"><stop offset="0" stop-color="#4A201A"/><stop offset=".55" stop-color="#A77E61"/><stop offset="1" stop-color="#D6A875"/></linearGradient>
+    <linearGradient id="colR" x1="1" x2="0"><stop offset="0" stop-color="#4A201A"/><stop offset=".55" stop-color="#A77E61"/><stop offset="1" stop-color="#D6A875"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A201A"/><stop offset=".5" stop-color="#642A24"/><stop offset="1" stop-color="#A77E61"/></linearGradient>
+    <linearGradient id="wallL" x1="0" x2="1"><stop offset="0" stop-color="#4A201A"/><stop offset="1" stop-color="#260C09"/></linearGradient>
+    <linearGradient id="wallR" x1="1" x2="0"><stop offset="0" stop-color="#4A201A"/><stop offset="1" stop-color="#260C09"/></linearGradient>
+    <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0302"/><stop offset="1" stop-color="#260C09"/></linearGradient>
+    <radialGradient id="door" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="#F3E7BE"/><stop offset=".4" stop-color="#E9B52D"/><stop offset="1" stop-color="#B88738"/></radialGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#E9B52D" stop-opacity=".8"/><stop offset="1" stop-color="#E9B52D" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pool"><stop offset="0" stop-color="#E9B52D" stop-opacity=".35"/><stop offset="1" stop-color="#E9B52D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B52D" stop-opacity=".9"/><stop offset="1" stop-color="#E9B52D" stop-opacity="0"/></linearGradient>
+    <radialGradient id="dark" gradientUnits="userSpaceOnUse" cx="960" cy="640" r="600">
+      <stop id="dIn" offset="0" stop-color="#0d0302" stop-opacity=".9"/>
+      <stop id="dMid" offset=".55" stop-color="#0d0302" stop-opacity=".95"/>
+      <stop id="dOut" offset="1" stop-color="#0d0302" stop-opacity=".97"/>
+    </radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#0d0302" stop-opacity="0"/><stop offset="1" stop-color="#0d0302" stop-opacity=".85"/></radialGradient>
+    <linearGradient id="linen" x1="0" x2="1"><stop offset="0" stop-color="#F3E7BE"/><stop offset=".6" stop-color="#E6D5A8"/><stop offset="1" stop-color="#B9996F"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E7BE"/><stop offset=".35" stop-color="#E9B52D"/><stop offset="1" stop-color="#B88738"/></linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glowS" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+    <clipPath id="headClip"><ellipse cx="0" cy="-580" rx="54" ry="64"/></clipPath>
+    <clipPath id="torsoClip"><path id="torsoPathC" d=""/></clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feColorMatrix values="0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .75 0 0 0 .07 0"/></filter>
+  </defs>
+
+  <g id="world"></g>
+  <g id="mummy"></g>
+  <rect id="darkness" x="0" y="0" width="1920" height="1080" fill="url(#dark)"/>
+  <g id="emissive"></g>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+  <rect id="grainRect" width="1920" height="1080" filter="url(#grain)"/>
+</svg>
+
+<script>
+/* ═════════════════ helpers ═════════════════ */
+const NS = 'http://www.w3.org/2000/svg'
+const el = (tag, attrs = {}, parent) => {
+  const e = document.createElementNS(NS, tag)
+  for (const k in attrs) e.setAttribute(k, attrs[k])
+  if (parent) parent.appendChild(e)
+  return e
+}
+const set = (e, attrs) => { for (const k in attrs) e.setAttribute(k, attrs[k]) }
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const lerp = (a, b, k) => a + (b - a) * k
+const smooth = (a, b, t) => { const k = clamp((t - a) / (b - a)); return k * k * (3 - 2 * k) }
+const easeOut = (k) => 1 - Math.pow(1 - clamp(k), 3)
+const TAU = Math.PI * 2
+const r2 = (v) => Math.round(v * 100) / 100
+// deterministic random
+let seed = 1313
+const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
+
+const GLYPHS = {
+  ra: { d: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zm0 3a6 6 0 1 1 0 12a6 6 0 1 1 0-12zm0 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4z', e: 1 },
+  water: { d: 'M1 13L4 10L7 13L10 10L13 13L16 10L19 13L22 10L23 11.5L19 15.5L16 12.5L13 15.5L10 12.5L7 15.5L4 12.5L2 14.5Z' },
+  reed: { d: 'M12 2C15 6 16 12 13 18L13 22L11 22L11 18C8 12 9 6 12 2Z' },
+  falcon: { d: 'M3 21L6.5 14.5C6 9 9 5 13 5C15 5 16 6 17 7L21 8L17 9.2C17 12 16 14 14.5 16L18.5 21Z' },
+  eye: { d: 'M2 12C6 7 18 7 22 12C18 16.5 6 16.5 2 12ZM12 9.4a2.6 2.6 0 1 0 0.01 0Z', e: 1 },
+  ankh: { d: 'M12 2C15 2 16.5 4.5 16.5 7C16.5 9 15 10.5 14 11L20 11L20 13.5L13.3 13.5L14 22L10 22L10.7 13.5L4 13.5L4 11L10 11C9 10.5 7.5 9 7.5 7C7.5 4.5 9 2 12 2ZM12 4C10.7 4 9.8 5.3 9.8 7C9.8 8.6 10.8 9.8 12 10.2C13.2 9.8 14.2 8.6 14.2 7C14.2 5.3 13.3 4 12 4Z', e: 1 },
+  loaf: { d: 'M3 18C3 10.5 21 10.5 21 18Z' },
+  cobra: { d: 'M5 21L19 21L19 19L9 19C7 19 7 17 9 16C13 14 13 8 11 5C10 3 7 3 6 5L8 6C9 5 10 6 10 8C10 11 8 13 6 14C3 16 3 21 5 21Z' },
+  scarab: { d: 'M12 3C14 3 15 4.5 15 6L17 5L18 6L15.5 8C17.5 9.5 18 12 18 14C18 18 15 21 12 21C9 21 6 18 6 14C6 12 6.5 9.5 8.5 8L6 6L7 5L9 6C9 4.5 10 3 12 3Z' },
+  feather: { d: 'M10 22L10 8C10 4 13 2 15.5 2C14.5 5 14.5 9 12.3 12L12.3 22Z' },
+  djed: { d: 'M6 3H18V4.6H6ZM6 6H18V7.6H15V9H18V10.6H15V12H18V13.6H15V22H9V13.6H6V12H9V10.6H6V9H9V7.6H6Z' },
+  arm: { d: 'M2 14L14 11C16 9 20 9 22 10L22 13L15 14L3 17Z' },
+}
+const GNAMES = Object.keys(GLYPHS)
+
+/* ═════════════════ camera / corridor projection ═════════════════ */
+const VX = 960, VY = 430, HCAM = 520
+const P = (X, Y, z) => [VX + X / z, VY + (HCAM - Y) / z]
+const pts = (arr) => arr.map((p) => p.map(r2).join(',')).join(' ')
+
+const world = document.getElementById('world')
+const emissive = document.getElementById('emissive')
+
+/* ── static corridor ── */
+el('rect', { width: 1920, height: 1080, fill: '#0d0302' }, world)
+const ZN = 0.55, ZF = 14
+const WX = 900, WH = 1700
+// ceiling
+el('polygon', { points: pts([P(-WX, WH, ZN), P(WX, WH, ZN), P(WX, WH, ZF), P(-WX, WH, ZF)]), fill: 'url(#ceil)' }, world)
+// walls
+el('polygon', { points: pts([P(-WX, 0, ZN), P(-WX, 0, ZF), P(-WX, WH, ZF), P(-WX, WH, ZN)]), fill: 'url(#wallL)' }, world)
+el('polygon', { points: pts([P(WX, 0, ZN), P(WX, 0, ZF), P(WX, WH, ZF), P(WX, WH, ZN)]), fill: 'url(#wallR)' }, world)
+// floor
+el('polygon', { points: pts([P(-WX, 0, ZN), P(WX, 0, ZN), P(WX, 0, ZF), P(-WX, 0, ZF)]), fill: 'url(#floor)' }, world)
+const tiles = el('g', { stroke: '#260C09', 'stroke-width': 1.4, opacity: 0.45 }, world)
+for (let X = -WX; X <= WX; X += 150) el('line', { x1: P(X, 0, ZN)[0], y1: P(X, 0, ZN)[1], x2: P(X, 0, ZF)[0], y2: P(X, 0, ZF)[1] }, tiles)
+for (let z = 0.7; z < ZF; z *= 1.28) el('line', { x1: P(-WX, 0, z)[0], y1: P(-WX, 0, z)[1], x2: P(WX, 0, z)[0], y2: P(WX, 0, z)[1] }, tiles)
+// far wall + glowing doorway (the distant golden light)
+el('polygon', { points: pts([P(-WX, 0, ZF), P(WX, 0, ZF), P(WX, WH, ZF), P(-WX, WH, ZF)]), fill: '#260C09' }, world)
+const [dx0, dy0] = P(-110, 0, ZF), [dx1, dy1] = P(110, 560, ZF)
+el('rect', { x: dx0, y: dy1, width: dx1 - dx0, height: dy0 - dy1, fill: 'url(#door)' }, world)
+
+// light beams from the doorway (volumetric shafts) — opacity animated
+const beams = el('g', { opacity: 0.1, style: 'mix-blend-mode:screen' }, world)
+;[[-520, 0, 1.4], [-200, 0, 0.9], [160, 0, 0.9], [480, 0, 1.4], [0, 0, 0.7]].forEach(([X, , z]) => {
+  const a = P(X - 70, 0, z), b = P(X + 70, 0, z)
+  el('polygon', { points: pts([[dx0 + 6, dy1 + 10], [dx1 - 6, dy1 + 10], b, a]), fill: 'url(#beam)', opacity: 0.55 }, beams)
+})
+
+// wall panels with carved hieroglyphs (between columns)
+const COLZ = [0.95, 1.4, 2.05, 3.0, 4.4, 6.4, 9.3, 13]
+const panels = [] // {glyphs:[...], lit group, depth}
+for (let side of [-1, 1]) {
+  for (let i = 0; i < COLZ.length - 1; i++) {
+    const za = COLZ[i] + 0.12, zb = COLZ[i + 1] - 0.12
+    const frame = [P(side * WX, 340, za), P(side * WX, 340, zb), P(side * WX, 1120, zb), P(side * WX, 1120, za)]
+    el('polygon', { points: pts(frame), fill: 'none', stroke: '#B88738', 'stroke-width': Math.max(0.6, 2.4 / za), opacity: 0.28 }, world)
+    const carved = el('g', { fill: '#140504', opacity: 0.7 }, world)
+    const lit = el('g', { fill: '#E9B52D', opacity: 0, filter: 'url(#glowS)' }, emissive)
+    for (let c = 0; c < 3; c++) {
+      const z = lerp(za, zb, (c + 0.5) / 3)
+      for (let r = 0; r < 5; r++) {
+        const Y = 420 + r * 150
+        const [x, y] = P(side * WX, Y + 50, z)
+        const size = 100 / z
+        const name = GNAMES[(i * 7 + c * 3 + r * 5 + (side > 0 ? 4 : 0)) % GNAMES.length]
+        const g = GLYPHS[name]
+        const tr = `translate(${r2(x - size / 2)} ${r2(y - size / 2)}) scale(${r2(size / 24)})`
+        el('path', { d: g.d, transform: tr, 'fill-rule': g.e ? 'evenodd' : 'nonzero' }, carved)
+        el('path', { d: g.d, transform: tr, 'fill-rule': g.e ? 'evenodd' : 'nonzero' }, lit)
+      }
+    }
+    panels.push({ lit, depth: za, side })
+  }
+}
+panels.sort((a, b) => a.depth - b.depth || a.side - b.side)
+
+// columns (far → near)
+for (let i = COLZ.length - 1; i >= 0; i--) {
+  const z = COLZ[i]
+  for (const side of [-1, 1]) {
+    const X = side * 700
+    const g = el('g', {}, world)
+    const w = 105
+    const [x0, yF] = P(X - w, 0, z), [x1, yT] = P(X + w, 1500, z)
+    el('rect', { x: x0, y: yT, width: x1 - x0, height: yF - yT, fill: side < 0 ? 'url(#colL)' : 'url(#colR)' }, g)
+    // plinth
+    const [p0, pF] = P(X - 130, 0, z), [p1, pT] = P(X + 130, 70, z)
+    el('rect', { x: p0, y: pT, width: p1 - p0, height: pF - pT, fill: '#642A24', stroke: '#260C09', 'stroke-width': 1 }, g)
+    // gold bands + incised register
+    for (const Y of [180, 210, 1040, 1070]) {
+      const [b0, bY] = P(X - w, Y, z), [b1] = P(X + w, Y, z)
+      el('rect', { x: b0, y: bY, width: b1 - b0, height: Math.max(1, 14 / z), fill: '#B88738', opacity: 0.8 }, g)
+    }
+    for (let k = 0; k < 4; k++) {
+      const [lx, ly] = P(X + (side < 0 ? 30 : -30), 330 + k * 170, z)
+      const s = 70 / z
+      const gl = GLYPHS[GNAMES[(i + k * 3) % GNAMES.length]]
+      el('path', { d: gl.d, 'fill-rule': gl.e ? 'evenodd' : 'nonzero', transform: `translate(${r2(lx - s / 2)} ${r2(ly - s / 2)}) scale(${r2(s / 24)})`, fill: '#4A201A', opacity: 0.55 }, g)
+    }
+    // flared papyrus capital (visible on far columns)
+    const c0 = P(X - w, 1360, z), c1 = P(X + w, 1360, z), c2 = P(X + 170, 1500, z), c3 = P(X - 170, 1500, z)
+    el('polygon', { points: pts([c0, c1, c2, c3]), fill: '#A77E61', stroke: '#4A201A', 'stroke-width': 1 }, g)
+    // edge highlight on the lit side
+    const hx = side < 0 ? x1 - Math.max(1, 6 / z) : x0
+    el('rect', { x: hx, y: yT, width: Math.max(1, 6 / z), height: yF - yT, fill: '#F3E7BE', opacity: 0.35 }, g)
+  }
+  // architrave beam
+  const [a0, aY] = P(-820, 1500, z), [a1, aY2] = P(820, 1560, z)
+  el('rect', { x: a0, y: aY2, width: a1 - a0, height: aY - aY2, fill: '#4A201A', stroke: '#B88738', 'stroke-opacity': 0.3 }, world)
+}
+
+// warm pool of light on the floor (animated)
+const pool = el('ellipse', { cx: 960, cy: 900, rx: 640, ry: 170, fill: 'url(#pool)', opacity: 0 }, world)
+
+/* ═════════════════ the mummy (local units: feet at 0,0 — height ≈ 640) ═════════════════ */
+const M = document.getElementById('mummy')
+const shadow = el('ellipse', { cx: 0, cy: 0, rx: 150, ry: 26, fill: '#0d0302', opacity: 0.55, filter: 'url(#soft)' }, M)
+const body = el('g', {}, M)
+
+const LIN = '#EDE0B8', LIN_D = '#B99B70', LIN_S = '#8F7255', OUT = '#4A201A'
+
+function limb(parent, w) {
+  const g = el('g', {}, parent)
+  return {
+    g,
+    out: el('path', { fill: 'none', stroke: OUT, 'stroke-width': w + 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g),
+    base: el('path', { fill: 'none', stroke: 'url(#linen)', 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g),
+    bands: el('path', { fill: 'none', stroke: LIN_D, 'stroke-width': w - 4, 'stroke-dasharray': '2.2 13', opacity: 0.85 }, g),
+    bands2: el('path', { fill: 'none', stroke: '#F8EFD0', 'stroke-width': w - 10, 'stroke-dasharray': '1.4 13', 'stroke-dashoffset': 4, opacity: 0.8 }, g),
+    shade: el('path', { fill: 'none', stroke: LIN_S, 'stroke-width': w * 0.28, opacity: 0.35, transform: `translate(${w * 0.3} 0)` }, g),
+  }
+}
+const setLimb = (L, d) => { for (const k of ['out', 'base', 'bands', 'bands2', 'shade']) L[k].setAttribute('d', d) }
+
+// legs
+const legL = limb(body, 68), legR = limb(body, 68)
+const footL = el('ellipse', { rx: 40, ry: 20, fill: LIN, stroke: OUT, 'stroke-width': 3 }, body)
+const footR = el('ellipse', { rx: 40, ry: 20, fill: LIN, stroke: OUT, 'stroke-width': 3 }, body)
+
+// torso group (bobs & sways)
+const torso = el('g', {}, body)
+const TORSO_D = 'M-80 -290C-90 -340 -84 -400 -96 -450C-104 -486 -96 -512 -70 -522L70 -522C96 -512 104 -486 96 -450C84 -400 90 -340 80 -290C40 -276 -40 -276 -80 -290Z'
+document.getElementById('torsoPathC').setAttribute('d', TORSO_D)
+el('path', { d: TORSO_D, fill: 'url(#linen)', stroke: OUT, 'stroke-width': 4 }, torso)
+const wraps = el('g', { 'clip-path': 'url(#torsoClip)' }, torso)
+for (let i = 0; i < 17; i++) {
+  const y = -300 - i * 14.5
+  const tilt = (i % 2 ? 1 : -1) * (6 + (i % 3) * 3)
+  el('path', { d: `M-110 ${y + tilt}Q0 ${y - tilt * 0.4} 110 ${y - tilt}`, fill: 'none', stroke: i % 3 ? LIN_D : '#F8EFD0', 'stroke-width': i % 3 ? 2.6 : 3.4, opacity: 0.85 }, wraps)
+}
+el('path', { d: 'M40 -520C70 -470 72 -360 56 -290L96 -300C104 -380 96 -470 70 -522Z', fill: LIN_S, opacity: 0.35, 'clip-path': 'url(#torsoClip)' }, torso)
+// gold sash + belt
+el('path', { d: 'M-84 -312C-40 -300 40 -300 84 -312L86 -294C40 -282 -40 -282 -86 -294Z', fill: 'url(#gold)', stroke: OUT, 'stroke-width': 2 }, torso)
+// broad collar
+for (const [r, w, c] of [[58, 12, 'url(#gold)'], [72, 8, '#642A24'], [84, 10, 'url(#gold)']])
+  el('path', { d: `M${-r} -520A${r} ${r * 0.62} 0 0 0 ${r} -520`, fill: 'none', stroke: c, 'stroke-width': w }, torso)
+// scarab amulet
+el('path', { d: GLYPHS.scarab.d, transform: 'translate(-15 -470) scale(1.25)', fill: 'url(#gold)', stroke: OUT, 'stroke-width': 0.8 }, torso)
+// waist bandage tail
+const tail1 = el('path', { fill: 'none', stroke: LIN, 'stroke-width': 13, 'stroke-linecap': 'round' }, torso)
+const tail1o = el('path', { fill: 'none', stroke: LIN_D, 'stroke-width': 3, 'stroke-dasharray': '3 10' }, torso)
+
+// arms (inside torso so they bob together)
+const armL = limb(torso, 54), armR = limb(torso, 54)
+const handL = el('ellipse', { rx: 22, ry: 27, fill: LIN, stroke: OUT, 'stroke-width': 3 }, torso)
+const handR = el('ellipse', { rx: 22, ry: 27, fill: LIN, stroke: OUT, 'stroke-width': 3 }, torso)
+const cuffL = el('line', { stroke: 'url(#gold)', 'stroke-width': 56 }, torso)
+const cuffR = el('line', { stroke: 'url(#gold)', 'stroke-width': 56 }, torso)
+const tail2 = el('path', { fill: 'none', stroke: LIN, 'stroke-width': 10, 'stroke-linecap': 'round' }, torso)
+
+// head
+const head = el('g', {}, torso)
+el('path', { d: 'M-26 -528H26L22 -500H-22Z', fill: LIN_D, stroke: OUT, 'stroke-width': 3 }, head) // neck
+el('ellipse', { cx: 0, cy: -580, rx: 54, ry: 64, fill: 'url(#linen)', stroke: OUT, 'stroke-width': 4 }, head)
+const headWraps = el('g', { 'clip-path': 'url(#headClip)' }, head)
+const headWrapLines = []
+for (let i = 0; i < 9; i++) {
+  const y = -640 + i * 14
+  const t = (i % 2 ? 1 : -1) * (5 + i)
+  headWrapLines.push([el('path', { fill: 'none', stroke: i % 2 ? LIN_D : '#F8EFD0', 'stroke-width': 3 }, headWraps), y, t])
+}
+const eyeBand = el('path', { fill: '#1d0907' }, headWraps)
+el('path', { d: 'M-54 -628C-20 -650 30 -648 54 -620L54 -612C20 -636 -20 -638 -54 -618Z', fill: 'url(#gold)', opacity: 0.9, 'clip-path': 'url(#headClip)' }, head) // gold circlet
+const headShade = el('ellipse', { cx: 26, cy: -580, rx: 30, ry: 62, fill: LIN_S, opacity: 0.25, 'clip-path': 'url(#headClip)' }, head)
+
+/* ═════════════════ emissive layer (drawn above darkness) ═════════════════ */
+const doorHalo = el('ellipse', { cx: (dx0 + dx1) / 2, cy: (dy0 + dy1) / 2, rx: 46, ry: 40, fill: 'url(#halo)' }, emissive)
+const doorCore = el('rect', { x: dx0, y: dy1, width: dx1 - dx0, height: dy0 - dy1, fill: 'url(#door)', opacity: 0.55 }, emissive)
+const sandG = el('g', { fill: '#E9B52D' }, emissive)
+const puffG = el('g', { fill: '#D6A875' }, emissive)
+const dustG = el('g', { fill: '#E9B52D' }, emissive)
+const rippleG = el('g', { fill: 'none', stroke: '#E9B52D' }, emissive)
+const mEm = el('g', {}, emissive) // follows mummy transform
+const eyeGlowL = el('ellipse', { rx: 9, ry: 5, fill: '#FFE9A6', filter: 'url(#glow)' }, mEm)
+const eyeGlowR = el('ellipse', { rx: 9, ry: 5, fill: '#FFE9A6', filter: 'url(#glow)' }, mEm)
+const ankhHalo = el('circle', { r: 70, fill: 'url(#halo)' }, mEm)
+const ankh = el('path', { d: GLYPHS.ankh.d, 'fill-rule': 'evenodd', fill: 'url(#gold)', filter: 'url(#glow)' }, mEm)
+const touchFlash = el('circle', { r: 30, fill: '#FFF3C4', filter: 'url(#glow)', opacity: 0 }, mEm)
+
+const rings = [0, 1, 2].map(() => el('circle', { cx: 0, cy: 0, r: 0 }, rippleG))
+const floorRings = [0, 1].map(() => el('ellipse', { cx: 0, cy: 0, rx: 0, ry: 0 }, rippleG))
+
+// dust (periodic over 8 s for a seamless loop)
+const DUST = Array.from({ length: 90 }, () => ({
+  x: rnd() * 1920, y: rnd() * 1080, r: 0.8 + rnd() * 2.6, a: 0.25 + rnd() * 0.6,
+  m: rnd() < 0.5 ? 1 : 2, sw: 10 + rnd() * 40, ph: rnd() * TAU, k: 1 + Math.floor(rnd() * 2),
+  node: null,
+}))
+DUST.forEach((d) => (d.node = el('circle', { r: d.r }, dustG)))
+
+/* ═════════════════ choreography ═════════════════ */
+const T_WALK0 = 2.0, T_WALK1 = 4.3, STEP = 0.46
+const Z0 = 3.4, Z1 = 1.18
+
+const zAt = (t) => lerp(Z0, Z1, easeOut((t - T_WALK0) / (T_WALK1 - T_WALK0)) * (t > T_WALK0 ? 1 : 0))
+const walkAmp = (t) => smooth(T_WALK0, T_WALK0 + 0.25, t) * (1 - smooth(T_WALK1 - 0.3, T_WALK1, t))
+const phase = (t) => (TAU * (t - T_WALK0)) / (STEP * 2)
+
+/** global light level 0..1 (identical at t=0 and t=8 → loopable) */
+function light(t) {
+  let L = 0.0
+  L = lerp(L, 0.42, smooth(1.3, 2.8, t))
+  L = lerp(L, 0.6, smooth(2.8, 4.4, t))
+  L = lerp(L, 1, smooth(6.2, 6.8, t))
+  L = lerp(L, 0.0, smooth(7.35, 7.96, t))
+  return L
+}
+
+/** arm pose keyframes: [shoulderDeg, elbowDeg] (0 = hanging, + = outward/up) */
+function armPose(t, side, ph, A) {
+  const swing = Math.sin(ph) * 9 * A * -side
+  let s = 10 + swing, e = 12
+  if (side > 0) {
+    // reach towards the ankh, then touch it
+    const k1 = easeOut((t - 4.85) / 0.8)
+    s = lerp(s, 118, k1); e = lerp(e, -22, k1)
+    const k2 = smooth(5.95, 6.22, t)
+    s = lerp(s, 124, k2); e = lerp(e, -6, k2)
+  }
+  // welcoming gesture: both arms open, palms up
+  const k3 = easeOut((t - 6.6) / 0.7)
+  s = lerp(s, 62, k3); e = lerp(e, 30, k3)
+  // relax at the very end
+  const k4 = smooth(7.55, 7.98, t)
+  s = lerp(s, 10, k4); e = lerp(e, 12, k4)
+  return [s, e]
+}
+
+const SH = { x: 98, y: -505 }, UPPER = 150, FORE = 138
+function armPoints(side, s, e, ox = 0) {
+  const a1 = (s * Math.PI) / 180, a2 = ((s + e) * Math.PI) / 180
+  const sx = side * SH.x + ox, sy = SH.y
+  const ex = sx + Math.sin(a1) * UPPER * side, ey = sy + Math.cos(a1) * UPPER
+  const hx = ex + Math.sin(a2) * FORE * side, hy = ey + Math.cos(a2) * FORE
+  return { sx, sy, ex, ey, hx, hy, a2 }
+}
+// where the hand is at the moment of touch → ankh placement
+const TOUCH = armPoints(1, 124, -6)
+const ANKH_HOME = { x: TOUCH.hx + 34, y: TOUCH.hy - 26 }
+
+const mummyScreen = (t) => {
+  const z = zAt(t)
+  const [x, y] = P(0, 0, z)
+  return { x, y, s: 1 / z }
+}
+
+window.renderFrame = function (t) {
+  t = ((t % 8) + 8) % 8
+  const L = light(t)
+
+  /* lighting */
+  set(document.getElementById('dIn'), { 'stop-opacity': r2(0.965 - 0.92 * L) })
+  set(document.getElementById('dMid'), { 'stop-opacity': r2(0.97 - 0.7 * L) })
+  set(document.getElementById('dOut'), { 'stop-opacity': r2(0.975 - 0.45 * L) })
+  set(document.getElementById('dark'), { r: r2(420 + 700 * L), cy: r2(lerp(560, 700, L)) })
+  beams.setAttribute('opacity', r2(0.05 + 0.16 * L))
+  pool.setAttribute('opacity', r2(L))
+  const doorE = 1 - smooth(1.0, 2.0, t) + smooth(7.55, 7.97, t)
+  doorHalo.setAttribute('opacity', r2((0.55 + 0.2 * Math.sin(t * TAU / 4)) * doorE))
+  doorCore.setAttribute('opacity', r2(0.55 * doorE))
+
+  /* mummy transform */
+  const ms = mummyScreen(t)
+  const A = walkAmp(t)
+  const ph = phase(t)
+  const bob = -Math.abs(Math.sin(ph)) * 12 * A
+  const sway = Math.sin(ph) * 7 * A
+  const rot = Math.sin(ph) * 2.2 * A
+  const breathe = Math.sin(t * 2.2) * 2.5
+  const fadeM = smooth(0.5, 1.7, t) * (1 - smooth(7.7, 7.97, t))
+  const mt = `translate(${r2(ms.x)} ${r2(ms.y)}) scale(${r2(ms.s)})`
+  M.setAttribute('transform', mt)
+  M.setAttribute('opacity', r2(fadeM))
+  mEm.setAttribute('transform', mt)
+
+  // legs
+  const liftL = Math.max(0, Math.sin(ph)) * 30 * A
+  const liftR = Math.max(0, -Math.sin(ph)) * 30 * A
+  const legPath = (x, lift) => `M${x + sway * 0.4} ${-300 + bob}Q${x + 4} ${-170 - lift * 0.4} ${x} ${-28 - lift}`
+  setLimb(legL, legPath(-42, liftL))
+  setLimb(legR, legPath(42, liftR))
+  set(footL, { cx: -46, cy: -16 - liftL, rx: 40 + liftL * 0.15, ry: 20 + liftL * 0.12 })
+  set(footR, { cx: 46, cy: -16 - liftR, rx: 40 + liftR * 0.15, ry: 20 + liftR * 0.12 })
+  shadow.setAttribute('rx', 150 + 20 * A)
+
+  // torso
+  torso.setAttribute('transform', `translate(${r2(sway)} ${r2(bob + breathe * 0.4)}) rotate(${r2(rot)} 0 -300)`)
+
+  // arms
+  ;[[armL, handL, cuffL, -1], [armR, handR, cuffR, 1]].forEach(([arm, hand, cuff, side]) => {
+    const [s, e] = armPose(t, side, ph, A)
+    const p = armPoints(side, s, e)
+    setLimb(arm, `M${r2(p.sx)} ${r2(p.sy)}L${r2(p.ex)} ${r2(p.ey)}L${r2(p.hx)} ${r2(p.hy)}`)
+    const deg = (-p.a2 * 180) / Math.PI * side
+    set(hand, { cx: r2(p.hx), cy: r2(p.hy), transform: `rotate(${r2(deg)} ${r2(p.hx)} ${r2(p.hy)})` })
+    // gold cuff just above the wrist
+    const cx = p.hx - Math.sin(p.a2) * 30 * side, cy = p.hy - Math.cos(p.a2) * 30
+    const dxC = Math.sin(p.a2) * 5 * side, dyC = Math.cos(p.a2) * 5
+    set(cuff, { x1: r2(cx - dxC), y1: r2(cy - dyC), x2: r2(cx + dxC), y2: r2(cy + dyC) })
+    if (side < 0) {
+      // loose bandage hanging from the left wrist
+      const sw = Math.sin(ph + 1.2) * 16 * A + Math.sin(t * 2.6) * 5
+      tail2.setAttribute('d', `M${r2(cx)} ${r2(cy)}q${r2(-10 + sw)} 40 ${r2(-4 + sw * 1.8)} 82`)
+    }
+  })
+  const sw1 = Math.sin(ph + 0.6) * 22 * A + Math.sin(t * 2.1) * 6 + Math.max(0, 1 - Math.abs(t - 6.4) * 3) * 14
+  const td = `M-58 -296q${r2(-14 + sw1 * 0.5)} 60 ${r2(-20 + sw1)} 120`
+  tail1.setAttribute('d', td)
+  tail1o.setAttribute('d', td)
+
+  // head: yaw (look aside → camera → ankh → camera) and tilt
+  let yaw = -0.45 * (1 - smooth(4.2, 4.85, t))
+  yaw = lerp(yaw, 0.75, smooth(4.95, 5.4, t))
+  yaw = lerp(yaw, 0, smooth(6.45, 6.85, t))
+  const tilt = Math.sin(ph) * 2 * A + smooth(6.7, 7.0, t) * (1 - smooth(7.2, 7.6, t)) * 8 // playful welcome tilt
+  head.setAttribute('transform', `translate(${r2(yaw * 6)} 0) rotate(${r2(tilt)} 0 -520)`)
+  headWrapLines.forEach(([p, y, tt]) => p.setAttribute('d', `M${-70 + yaw * 10} ${y + tt}Q${yaw * 16} ${y - tt * 0.4} ${70 + yaw * 10} ${y - tt}`))
+  eyeBand.setAttribute('d', `M${-48 + yaw * 14} -594Q${yaw * 16} -602 ${48 + yaw * 14} -594L${48 + yaw * 14} -576Q${yaw * 16} -570 ${-48 + yaw * 14} -576Z`)
+  headShade.setAttribute('cx', r2(30 - yaw * 30))
+
+  // eyes (emissive)
+  let eyeA = smooth(0.7, 1.9, t) * (1 - smooth(7.62, 7.95, t))
+  const blink = 1 - 0.88 * (Math.max(0, 1 - Math.abs(t - 3.35) / 0.07) + Math.max(0, 1 - Math.abs(t - 6.95) / 0.07))
+  const eyeMicro = Math.sin(t * 5.3) * 1.2
+  const head2world = (x, y) => {
+    // replicate torso + head transforms for the emissive eyes
+    const rr = (rot * Math.PI) / 180
+    let X = x + yaw * 6, Y = y
+    const rt = (tilt * Math.PI) / 180
+    const ox = X, oy = Y + 520
+    X = ox * Math.cos(rt) - oy * Math.sin(rt); Y = ox * Math.sin(rt) + oy * Math.cos(rt) - 520
+    const px = X, py = Y + 300
+    X = px * Math.cos(rr) - py * Math.sin(rr); Y = px * Math.sin(rr) + py * Math.cos(rr) - 300
+    return [X + sway, Y + bob + breathe * 0.4]
+  }
+  ;[[eyeGlowL, -19], [eyeGlowR, 19]].forEach(([e, ex]) => {
+    const [x, y] = head2world(ex + yaw * 16 + eyeMicro, -585)
+    set(e, { cx: r2(x), cy: r2(y), ry: r2(5 * blink), opacity: r2(eyeA), transform: `rotate(${r2(tilt + rot)} ${r2(x)} ${r2(y)})` })
+  })
+
+  // ankh
+  const ankhIn = easeOut((t - 4.45) / 0.7) * (1 - smooth(7.55, 7.92, t))
+  const bobA = Math.sin(t * 2.6) * 8
+  const touchK = smooth(6.15, 6.25, t) * (1 - smooth(6.25, 6.7, t))
+  const aS = 4.2 * (0.35 + 0.65 * ankhIn) * (1 + touchK * 0.25)
+  const ax = ANKH_HOME.x + sway, ay = ANKH_HOME.y + bobA * (1 - smooth(5.95, 6.2, t)) + bob
+  set(ankh, { transform: `translate(${r2(ax - 12 * aS)} ${r2(ay - 12 * aS)}) scale(${r2(aS)})`, opacity: r2(ankhIn) })
+  set(ankhHalo, { cx: r2(ax), cy: r2(ay), r: r2(80 + touchK * 70), opacity: r2(ankhIn * (0.6 + touchK * 0.4)) })
+  set(touchFlash, { cx: r2(ax - 24), cy: r2(ay + 6), r: r2(10 + touchK * 22), opacity: r2(touchK * 0.75) })
+
+  // energy ripple (screen space, from the ankh)
+  const axS = ms.x + ax * ms.s, ayS = ms.y + ay * ms.s
+  rings.forEach((ring, i) => {
+    const k = (t - 6.22 - i * 0.14) / 1.15
+    const on = k > 0 && k < 1
+    set(ring, { cx: r2(axS), cy: r2(ayS), r: on ? r2(easeOut(k) * 1500) : 0, 'stroke-width': r2(lerp(10, 1, k)), opacity: on ? r2((1 - k) * 0.85) : 0 })
+  })
+  floorRings.forEach((ring, i) => {
+    const k = (t - 6.3 - i * 0.18) / 1.2
+    const on = k > 0 && k < 1
+    set(ring, { cx: r2(ms.x), cy: r2(ms.y), rx: on ? r2(easeOut(k) * 1300) : 0, ry: on ? r2(easeOut(k) * 230) : 0, 'stroke-width': r2(lerp(7, 1, k)), opacity: on ? r2((1 - k) * 0.7) : 0 })
+  })
+
+  // hieroglyphs ignite one by one, near → far
+  const endFade = 1 - smooth(7.4, 7.9, t)
+  panels.forEach((p, i) => {
+    const T = 6.35 + i * 0.075
+    const k = smooth(T, T + 0.18, t)
+    const flash = Math.max(0, 1 - Math.abs(t - T - 0.2) / 0.25) * 0.3
+    p.lit.setAttribute('opacity', r2((k * 0.8 + flash) * endFade))
+  })
+
+  // golden sand trail behind the feet + footfall puffs
+  sandG.textContent = ''
+  puffG.textContent = ''
+  for (let s = T_WALK0 + 0.1; s < T_WALK1; s += 0.045) {
+    const age = t - s
+    if (age < 0 || age > 1.3) continue
+    const m = mummyScreen(s)
+    const sideX = (Math.sin(s * 37) > 0 ? 1 : -1) * 40
+    const k = age / 1.3
+    const x = m.x + (sideX + Math.sin(s * 91) * 30) * m.s + Math.sin(s * 13) * 30 * k
+    const y = m.y - 8 * m.s - k * 60 * (0.5 + (Math.sin(s * 53) + 1) * 0.4)
+    el('circle', { cx: r2(x), cy: r2(y), r: r2((2.6 - k * 1.8) * Math.max(0.6, m.s * 1.2)), opacity: r2((1 - k) * 0.75) }, sandG)
+  }
+  for (let n = 1; T_WALK0 + n * STEP < T_WALK1 + 0.05; n++) {
+    const tn = T_WALK0 + n * STEP
+    const age = t - tn
+    if (age < 0 || age > 0.8) continue
+    const m = mummyScreen(tn)
+    const fx = m.x + (n % 2 ? -46 : 46) * m.s
+    const k = age / 0.8
+    for (let j = 0; j < 7; j++) {
+      const ang = Math.PI + (j / 6) * Math.PI
+      const d = easeOut(k) * (40 + j * 6) * m.s
+      el('circle', { cx: r2(fx + Math.cos(ang) * d * 1.6), cy: r2(m.y - 6 * m.s + Math.sin(ang) * d * 0.5), r: r2((5 - k * 3) * m.s), opacity: r2((1 - k) * 0.5) }, puffG)
+    }
+  }
+
+  // floating dust (periodic → seamless loop)
+  const dustVis = 0.3 + 0.7 * L
+  DUST.forEach((d) => {
+    const y = (((d.y - (t / 8) * 1080 * d.m) % 1080) + 1080) % 1080
+    const x = d.x + Math.sin((t / 8) * TAU * d.k + d.ph) * d.sw
+    const tw = 0.6 + 0.4 * Math.sin((t / 8) * TAU * 4 + d.ph)
+    set(d.node, { cx: r2(x), cy: r2(y), opacity: r2(d.a * tw * dustVis) })
+  })
+}
+
+// live preview when opened directly in a browser
+if (!window.__RENDERING__) {
+  const start = performance.now()
+  const loop = () => { window.renderFrame(((performance.now() - start) / 1000) % 8); requestAnimationFrame(loop) }
+  requestAnimationFrame(loop)
+} else {
+  window.renderFrame(0)
+}
+</script>
+</body>
+</html>
