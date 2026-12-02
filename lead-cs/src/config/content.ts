@@ -16,25 +16,25 @@ export const CONTENT = {
   },
 
   ancient: {
-    kicker: 'Scene 02 — The Ancient World',
+    kicker: 'Chapter I — The Ancient World',
     title: 'Where the Sun Was Born',
     body: 'Across the endless desert, the first light falls on stone that has waited five thousand years.',
   },
 
   pharaoh: {
-    kicker: 'Scene 03 — The Pharaoh',
+    kicker: 'Chapter II — The Pharaoh',
     title: 'The Legacy of Ancient Egypt',
     body: 'Kings who built for eternity, and a legacy carried forward.',
   },
 
   guardian: {
-    kicker: 'Scene 04 — The Guardian of the Kingdom',
+    kicker: 'Chapter III — The Guardian',
     title: 'Enter the Kingdom',
     body: 'Anubis keeps watch at the threshold. Only those who seek knowledge may pass.',
   },
 
   symbols: {
-    kicker: 'Scene 05 — The Sacred Symbols',
+    kicker: 'Chapter IV — The Sacred Symbols',
     title: 'The Sacred Symbols',
     body: 'Six signs carved into every temple wall, each one a promise of power, life and rebirth.',
     items: [
@@ -47,13 +47,55 @@ export const CONTENT = {
     ],
   },
 
+  about: {
+    kicker: 'Chapter V — The Scroll',
+    title: 'What is LEAD CS?',
+    /** Edit freely — the first sentence was supplied by the organisers. */
+    body: [
+      'LEAD CS 13.0 is the annual leadership development seminar organized by AIESEC in University of Moratuwa.',
+      'This two-day conference empowers ambitious undergraduates to discover, grow and lead with purpose.',
+    ],
+    facts: [
+      { glyph: 'ra', value: '2', label: 'Days' },
+      { glyph: 'ankh', value: 'Annual', label: 'Leadership seminar' },
+      { glyph: 'falcon', value: 'AIESEC', label: 'University of Moratuwa' },
+    ],
+  },
+
+  memories: {
+    kicker: 'Chapter VI — The Chronicles',
+    title: 'Memories of LEAD CS 12.0',
+    body: 'Before the thirteenth chapter came the twelfth. These are the moments carved into our temple walls.',
+    credit: 'Photographs by TINU · LEAD CS 12.0',
+    /** Photos live in public/memories/ as <file>.webp + <file>-sm.webp */
+    items: [
+      { type: 'marker', text: 'Day one — the gates open' },
+      { file: 'lcs12-02', caption: 'Voices from the stage', alt: 'A speaker addresses delegates on stage in front of the LEAD CS 12.0 backdrop' },
+      { file: 'lcs12-01', caption: 'Thoughts put to paper', alt: 'A delegate writes on a sticky note during a session' },
+      { file: 'lcs12-03', caption: 'Circles of conversation', alt: 'Delegates sit in a circle on the floor, deep in discussion' },
+      { file: 'lcs12-06', caption: 'Ideas in motion', alt: 'Delegates in an animated group discussion beside partner banners' },
+      { file: 'lcs12-09', caption: 'Puzzles and play', alt: 'Delegates huddled around a team activity, laughing' },
+      { file: 'lcs12-12', caption: 'Finding your voice', alt: 'A delegate speaks into a microphone with a big smile', portrait: true },
+      { type: 'marker', text: 'By the sea' },
+      { file: 'lcs12-04', caption: 'Written in the sand', alt: 'Aerial view of delegates standing together on the beach in formation' },
+      { file: 'lcs12-05', caption: 'Recognition at dusk', alt: 'Gifts being presented to delegates on the beach at dusk' },
+      { type: 'marker', text: 'When night fell' },
+      { file: 'lcs12-07', caption: 'The circle comes alive', alt: 'Delegates gathered in a circle cheering on dancers in the middle' },
+      { file: 'lcs12-08', caption: 'Dance like the kingdom is watching', alt: 'Two delegates dancing in the hall while the crowd cheers' },
+      { file: 'lcs12-10', caption: 'Moving as one', alt: 'A hall full of delegates dancing together' },
+      { type: 'marker', text: 'One family' },
+      { file: 'lcs12-11', caption: 'The team behind the legend', alt: 'The organising team in green and navy posing together with framed gifts' },
+      { file: 'lcs12-13', caption: 'Until the next chapter', alt: 'The full LEAD CS 12.0 group photo, everyone pointing at the camera' },
+    ],
+  },
+
   identity: {
-    kicker: 'Scene 06 — The Identity',
+    kicker: 'Chapter VII — The Thirteenth Dynasty',
     line: 'Lead the legacy.',
   },
 
   details: {
-    kicker: 'Scene 07 — The Royal Decree',
+    kicker: 'Chapter VIII — The Royal Decree',
     title: 'Event Details',
     body: 'Inscribed in stone for all who answer the call.',
     placeholder: 'To be announced',
@@ -84,7 +126,9 @@ export const CONTENT = {
     { id: 'pharaoh', label: 'The Pharaoh' },
     { id: 'guardian', label: 'The Guardian' },
     { id: 'symbols', label: 'Sacred Symbols' },
-    { id: 'identity', label: 'The Identity' },
+    { id: 'about', label: 'The Scroll' },
+    { id: 'memories', label: 'The Chronicles' },
+    { id: 'identity', label: 'LEAD CS 13.0' },
     { id: 'details', label: 'Event Details' },
     { id: 'finale', label: 'The Legacy Begins' },
   ],

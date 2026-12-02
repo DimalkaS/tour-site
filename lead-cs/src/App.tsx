@@ -7,6 +7,8 @@ import { AncientWorld } from './scenes/AncientWorld'
 import { Pharaoh } from './scenes/Pharaoh'
 import { Guardian } from './scenes/Guardian'
 import { Symbols } from './scenes/Symbols'
+import { About } from './scenes/About'
+import { Memories } from './scenes/Memories'
 import { Identity } from './scenes/Identity'
 import { Details } from './scenes/Details'
 import { Finale } from './scenes/Finale'
@@ -55,6 +57,8 @@ export default function App() {
         <Pharaoh />
         <Guardian />
         <Symbols />
+        <About />
+        <Memories />
         <Identity />
         <Details />
         <Finale />

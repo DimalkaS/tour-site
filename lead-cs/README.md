@@ -19,8 +19,11 @@ pharaoh · anubis · horus_falcon · scarab · eye_of_horus · ankh · winged_su
 
 To use your own artwork, drop a file into `public/assets/` and change its file name in `src/config/assets.ts`. If a file is missing, the site shows a soft gold fallback instead of a broken image. `docs/asset-sheet.png` previews every asset.
 
-## Scenes
-01 Opening · 02 The Ancient World · 03 The Pharaoh · 04 The Guardian · 05 Sacred Symbols (horizontal track on desktop) · 06 Identity · 07 Event Details · 08 The Legacy Begins
+## The story (chapters)
+Opening · I The Ancient World · II The Pharaoh · III The Guardian · IV Sacred Symbols (horizontal track) · V The Scroll (what LEAD CS is, on an unrolling papyrus) · VI The Chronicles (LEAD CS 12.0 memories gallery) · VII LEAD CS 13.0 identity · VIII Event Details · The Legacy Begins
+
+## Memories gallery
+Photos live in `public/memories/` as `name.webp` (1600 px) + `name-sm.webp` (800 px). Add or reorder them in `memories.items` in `src/config/content.ts`. Items with `type: 'marker'` become story markers between photos ("By the sea", ...). Photographs from LEAD CS 12.0 by TINU.
 
 Motion adapts through `gsap.matchMedia`: the full set of pins and parallax runs on desktop, mobile gets lighter settings, and users who set `prefers-reduced-motion` see a static layout with no smooth scrolling.
 

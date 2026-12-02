@@ -30,3 +30,12 @@ export function scrollToTarget(target: string | HTMLElement | number) {
   if (typeof el === 'number') window.scrollTo({ top: el, behavior })
   else el.scrollIntoView({ behavior })
 }
+
+/** Freezes page scrolling (e.g. while a lightbox is open). */
+export function lockScroll(locked: boolean) {
+  if (lenis) {
+    if (locked) lenis.stop()
+    else lenis.start()
+  }
+  document.documentElement.style.overflow = locked ? 'hidden' : ''
+}
