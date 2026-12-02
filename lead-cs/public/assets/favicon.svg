@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="LEAD CS 13.0">
+<title>LEAD CS 13.0</title>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".28" stop-color="#E9B52D"/>
+  <stop offset=".7" stop-color="#B88738"/><stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#A77E61"/><stop offset=".35" stop-color="#E9B52D"/>
+  <stop offset=".55" stop-color="#F3E7BE"/><stop offset=".75" stop-color="#E9B52D"/>
+  <stop offset="1" stop-color="#B88738"/>
+</linearGradient>
+<linearGradient id="goldDeep" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#E9B52D"/><stop offset="1" stop-color="#B88738"/>
+</linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".45" stop-color="#D6A875"/>
+  <stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="stoneShade" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#A77E61"/><stop offset="1" stop-color="#642A24"/>
+</linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#D6A875"/><stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#4A201A"/><stop offset="1" stop-color="#260C09"/>
+</linearGradient>
+<radialGradient id="sunDisk" cx=".42" cy=".38" r=".7">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".45" stop-color="#E9B52D"/>
+  <stop offset="1" stop-color="#B88738"/>
+</radialGradient>
+<pattern id="nemes" width="40" height="22" patternUnits="userSpaceOnUse">
+  <rect width="40" height="22" fill="#4A201A"/>
+  <rect width="40" height="11" fill="url(#goldDeep)"/>
+  <rect y="10" width="40" height="1.4" fill="#F3E7BE" opacity=".5"/>
+</pattern>
+<pattern id="nemesV" width="18" height="40" patternUnits="userSpaceOnUse">
+  <rect width="18" height="40" fill="#4A201A"/>
+  <rect width="9" height="40" fill="url(#goldDeep)"/>
+</pattern>
+</defs>
+<rect width="64" height="64" rx="12" fill="#260C09"/>
+<path d="M32 10L56 54H8Z" fill="url(#gold)"/>
+<path d="M32 10L56 54H38Z" fill="#B88738"/>
+<path d="M19 40H45" stroke="#260C09" stroke-width="4"/>
+</svg>

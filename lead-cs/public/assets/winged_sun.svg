@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 250" width="800" height="250" role="img" aria-label="Winged sun disk">
+<title>Winged sun disk</title>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".28" stop-color="#E9B52D"/>
+  <stop offset=".7" stop-color="#B88738"/><stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#A77E61"/><stop offset=".35" stop-color="#E9B52D"/>
+  <stop offset=".55" stop-color="#F3E7BE"/><stop offset=".75" stop-color="#E9B52D"/>
+  <stop offset="1" stop-color="#B88738"/>
+</linearGradient>
+<linearGradient id="goldDeep" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#E9B52D"/><stop offset="1" stop-color="#B88738"/>
+</linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".45" stop-color="#D6A875"/>
+  <stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="stoneShade" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#A77E61"/><stop offset="1" stop-color="#642A24"/>
+</linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#D6A875"/><stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#4A201A"/><stop offset="1" stop-color="#260C09"/>
+</linearGradient>
+<radialGradient id="sunDisk" cx=".42" cy=".38" r=".7">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".45" stop-color="#E9B52D"/>
+  <stop offset="1" stop-color="#B88738"/>
+</radialGradient>
+<pattern id="nemes" width="40" height="22" patternUnits="userSpaceOnUse">
+  <rect width="40" height="22" fill="#4A201A"/>
+  <rect width="40" height="11" fill="url(#goldDeep)"/>
+  <rect y="10" width="40" height="1.4" fill="#F3E7BE" opacity=".5"/>
+</pattern>
+<pattern id="nemesV" width="18" height="40" patternUnits="userSpaceOnUse">
+  <rect width="18" height="40" fill="#4A201A"/>
+  <rect width="9" height="40" fill="url(#goldDeep)"/>
+</pattern>
+  <g id="wingHalf">
+    <path fill="url(#goldH)" d="M352 84C260 54 132 46 22 62L30 98C130 84 262 92 350 122Z"/>
+    <path fill="url(#gold)" d="M350 122C262 96 142 92 36 102L52 142C152 130 262 136 346 152Z"/>
+    <path fill="url(#goldDeep)" d="M346 152C262 140 162 142 58 150L94 206C172 190 262 188 340 190Z"/>
+    <g fill="none" stroke="#4A201A" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M352 84C260 54 132 46 22 62L30 98C130 84 262 92 350 122"/>
+      <path d="M350 122C262 96 142 92 36 102L52 142C152 130 262 136 346 152"/>
+      <path d="M346 152C262 140 162 142 58 150L94 206C172 190 262 188 340 190"/>
+    </g>
+    <g fill="none" stroke="#4A201A" stroke-width="1.8"><path d="M346 150L330 186"/><path d="M326 150.13L310.53 186.8"/><path d="M306 150.25L291.07 187.6"/><path d="M286 150.33L271.6 188.4"/><path d="M266 150.37L252.13 189.2"/><path d="M246 150.35L232.67 190"/><path d="M226 150.26L213.2 190.8"/><path d="M206 150.1L193.73 191.6"/><path d="M186 149.87L174.27 192.4"/><path d="M166 149.55L154.8 193.2"/><path d="M146 149.15L135.33 194"/><path d="M126 148.68L115.87 194.8"/><path d="M106 148.15L96.4 195.6"/><path d="M86 147.56L76.93 196.4"/><path d="M66 146.94L57.47 197.2"/><path d="M46 146.28L38 198"/><path d="M348 120L342 150" opacity=".7"/><path d="M323 118.17L317 149" opacity=".7"/><path d="M298 116.33L292 148" opacity=".7"/><path d="M273 114.5L267 147" opacity=".7"/><path d="M248 112.67L242 146" opacity=".7"/><path d="M223 110.83L217 145" opacity=".7"/><path d="M198 109L192 144" opacity=".7"/><path d="M173 107.17L167 143" opacity=".7"/><path d="M148 105.33L142 142" opacity=".7"/><path d="M123 103.5L117 141" opacity=".7"/><path d="M98 101.67L92 140" opacity=".7"/><path d="M73 99.83L67 139" opacity=".7"/><path d="M48 98L42 138" opacity=".7"/></g>
+    <g fill="none" stroke="#4A201A" stroke-width="1.5" opacity=".6"><path d="M340 90q10 -12 20 0" /><path d="M316.92 88.65q10 -12 20 0" /><path d="M293.85 87.37q10 -12 20 0" /><path d="M270.77 86.17q10 -12 20 0" /><path d="M247.69 85.03q10 -12 20 0" /><path d="M224.62 83.96q10 -12 20 0" /><path d="M201.54 82.97q10 -12 20 0" /><path d="M178.46 82.05q10 -12 20 0" /><path d="M155.38 81.2q10 -12 20 0" /><path d="M132.31 80.41q10 -12 20 0" /><path d="M109.23 79.7q10 -12 20 0" /><path d="M86.15 79.07q10 -12 20 0" /><path d="M63.08 78.5q10 -12 20 0" /><path d="M40 78q10 -12 20 0" /></g>
+    <path d="M346 90C258 64 140 56 34 70" fill="none" stroke="#F3E7BE" stroke-width="2" opacity=".55"/>
+    <path fill="url(#gold)" stroke="#4A201A" stroke-width="2.2" d="M352 118C340 140 336 168 344 190C350 206 346 220 334 226L338 232C356 226 362 208 356 190C350 170 354 146 364 128Z"/>
+    <path fill="url(#goldDeep)" stroke="#4A201A" stroke-width="2" d="M330 224C336 214 348 214 352 224C348 232 336 234 330 224Z"/>
+  </g>
+</defs>
+<use href="#wingHalf"/><use href="#wingHalf" transform="translate(800 0) scale(-1 1)"/>
+<circle cx="400" cy="112" r="54" fill="url(#sunDisk)" stroke="#4A201A" stroke-width="3"/>
+<circle cx="400" cy="112" r="44" fill="none" stroke="#F3E7BE" stroke-width="2" opacity=".55"/>
+<path d="M372 86A40 40 0 0 1 420 72" fill="none" stroke="#F3E7BE" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+</svg>

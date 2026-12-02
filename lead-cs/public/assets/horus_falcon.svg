@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 540" width="400" height="540" role="img" aria-label="Horus falcon">
+<title>Horus falcon</title>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".28" stop-color="#E9B52D"/>
+  <stop offset=".7" stop-color="#B88738"/><stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#A77E61"/><stop offset=".35" stop-color="#E9B52D"/>
+  <stop offset=".55" stop-color="#F3E7BE"/><stop offset=".75" stop-color="#E9B52D"/>
+  <stop offset="1" stop-color="#B88738"/>
+</linearGradient>
+<linearGradient id="goldDeep" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#E9B52D"/><stop offset="1" stop-color="#B88738"/>
+</linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".45" stop-color="#D6A875"/>
+  <stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="stoneShade" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#A77E61"/><stop offset="1" stop-color="#642A24"/>
+</linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#D6A875"/><stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#4A201A"/><stop offset="1" stop-color="#260C09"/>
+</linearGradient>
+<radialGradient id="sunDisk" cx=".42" cy=".38" r=".7">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".45" stop-color="#E9B52D"/>
+  <stop offset="1" stop-color="#B88738"/>
+</radialGradient>
+<pattern id="nemes" width="40" height="22" patternUnits="userSpaceOnUse">
+  <rect width="40" height="22" fill="#4A201A"/>
+  <rect width="40" height="11" fill="url(#goldDeep)"/>
+  <rect y="10" width="40" height="1.4" fill="#F3E7BE" opacity=".5"/>
+</pattern>
+<pattern id="nemesV" width="18" height="40" patternUnits="userSpaceOnUse">
+  <rect width="18" height="40" fill="#4A201A"/>
+  <rect width="9" height="40" fill="url(#goldDeep)"/>
+</pattern>
+</defs>
+<circle cx="214" cy="58" r="50" fill="url(#sunDisk)" stroke="#4A201A" stroke-width="3"/>
+<path d="M176 48A40 40 0 0 1 220 18" fill="none" stroke="#F3E7BE" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path fill="url(#gold)" stroke="#4A201A" stroke-width="2" d="M258 64C268 74 268 92 262 104L252 102C256 92 254 80 248 72Z"/>
+<!-- tail -->
+<path fill="url(#nemesV)" stroke="#4A201A" stroke-width="2.4" d="M166 384L142 500L206 500L232 424Z"/>
+<!-- body -->
+<path fill="url(#stone)" stroke="#4A201A" stroke-width="2.6" d="M182 186C150 220 140 300 160 384L252 424C282 360 282 262 246 192Z"/>
+<g fill="none" stroke="#4A201A" stroke-width="1.5" opacity=".6"><path d="M170 214q8 10 16 0"/><path d="M186 214q8 10 16 0"/><path d="M202 214q8 10 16 0"/><path d="M218 214q8 10 16 0"/><path d="M178 236q8 10 16 0"/><path d="M194 236q8 10 16 0"/><path d="M210 236q8 10 16 0"/><path d="M226 236q8 10 16 0"/><path d="M170 258q8 10 16 0"/><path d="M186 258q8 10 16 0"/><path d="M202 258q8 10 16 0"/><path d="M218 258q8 10 16 0"/><path d="M178 280q8 10 16 0"/><path d="M194 280q8 10 16 0"/><path d="M210 280q8 10 16 0"/><path d="M170 302q8 10 16 0"/><path d="M186 302q8 10 16 0"/><path d="M202 302q8 10 16 0"/><path d="M218 302q8 10 16 0"/><path d="M178 324q8 10 16 0"/><path d="M194 324q8 10 16 0"/><path d="M210 324q8 10 16 0"/><path d="M170 346q8 10 16 0"/><path d="M186 346q8 10 16 0"/><path d="M202 346q8 10 16 0"/><path d="M218 346q8 10 16 0"/></g>
+<!-- folded wing -->
+<path fill="url(#gold)" stroke="#4A201A" stroke-width="2.6" d="M190 214C238 212 282 284 284 362L314 482L228 440C198 384 182 300 190 214Z"/>
+<path fill="url(#nemes)" stroke="#4A201A" stroke-width="2" d="M192 226C222 226 250 260 262 300L236 314C224 280 206 254 190 246Z"/>
+<g fill="none" stroke="#4A201A" stroke-width="1.8"><path d="M196 236L240 250"/><path d="M204.57 257.43L247.14 277.14"/><path d="M213.14 278.86L254.29 304.29"/><path d="M221.71 300.29L261.43 331.43"/><path d="M230.29 321.71L268.57 358.57"/><path d="M238.86 343.14L275.71 385.71"/><path d="M247.43 364.57L282.86 412.86"/><path d="M256 386L290 440"/></g>
+<!-- head -->
+<path fill="url(#gold)" stroke="#4A201A" stroke-width="2.6" stroke-linejoin="round" d="M178 128C192 104 244 98 262 128C270 144 264 160 254 168L282 182C276 198 254 198 244 188L234 204L180 204C172 178 170 150 178 128Z"/>
+<path fill="#4A201A" d="M254 168L282 182C276 198 254 198 244 188Z"/>
+<circle cx="230" cy="142" r="10" fill="#260C09" stroke="#F3E7BE" stroke-width="2"/>
+<circle cx="233" cy="139" r="2.6" fill="#F3E7BE"/>
+<path d="M226 152C226 166 222 178 216 190" fill="none" stroke="#4A201A" stroke-width="7" stroke-linecap="round"/>
+<path d="M240 142L256 146" stroke="#4A201A" stroke-width="4" stroke-linecap="round"/>
+<path d="M190 120C204 108 230 106 246 114" fill="none" stroke="#F3E7BE" stroke-width="2.5" opacity=".6"/>
+<!-- talons + shen ring -->
+<path d="M204 420V478M224 424V478" stroke="#4A201A" stroke-width="12" stroke-linecap="round"/>
+<path d="M204 420V478M224 424V478" stroke="#E9B52D" stroke-width="7" stroke-linecap="round"/>
+<circle cx="214" cy="500" r="20" fill="none" stroke="#4A201A" stroke-width="12"/>
+<circle cx="214" cy="500" r="20" fill="none" stroke="url(#goldH)" stroke-width="7"/>
+<path d="M180 524H248" stroke="#4A201A" stroke-width="12" stroke-linecap="round"/>
+<path d="M180 524H248" stroke="#E9B52D" stroke-width="7" stroke-linecap="round"/>
+</svg>

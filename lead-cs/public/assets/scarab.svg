@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Golden scarab">
+<title>Golden scarab</title>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".28" stop-color="#E9B52D"/>
+  <stop offset=".7" stop-color="#B88738"/><stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#A77E61"/><stop offset=".35" stop-color="#E9B52D"/>
+  <stop offset=".55" stop-color="#F3E7BE"/><stop offset=".75" stop-color="#E9B52D"/>
+  <stop offset="1" stop-color="#B88738"/>
+</linearGradient>
+<linearGradient id="goldDeep" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#E9B52D"/><stop offset="1" stop-color="#B88738"/>
+</linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".45" stop-color="#D6A875"/>
+  <stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="stoneShade" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#A77E61"/><stop offset="1" stop-color="#642A24"/>
+</linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#D6A875"/><stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#4A201A"/><stop offset="1" stop-color="#260C09"/>
+</linearGradient>
+<radialGradient id="sunDisk" cx=".42" cy=".38" r=".7">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".45" stop-color="#E9B52D"/>
+  <stop offset="1" stop-color="#B88738"/>
+</radialGradient>
+<pattern id="nemes" width="40" height="22" patternUnits="userSpaceOnUse">
+  <rect width="40" height="22" fill="#4A201A"/>
+  <rect width="40" height="11" fill="url(#goldDeep)"/>
+  <rect y="10" width="40" height="1.4" fill="#F3E7BE" opacity=".5"/>
+</pattern>
+<pattern id="nemesV" width="18" height="40" patternUnits="userSpaceOnUse">
+  <rect width="18" height="40" fill="#4A201A"/>
+  <rect width="9" height="40" fill="url(#goldDeep)"/>
+</pattern>
+  <g id="scarabHalf">
+    <path fill="url(#goldH)" stroke="#4A201A" stroke-width="2.5" stroke-linejoin="round" d="M150 230C110 214 50 196 8 194C14 230 32 280 64 316C96 330 126 322 146 312Z"/>
+    <g fill="none" stroke="#4A201A" stroke-width="1.6" opacity=".75"><path d="M150 236L18 196"/><path d="M149.25 244.75L23.75 210"/><path d="M148.5 253.5L29.5 224"/><path d="M147.75 262.25L35.25 238"/><path d="M147 271L41 252"/><path d="M146.25 279.75L46.75 266"/><path d="M145.5 288.5L52.5 280"/><path d="M144.75 297.25L58.25 294"/><path d="M144 306L64 308"/></g>
+    <path d="M150 232C108 218 56 204 16 202" fill="none" stroke="#F3E7BE" stroke-width="2" opacity=".6"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M156 168L118 140L138 112" stroke="#4A201A" stroke-width="13"/>
+      <path d="M156 168L118 140L138 112" stroke="url(#goldDeep)" stroke-width="7"/>
+      <path d="M140 316L102 352L110 398" stroke="#4A201A" stroke-width="13"/>
+      <path d="M140 316L102 352L110 398" stroke="url(#goldDeep)" stroke-width="7"/>
+    </g>
+    <path fill="url(#gold)" stroke="#4A201A" stroke-width="2.5" d="M200 224L200 384C160 382 132 346 132 296C132 256 154 228 200 224Z"/>
+    <path d="M186 244C162 254 150 276 150 300" fill="none" stroke="#F3E7BE" stroke-width="3" opacity=".6"/>
+    <path d="M178 262V364M162 278V350" stroke="#4A201A" stroke-width="1.4" opacity=".5"/>
+  </g>
+</defs>
+<circle cx="200" cy="64" r="52" fill="url(#sunDisk)" stroke="#4A201A" stroke-width="3"/>
+<circle cx="200" cy="64" r="42" fill="none" stroke="#F3E7BE" stroke-width="2" opacity=".6"/>
+<use href="#scarabHalf"/><use href="#scarabHalf" transform="translate(400 0) scale(-1 1)"/>
+<ellipse cx="200" cy="186" rx="68" ry="42" fill="url(#gold)" stroke="#4A201A" stroke-width="2.5"/>
+<path d="M146 176C160 156 240 156 254 176" fill="none" stroke="#F3E7BE" stroke-width="2.4" opacity=".7"/>
+<path d="M150 152Q160 118 200 116Q240 118 250 152Z" fill="url(#goldDeep)" stroke="#4A201A" stroke-width="2.5"/>
+<path d="M168 122L174 108L182 120L190 106L200 118L210 106L218 120L226 108L232 122" fill="url(#gold)" stroke="#4A201A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M200 224V384" stroke="#4A201A" stroke-width="3"/>
+</svg>

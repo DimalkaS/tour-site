@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 1000" width="500" height="1000" role="img" aria-label="Anubis">
+<title>Anubis</title>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".28" stop-color="#E9B52D"/>
+  <stop offset=".7" stop-color="#B88738"/><stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#A77E61"/><stop offset=".35" stop-color="#E9B52D"/>
+  <stop offset=".55" stop-color="#F3E7BE"/><stop offset=".75" stop-color="#E9B52D"/>
+  <stop offset="1" stop-color="#B88738"/>
+</linearGradient>
+<linearGradient id="goldDeep" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#E9B52D"/><stop offset="1" stop-color="#B88738"/>
+</linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".45" stop-color="#D6A875"/>
+  <stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="stoneShade" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#A77E61"/><stop offset="1" stop-color="#642A24"/>
+</linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#D6A875"/><stop offset="1" stop-color="#A77E61"/>
+</linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#4A201A"/><stop offset="1" stop-color="#260C09"/>
+</linearGradient>
+<radialGradient id="sunDisk" cx=".42" cy=".38" r=".7">
+  <stop offset="0" stop-color="#F3E7BE"/><stop offset=".45" stop-color="#E9B52D"/>
+  <stop offset="1" stop-color="#B88738"/>
+</radialGradient>
+<pattern id="nemes" width="40" height="22" patternUnits="userSpaceOnUse">
+  <rect width="40" height="22" fill="#4A201A"/>
+  <rect width="40" height="11" fill="url(#goldDeep)"/>
+  <rect y="10" width="40" height="1.4" fill="#F3E7BE" opacity=".5"/>
+</pattern>
+<pattern id="nemesV" width="18" height="40" patternUnits="userSpaceOnUse">
+  <rect width="18" height="40" fill="#4A201A"/>
+  <rect width="9" height="40" fill="url(#goldDeep)"/>
+</pattern>
+</defs>
+<!-- was-sceptre -->
+<path d="M128 116V978" stroke="#260C09" stroke-width="15" stroke-linecap="round"/>
+<path d="M128 116V978" stroke="#E9B52D" stroke-width="9" stroke-linecap="round"/>
+<path fill="url(#gold)" stroke="#4A201A" stroke-width="2.4" d="M122 124L94 104L100 92L120 98L144 108L138 128Z"/>
+<path d="M128 970L114 996M128 970L142 996" stroke="#B88738" stroke-width="7" stroke-linecap="round"/>
+<!-- back arm with ankh -->
+<path d="M392 372C410 440 414 520 410 600" fill="none" stroke="#B88738" stroke-width="40" stroke-linecap="round"/>
+<path d="M392 372C410 440 414 520 410 600" fill="none" stroke="#1d0907" stroke-width="34" stroke-linecap="round"/>
+<g transform="translate(386 594) scale(2.1)"><path transform="translate(0 0) scale(1)" d="M12 2C15 2 16.5 4.5 16.5 7C16.5 9 15 10.5 14 11L20 11L20 13.5L13.3 13.5L14 22L10 22L10.7 13.5L4 13.5L4 11L10 11C9 10.5 7.5 9 7.5 7C7.5 4.5 9 2 12 2ZM12 4C10.7 4 9.8 5.3 9.8 7C9.8 8.6 10.8 9.8 12 10.2C13.2 9.8 14.2 8.6 14.2 7C14.2 5.3 13.3 4 12 4Z" fill="url(#gold)" fill-rule="evenodd"/></g>
+<!-- legs -->
+<path fill="#1d0907" stroke="#B88738" stroke-width="3" d="M318 756L356 756L368 952L334 952Z"/>
+<path fill="#1d0907" stroke="#B88738" stroke-width="3" d="M252 756L292 756L236 952L204 952Z"/>
+<path fill="#1d0907" stroke="#B88738" stroke-width="3" d="M196 950L246 946L250 966L180 968C178 958 184 952 196 950Z"/>
+<path fill="#1d0907" stroke="#B88738" stroke-width="3" d="M330 950L372 948L386 966L322 968Z"/>
+<!-- torso -->
+<path fill="#1d0907" stroke="#B88738" stroke-width="3" d="M198 362C224 340 378 340 402 362L392 432C382 500 362 560 352 606L256 606C246 560 230 500 214 432Z"/>
+<path d="M300 380C330 420 340 500 330 590" fill="none" stroke="#4A201A" stroke-width="3" opacity=".9"/>
+<!-- kilt -->
+<path fill="url(#gold)" stroke="#4A201A" stroke-width="2.6" d="M252 616L356 616L384 760L228 760Z"/>
+<g stroke="#4A201A" stroke-width="1.5" opacity=".6"><path d="M258 626L238 758"/><path d="M269.5 626L255 758"/><path d="M281 626L272 758"/><path d="M292.5 626L289 758"/><path d="M304 626L306 758"/><path d="M315.5 626L323 758"/><path d="M327 626L340 758"/><path d="M338.5 626L357 758"/><path d="M350 626L374 758"/></g>
+<path fill="url(#goldH)" stroke="#4A201A" stroke-width="2.4" d="M250 598H358V622H250Z"/>
+<path fill="#642A24" stroke="#4A201A" stroke-width="2" d="M292 622H318L322 712L306 726L288 712Z"/>
+<!-- broad collar -->
+<path d="M206 360A96 60 0 0 0 398 360" fill="none" stroke="url(#goldH)" stroke-width="18"/>
+<path d="M210 376A92 62 0 0 0 394 376" fill="none" stroke="#642A24" stroke-width="10"/>
+<path d="M216 392A86 60 0 0 0 388 392" fill="none" stroke="url(#goldH)" stroke-width="12"/>
+<!-- front arm reaching to sceptre -->
+<path d="M210 372C192 430 182 480 186 500C160 512 146 516 134 518" fill="none" stroke="#B88738" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210 372C192 430 182 480 186 500C160 512 146 516 134 518" fill="none" stroke="#1d0907" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176 478H202V492H176Z" fill="url(#goldH)"/>
+<!-- wig lappet behind head -->
+<path fill="url(#nemesV)" stroke="#4A201A" stroke-width="2.6" d="M290 176C334 168 362 200 364 252L374 384L300 394L296 290Z"/>
+<!-- neck -->
+<path fill="#1d0907" stroke="#B88738" stroke-width="3" d="M268 270L320 270L332 352L266 352Z"/>
+<!-- jackal head (profile, facing left) -->
+<path fill="#1d0907" stroke="#B88738" stroke-width="3" d="M300 36L338 172L274 178Z"/>
+<path fill="#642A24" d="M302 66L326 166L286 170Z"/>
+<path fill="#1d0907" stroke="#B88738" stroke-width="3" stroke-linejoin="round" d="M262 166C300 148 344 170 346 214C348 252 328 278 296 288L270 292C250 282 230 272 200 266L170 260C158 256 154 246 160 238L208 214C226 202 244 176 262 166Z"/>
+<path d="M164 252C180 256 200 260 222 262" fill="none" stroke="#B88738" stroke-width="2" opacity=".7"/>
+<circle cx="161" cy="242" r="4.5" fill="#B88738"/>
+<!-- eye (kohl-lined) -->
+<path fill="#E9B52D" d="M246 210C256 200 274 200 284 208C274 216 256 218 246 210Z"/>
+<circle cx="264" cy="209" r="4.4" fill="#1d0907"/>
+<path d="M284 208L304 204" stroke="#E9B52D" stroke-width="3" stroke-linecap="round"/>
+<path d="M244 196C256 188 274 188 290 194" fill="none" stroke="#B88738" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M276 176C300 164 330 176 338 204" fill="none" stroke="#E9B52D" stroke-width="2" opacity=".5"/>
+<!-- headband -->
+<path fill="url(#goldH)" stroke="#4A201A" stroke-width="2" d="M266 170C296 158 330 162 348 178L344 192C326 178 298 176 272 184Z"/>
+</svg>

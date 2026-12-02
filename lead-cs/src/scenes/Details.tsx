@@ -1,0 +1,86 @@
+import { useRef } from 'react'
+import { CONTENT } from '../config/content'
+import { gsap, useGSAP, MQ, type MQConditions } from '../lib/gsap'
+import { GlyphIcon } from '../components/Glyphs'
+import { SplitChars } from '../components/SplitChars'
+
+export function Details() {
+  const root = useRef<HTMLElement>(null)
+  const { details } = CONTENT
+  const reg = details.registration
+
+  useGSAP(
+    () => {
+      const q = gsap.utils.selector(root)
+      const mm = gsap.matchMedia()
+      mm.add(MQ, (ctx) => {
+        const { reduce } = ctx.conditions as unknown as MQConditions
+        if (reduce) return
+        const st = (start: string) => ({ trigger: root.current, start, toggleActions: 'play none none reverse' })
+
+        gsap.fromTo(q('.dt-title .char'), { opacity: 0, yPercent: 100, rotateX: -90 }, { opacity: 1, yPercent: 0, rotateX: 0, duration: 0.9, stagger: 0.03, scrollTrigger: st('top 70%') })
+        gsap.fromTo(q('.dt-fadein'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12, scrollTrigger: st('top 70%') })
+        gsap.fromTo(
+          q('.dt-tablet'),
+          { opacity: 0, y: 80, rotateX: 28, transformPerspective: 900, transformOrigin: '50% 100%' },
+          { opacity: 1, y: 0, rotateX: 0, duration: 1.2, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: q('.dt-grid')[0], start: 'top 80%', toggleActions: 'play none none reverse' } },
+        )
+      })
+    },
+    { scope: root },
+  )
+
+  return (
+    <section ref={root} id="details" data-bg="#4A201A" aria-labelledby="details-title" className="scene relative px-5 py-28 md:py-40">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'radial-gradient(ellipse at 50% 0%, rgba(184,135,56,.16), rgba(74,32,26,0) 55%)' }}
+      />
+      <header className="relative mx-auto mb-14 max-w-3xl text-center md:mb-20">
+        <p className="dt-fadein kicker text-ochre">{details.kicker}</p>
+        <h2 id="details-title" className="dt-title heading mt-4 text-[clamp(2.4rem,6.5vw,5.5rem)] [perspective:600px]">
+          <SplitChars text={details.title} />
+        </h2>
+        <p className="dt-fadein mt-4 font-body text-lg italic text-chiffon/75 md:text-xl">{details.body}</p>
+      </header>
+
+      <div className="dt-grid relative mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {details.items.map((d) => {
+          const value = d.value as string
+          return (
+            <article key={d.key} className="dt-tablet tablet flex flex-col items-center text-center">
+              <span className="tablet-cartouche">
+                <GlyphIcon name={d.glyph} className="h-6 w-6" />
+              </span>
+              <h3 className="mt-5 font-head text-xs font-semibold uppercase tracking-[0.4em] text-gold">{d.label}</h3>
+              <p className={`mt-3 font-display text-xl md:text-2xl ${value ? 'text-chiffon' : 'italic text-chiffon/55'}`} data-placeholder={!value || undefined}>
+                {value || details.placeholder}
+              </p>
+            </article>
+          )
+        })}
+
+        <article id="register" className="dt-tablet tablet tablet-wide flex flex-col items-center justify-between gap-6 text-center sm:col-span-2 md:flex-row md:text-left lg:col-span-4">
+          <div className="flex items-center gap-5">
+            <span className="tablet-cartouche shrink-0">
+              <GlyphIcon name="ankh" className="h-6 w-6" />
+            </span>
+            <div>
+              <h3 className="font-head text-xs font-semibold uppercase tracking-[0.4em] text-gold">{reg.label}</h3>
+              <p className="mt-2 font-display text-xl text-chiffon md:text-2xl">{reg.url ? 'The gates are open' : reg.pending}</p>
+            </div>
+          </div>
+          {reg.url ? (
+            <a href={reg.url} target="_blank" rel="noopener noreferrer" className="btn-gold">
+              {reg.cta}
+            </a>
+          ) : (
+            <span className="btn-gold is-disabled" aria-disabled="true">
+              {reg.cta}
+            </span>
+          )}
+        </article>
+      </div>
+    </section>
+  )
+}
