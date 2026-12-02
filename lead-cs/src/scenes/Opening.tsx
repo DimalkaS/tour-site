@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { CONTENT } from '../config/content'
 import { gsap, useGSAP, MQ, type MQConditions } from '../lib/gsap'
 import { scrollToTarget } from '../lib/smoothScroll'
+import { introDone } from '../lib/intro'
 import { Asset } from '../components/Asset'
 import { Logo } from '../components/Logo'
 import { HieroglyphWall } from '../components/Glyphs'
@@ -24,7 +25,9 @@ export function Opening() {
         }
 
         // ── Intro: darkness → light → sand → pyramids → logo assembles → gold sweep
-        const tl = gsap.timeline({ delay: 0.2 })
+        // waits for the mummy loader to lift before the dawn begins
+        const tl = gsap.timeline({ delay: 0.1, paused: true })
+        introDone.then(() => tl.play())
         tl.fromTo(q('.op-veil'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 2, ease: 'power1.inOut' })
           .fromTo(q('.op-cam-intro'), { scale: 1.14 }, { scale: 1, duration: 4.6, ease: 'power2.out' }, 0)
           .fromTo(q('.op-glow'), { opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1, duration: 3 }, 0.3)
@@ -82,7 +85,7 @@ export function Opening() {
       data-bg="#642A24"
       aria-labelledby="opening-title"
       className="scene relative h-[100svh] overflow-hidden"
-      style={{ background: 'linear-gradient(180deg,#4A201A 0%,#642A24 34%,#A77E61 62%,#D6A875 82%)' }}
+      style={{ background: 'linear-gradient(180deg,#260C09 0%,#4A201A 30%,#642A24 58%,#A77E61 84%)' }}
     >
       <div className="op-cam-intro absolute inset-0">
         <div className="op-cam-scroll absolute inset-0 origin-[50%_72%]">

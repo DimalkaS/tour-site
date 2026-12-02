@@ -66,7 +66,7 @@ export function Finale() {
     <section ref={root} id="finale" data-bg="#4A201A" aria-labelledby="finale-title" className="scene relative h-[100svh] overflow-hidden">
       <div
         className="absolute inset-0"
-        style={{ background: 'linear-gradient(180deg,#4A201A 0%,#642A24 22%,#A77E61 42%,#D6A875 56%,#E9B52D 66%,#F3E7BE 71.5%,#D6A875 72%)' }}
+        style={{ background: 'linear-gradient(180deg,#260C09 0%,#4A201A 20%,#642A24 40%,#A77E61 56%,#E9B52D 68%,#F3E7BE 71.5%,#D6A875 72%)' }}
       />
       <div className="absolute inset-x-0 top-0 h-[72%] overflow-hidden">
         <div className="fn-sun absolute left-1/2 top-[34%] w-[min(70vmin,560px)] -translate-x-1/2">

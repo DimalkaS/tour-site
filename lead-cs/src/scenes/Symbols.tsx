@@ -102,10 +102,10 @@ export function Symbols() {
     <section
       ref={root}
       id="symbols"
-      data-bg="#F3E7BE"
+      data-bg="#D6A875"
       aria-labelledby="symbols-title"
       className="scene theme-light relative overflow-hidden md:h-[100svh]"
-      style={{ background: 'linear-gradient(180deg,#F3E7BE 0%,#EBDDB2 60%,#E3C995 100%)' }}
+      style={{ background: 'linear-gradient(180deg,#E3C995 0%,#D6A875 60%,#C99A6A 100%)' }}
     >
       <div
         className="pointer-events-none absolute inset-0"

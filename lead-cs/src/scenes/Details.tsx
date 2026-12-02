@@ -31,17 +31,17 @@ export function Details() {
   )
 
   return (
-    <section ref={root} id="details" data-bg="#F3E7BE" aria-labelledby="details-title" style={{ background: 'linear-gradient(180deg,#E3C995 0%,#F3E7BE 40%,#EBDDB2 100%)' }} className="scene theme-light relative px-5 py-28 md:py-40">
+    <section ref={root} id="details" data-bg="#4A201A" aria-labelledby="details-title" style={{ background: 'linear-gradient(180deg,#4A201A 0%,#642A24 50%,#4A201A 100%)' }} className="scene relative px-5 py-28 md:py-40">
       <div
         className="pointer-events-none absolute inset-0"
         style={{ background: 'radial-gradient(ellipse at 50% 0%, rgba(233,181,45,.2), rgba(233,181,45,0) 55%)' }}
       />
       <header className="relative mx-auto mb-14 max-w-3xl text-center md:mb-20">
-        <p className="dt-fadein kicker">{details.kicker}</p>
+        <p className="dt-fadein kicker text-ochre">{details.kicker}</p>
         <h2 id="details-title" className="dt-title heading mt-4 text-[clamp(2.4rem,6.5vw,5.5rem)] [perspective:600px]">
           <SplitChars text={details.title} />
         </h2>
-        <p className="dt-fadein mt-4 font-body text-lg italic text-mahogany/75 md:text-xl">{details.body}</p>
+        <p className="dt-fadein mt-4 font-body text-lg italic text-chiffon/75 md:text-xl">{details.body}</p>
       </header>
 
       <div className="dt-grid relative mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">

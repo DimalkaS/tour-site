@@ -48,10 +48,10 @@ export function About() {
   )
 
   return (
-    <section ref={root} id="about" data-bg="#C99A6A" aria-labelledby="about-title" style={{ background: 'linear-gradient(180deg,#E3C995 0%,#D6A875 50%,#A77E61 100%)' }} className="scene relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 py-24">
+    <section ref={root} id="about" data-bg="#4A201A" aria-labelledby="about-title" style={{ background: 'radial-gradient(ellipse at 50% 45%,#642A24 0%,#4A201A 60%,#260C09 100%)' }} className="scene relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 py-24">
       <div
         className="ab-glow pointer-events-none absolute left-1/2 top-1/2 h-[120vmin] w-[120vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(243,231,190,.7), rgba(243,231,190,0) 60%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(233,181,45,.3), rgba(233,181,45,0) 60%)' }}
       />
 
       <div className="ab-scroll relative w-[min(94vw,780px)]">

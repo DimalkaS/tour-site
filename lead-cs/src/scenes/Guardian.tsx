@@ -61,7 +61,7 @@ export function Guardian() {
       data-bg="#E3C995"
       aria-labelledby="guardian-title"
       className="scene theme-light relative h-[100svh] overflow-hidden"
-      style={{ background: 'linear-gradient(180deg,#F3E7BE 0%,#E3C995 55%,#D6A875 100%)' }}
+      style={{ background: 'linear-gradient(180deg,#E3C995 0%,#C99A6A 55%,#A77E61 100%)' }}
     >
       <div className="gd-temple absolute bottom-0 left-1/2 w-[190vw] -translate-x-1/2 opacity-60 md:w-[min(112vw,170svh)]">
         <Asset name="temple_columns" className="w-full" />

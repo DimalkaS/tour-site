@@ -112,7 +112,7 @@ export function AncientWorld() {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg,#642A24 0%,#A77E61 30%,#D6A875 52%,#E9B52D 76%,#F3E7BE 100%)',
+            'linear-gradient(180deg,#4A201A 0%,#642A24 26%,#A77E61 50%,#D6A875 72%,#E9B52D 100%)',
         }}
       />
       <div
@@ -158,7 +158,7 @@ export function AncientWorld() {
         <p className="aw-fadein mx-auto mt-5 max-w-xl font-body text-lg text-chiffon md:text-xl">{CONTENT.ancient.body}</p>
       </div>
 
-      <div className="aw-veil absolute inset-0 origin-bottom" style={{ transform: 'scaleY(0)', background: 'linear-gradient(to top,#F3E7BE 0%,#F3E7BE 35%,rgba(243,231,190,.6) 70%,rgba(243,231,190,0) 100%)' }} />
+      <div className="aw-veil absolute inset-0 origin-bottom" style={{ transform: 'scaleY(0)', background: 'linear-gradient(to top,#4A201A 0%,#4A201A 40%,rgba(74,32,26,.6) 72%,rgba(74,32,26,0) 100%)' }} />
     </section>
   )
 }

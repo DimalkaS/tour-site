@@ -61,26 +61,26 @@ export function Pharaoh() {
     <section
       ref={root}
       id="pharaoh"
-      data-bg="#E9D9AE"
+      data-bg="#4A201A"
       aria-labelledby="pharaoh-title"
-      className="scene theme-light relative min-h-[100svh] overflow-hidden md:h-[100svh]"
-      style={{ background: 'linear-gradient(180deg,#F3E7BE 0%,#E9D3A2 55%,#D6A875 100%)' }}
+      className="scene relative min-h-[100svh] overflow-hidden md:h-[100svh]"
+      style={{ background: 'linear-gradient(180deg,#4A201A 0%,#642A24 60%,#4A201A 100%)' }}
     >
-      <HieroglyphWall className="ph-wall absolute inset-x-0 top-[-5%] h-[120%] text-rookwood/[0.07]" count={108} />
-      <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse at 72% 40%, rgba(243,231,190,.9), rgba(243,231,190,0) 55%)' }} />
+      <HieroglyphWall className="ph-wall absolute inset-x-0 top-[-5%] h-[120%] text-gold/[0.07]" count={108} />
+      <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse at 72% 45%, rgba(233,181,45,.22), rgba(233,181,45,0) 55%)' }} />
 
       <div className="relative mx-auto grid h-full max-w-7xl items-center gap-6 px-6 pb-0 pt-28 md:grid-cols-[1fr_1.05fr] md:gap-10 md:px-10 md:pt-0">
         {/* story */}
         <div className="relative z-10 order-2 pb-16 md:order-1 md:pb-0">
-          <p className="ph-fadein kicker">{CONTENT.pharaoh.kicker}</p>
+          <p className="ph-fadein kicker text-ochre">{CONTENT.pharaoh.kicker}</p>
           <h2 id="pharaoh-title" className="ph-title heading mt-5 text-[clamp(2.4rem,5.6vw,5.4rem)] leading-[0.98] [perspective:600px]">
             <SplitChars text={CONTENT.pharaoh.title} />
           </h2>
           <span className="ph-fadein mt-7 block h-px w-28 bg-gradient-to-r from-gold to-transparent" aria-hidden="true" />
-          <p className="ph-fadein mt-6 max-w-md font-body text-xl leading-relaxed text-mahogany/85 md:text-2xl">{CONTENT.pharaoh.body}</p>
-          <ul className="ph-fadein mt-8 flex gap-3 text-rookwood/70" aria-hidden="true">
+          <p className="ph-fadein mt-6 max-w-md font-body text-xl leading-relaxed text-chiffon/85 md:text-2xl">{CONTENT.pharaoh.body}</p>
+          <ul className="ph-fadein mt-8 flex gap-3 text-goldenrod/80" aria-hidden="true">
             {['ankh', 'djed', 'falcon', 'ra', 'feather'].map((g) => (
-              <li key={g} className="grid h-11 w-11 place-items-center rounded-full border border-gold/60 bg-chiffon/60">
+              <li key={g} className="grid h-11 w-11 place-items-center rounded-full border border-gold/50 bg-burgundy/40">
                 <GlyphIcon name={g} className="h-5 w-5" />
               </li>
             ))}
@@ -89,7 +89,7 @@ export function Pharaoh() {
 
         {/* the pharaoh, framed by a temple arch */}
         <div className="relative order-1 flex h-[58svh] items-end justify-center md:order-2 md:h-full">
-          <div className="ph-arch absolute bottom-0 left-1/2 h-[92%] w-[min(88%,460px)] -translate-x-1/2 origin-bottom rounded-t-full border border-gold/50 bg-gradient-to-b from-mahogany to-rookwood shadow-[inset_0_0_0_10px_rgba(243,231,190,.25),0_40px_80px_-30px_rgba(74,32,26,.6)]" aria-hidden="true" />
+          <div className="ph-arch absolute bottom-0 left-1/2 h-[92%] w-[min(88%,460px)] -translate-x-1/2 origin-bottom rounded-t-full border border-gold/50 bg-gradient-to-b from-[#8a4a2e] to-burgundy shadow-[inset_0_0_0_10px_rgba(38,12,9,.45),inset_0_0_0_11px_rgba(233,181,45,.35),0_40px_80px_-30px_rgba(0,0,0,.7)]" aria-hidden="true" />
           <div
             className="ph-light absolute bottom-[18%] left-1/2 h-[80%] w-[80%] -translate-x-1/2 rounded-full"
             style={{ background: 'radial-gradient(circle, rgba(233,181,45,.55) 0%, rgba(233,181,45,.15) 40%, rgba(233,181,45,0) 68%)' }}

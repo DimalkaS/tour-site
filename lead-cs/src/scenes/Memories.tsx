@@ -117,7 +117,7 @@ export function Memories() {
   let photoIndex = -1
 
   return (
-    <section ref={root} id="memories" data-bg="#F3E7BE" aria-labelledby="memories-title" style={{ background: 'linear-gradient(180deg,#F3E7BE 0%,#EBDDB2 55%,#E3C995 100%)' }} className="scene theme-light relative overflow-hidden md:h-[100svh]">
+    <section ref={root} id="memories" data-bg="#D6A875" aria-labelledby="memories-title" style={{ background: 'linear-gradient(180deg,#E3C995 0%,#D6A875 55%,#C99A6A 100%)' }} className="scene theme-light relative overflow-hidden md:h-[100svh]">
       <Frieze className="absolute inset-x-0 top-[4svh] opacity-60" />
       <Frieze reverse className="absolute inset-x-0 bottom-[4svh] hidden opacity-60 md:block" />
 

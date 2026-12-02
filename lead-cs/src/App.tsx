@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { gsap, ScrollTrigger } from './lib/gsap'
 import { initSmoothScroll } from './lib/smoothScroll'
 import { Nav } from './components/Nav'
+import { Loader } from './components/Loader'
 import { Opening } from './scenes/Opening'
 import { AncientWorld } from './scenes/AncientWorld'
 import { Pharaoh } from './scenes/Pharaoh'
@@ -64,6 +65,7 @@ export default function App() {
         <Finale />
       </main>
       <Nav />
+      <Loader />
     </>
   )
 }

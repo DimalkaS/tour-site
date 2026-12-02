@@ -44,3 +44,6 @@ Embed it on the site:
   <source src="video/lead-cs-loader.mp4" type="video/mp4" />
 </video>
 ```
+
+## Opening loader
+`src/components/Loader.tsx` plays the mummy video (`public/video/`, with a 720p version for phones) when the site opens. It closes once the guardian finishes his welcome and the page has loaded, then the opening scene begins. Visitors can tap **Skip intro**, and people who turn on "reduce motion" skip it automatically. To change how long it plays, edit `MIN_PLAY` in that file.
