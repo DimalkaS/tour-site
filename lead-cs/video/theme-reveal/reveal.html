@@ -123,6 +123,7 @@ function phrase(parts, css) {
   return { box, chars }
 }
 function showPhrase(P, t, tIn, tOut, o = {}) {
+  if (window.__NO_TEXT__) { P.box.style.display = 'none'; return }
   const stagger = o.stagger ?? 0.03, hlDelay = o.hlDelay ?? 0.25
   const visible = t > tIn - 0.1 && t < tOut + 0.8
   P.box.style.display = visible ? 'block' : 'none'
@@ -863,7 +864,7 @@ function scene6(t) {
   const breathe = 1 + 0.012 * eio(prog(t, 46.5, 50))
   const out = eio(prog(t, 49.3, 50))
   set(LOGO, { transform: `translate(960 520) scale(${r2(breathe)}) translate(-960 -520)`, opacity: r2(1 - out) })
-  tag6.box.style.display = t > 46 ? 'block' : 'none'
+  tag6.box.style.display = t > 46 && !window.__NO_TEXT__ ? 'block' : 'none'
   const tg = eo(prog(t, 46.3, 47.3))
   tag6.box.style.opacity = r2(tg * (1 - out))
   tag6.box.style.letterSpacing = `${r2(lerp(0.9, 0.55, tg))}em`

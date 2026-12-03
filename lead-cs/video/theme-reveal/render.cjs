@@ -8,7 +8,8 @@ const { execFileSync } = require('child_process')
 const fs = require('fs')
 const path = require('path')
 const FPS = 30, SECONDS = 50
-const root = __dirname, frames = path.join(root, '.frames'), out = path.join(root, 'out')
+const NOTEXT = process.argv.includes('--notext')
+const root = __dirname, frames = path.join(root, NOTEXT ? '.frames-notext' : '.frames'), out = path.join(root, 'out')
 ;(async () => {
   const only = process.argv.includes('--frames') ? process.argv[process.argv.indexOf('--frames') + 1].split(',').map(Number) : null
   fs.mkdirSync(frames, { recursive: true }); fs.mkdirSync(out, { recursive: true })
@@ -17,7 +18,7 @@ const root = __dirname, frames = path.join(root, '.frames'), out = path.join(roo
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
-  await page.addInitScript(() => { window.__RENDERING__ = true })
+  await page.addInitScript((nt) => { window.__RENDERING__ = true; window.__NO_TEXT__ = nt }, NOTEXT)
   await page.goto('file://' + path.join(root, 'reveal.html'))
   await page.evaluate(() => window.__ready)
   const list = only ?? Array.from({ length: FPS * SECONDS }, (_, i) => i)
@@ -35,7 +36,23 @@ const root = __dirname, frames = path.join(root, '.frames'), out = path.join(roo
   if (fs.existsSync(audio)) args.push('-i', audio)
   args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FPS))
   if (fs.existsSync(audio)) args.push('-c:a', 'aac', '-b:a', '256k', '-shortest')
-  args.push('-movflags', '+faststart', path.join(out, 'LEAD_CS_13_0_THEME_REVEAL.mp4'))
+  args.push('-movflags', '+faststart', path.join(out, NOTEXT ? 'LEAD_CS_13_0_THEME_REVEAL_NO_TEXT.mp4' : 'LEAD_CS_13_0_THEME_REVEAL.mp4'))
   execFileSync('ffmpeg', args, { stdio: 'inherit' })
+  if (NOTEXT) {
+    // scene-by-scene clips, cut on the transitions so each starts and ends cleanly
+    const SCENES = [['01_VISION', 0, 240], ['02_COURAGE', 240, 480], ['03_UNITY', 480, 720], ['04_LEADERS', 720, 998], ['05_NEW_ERA', 998, 1200], ['06_LOGO_REVEAL', 1200, 1500]]
+    const clipDir = path.join(out, 'scenes')
+    fs.mkdirSync(clipDir, { recursive: true })
+    for (const [name, a, b] of SCENES) {
+      const n = b - a, dur = n / FPS
+      const cargs = ['-y', '-v', 'error', '-framerate', String(FPS), '-start_number', String(a), '-i', path.join(frames, 'f%04d.jpg')]
+      if (fs.existsSync(audio)) cargs.push('-ss', (a / FPS).toFixed(3), '-t', dur.toFixed(3), '-i', audio)
+      cargs.push('-frames:v', String(n), '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p')
+      if (fs.existsSync(audio)) cargs.push('-af', `afade=t=in:d=0.04,afade=t=out:st=${(dur - 0.08).toFixed(3)}:d=0.08`, '-c:a', 'aac', '-b:a', '256k')
+      cargs.push('-movflags', '+faststart', path.join(clipDir, `LEAD_CS_13_0_SCENE_${name}.mp4`))
+      execFileSync('ffmpeg', cargs, { stdio: 'inherit' })
+      console.log('clip', name, dur.toFixed(2) + 's')
+    }
+  }
   console.log('done')
 })()
