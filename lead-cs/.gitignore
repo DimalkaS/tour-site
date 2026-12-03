@@ -2,3 +2,5 @@ node_modules
 dist
 *.log
 video/.frames
+video/theme-reveal/out
+video/theme-reveal/.frames

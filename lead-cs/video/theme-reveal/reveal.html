@@ -1,0 +1,913 @@
+<!doctype html>
+<!--
+  LEAD CS 13.0 — THE RISE OF A LEGACY · theme-reveal video (50 s, 1920×1080, 30 fps)
+  Deterministic: window.renderFrame(t) paints the exact frame for time t.
+  render.cjs steps it frame-by-frame; sound.py builds the matching soundtrack.
+  Open this file in a browser to preview it live.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>LEAD CS 13.0 — The Rise of a Legacy</title>
+<style>
+  @font-face { font-family: Cinzel; font-weight: 600; src: url(../../node_modules/@fontsource/cinzel/files/cinzel-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: Cinzel; font-weight: 700; src: url(../../node_modules/@fontsource/cinzel/files/cinzel-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: Cairo; font-weight: 600; src: url(../../node_modules/@fontsource/cairo/files/cairo-latin-600-normal.woff2) format('woff2'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0d0302; transform-origin: 0 0; }
+  #stage > svg { position: absolute; inset: 0; }
+  .phrase { position: absolute; font-family: Cinzel, serif; font-weight: 600; color: #F3E7BE; letter-spacing: .07em; white-space: nowrap; line-height: 1.12; text-shadow: 0 6px 30px rgba(13,3,2,.75); }
+  .phrase .c { display: inline-block; }
+  .phrase .hl { display: inline-block; filter: drop-shadow(0 0 18px rgba(233,181,45,.65)); }
+  .phrase .hl .c { background: linear-gradient(180deg,#FFF6D6 0%,#E9B52D 48%,#B88738 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+  .tag { font-family: Cairo, sans-serif; font-weight: 600; letter-spacing: .55em; color: rgba(243,231,190,.8); text-shadow: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+
+<script>
+/* ═══════════════════════ helpers ═══════════════════════ */
+const NS = 'http://www.w3.org/2000/svg'
+const svg = document.getElementById('svg')
+const stage = document.getElementById('stage')
+const el = (tag, a = {}, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e }
+const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]) }
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const lerp = (a, b, k) => a + (b - a) * k
+const prog = (t, a, b) => clamp((t - a) / (b - a))
+const eo = (k) => 1 - Math.pow(1 - clamp(k), 3)
+const ei = (k) => Math.pow(clamp(k), 3)
+const eio = (k) => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2 }
+const eback = (k) => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2) }
+const bump = (t, c, w) => Math.max(0, 1 - Math.abs(t - c) / w)
+const r2 = (v) => Math.round(v * 100) / 100
+const TAU = Math.PI * 2
+let seed = 1313
+const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
+const C = { mah: '#4A201A', bur: '#260C09', rook: '#642A24', gold: '#B88738', gr: '#E9B52D', ch: '#F3E7BE', och: '#D6A875', alm: '#A77E61', night: '#0d0302', ink: '#160604' }
+const ASSET = (n) => `../../public/assets/${n}.svg`
+
+const GLYPH = {
+  ankh: 'M12 2C15 2 16.5 4.5 16.5 7C16.5 9 15 10.5 14 11L20 11L20 13.5L13.3 13.5L14 22L10 22L10.7 13.5L4 13.5L4 11L10 11C9 10.5 7.5 9 7.5 7C7.5 4.5 9 2 12 2ZM12 4C10.7 4 9.8 5.3 9.8 7C9.8 8.6 10.8 9.8 12 10.2C13.2 9.8 14.2 8.6 14.2 7C14.2 5.3 13.3 4 12 4Z',
+  eye: 'M2 12C6 7 18 7 22 12C18 16.5 6 16.5 2 12ZM12 9.4a2.6 2.6 0 1 0 0.01 0Z',
+  ra: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zm0 3a6 6 0 1 1 0 12a6 6 0 1 1 0-12zm0 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4z',
+  falcon: 'M3 21L6.5 14.5C6 9 9 5 13 5C15 5 16 6 17 7L21 8L17 9.2C17 12 16 14 14.5 16L18.5 21Z',
+  reed: 'M12 2C15 6 16 12 13 18L13 22L11 22L11 18C8 12 9 6 12 2Z',
+  water: 'M1 13L4 10L7 13L10 10L13 13L16 10L19 13L22 10L23 11.5L19 15.5L16 12.5L13 15.5L10 12.5L7 15.5L4 12.5L2 14.5Z',
+  djed: 'M6 3H18V4.6H6ZM6 6H18V7.6H15V9H18V10.6H15V12H18V13.6H15V22H9V13.6H6V12H9V10.6H6V9H9V7.6H6Z',
+  feather: 'M10 22L10 8C10 4 13 2 15.5 2C14.5 5 14.5 9 12.3 12L12.3 22Z',
+  scarab: 'M12 3C14 3 15 4.5 15 6L17 5L18 6L15.5 8C17.5 9.5 18 12 18 14C18 18 15 21 12 21C9 21 6 18 6 14C6 12 6.5 9.5 8.5 8L6 6L7 5L9 6C9 4.5 10 3 12 3Z',
+  cobra: 'M5 21L19 21L19 19L9 19C7 19 7 17 9 16C13 14 13 8 11 5C10 3 7 3 6 5L8 6C9 5 10 6 10 8C10 11 8 13 6 14C3 16 3 21 5 21Z',
+  lotus: 'M12 3C14 6 14.5 10 12 14C9.5 10 10 6 12 3ZM4 8C8 8 11 11 11.5 15C8 15 5 12 4 8ZM20 8C19 12 16 15 12.5 15C13 11 16 8 20 8ZM11 15H13V22H11Z',
+}
+const GN = Object.keys(GLYPH)
+const glyph = (p, name, x, y, s, fill, op = 1) => el('path', { d: GLYPH[name], 'fill-rule': 'evenodd', fill, opacity: op, transform: `translate(${r2(x - s / 2)} ${r2(y - s / 2)}) scale(${r2(s / 24)})` }, p)
+
+// stroke-draw helper
+const drawers = []
+function drawable(e) { const len = e.getTotalLength(); set(e, { 'stroke-dasharray': `${r2(len)} ${r2(len)}`, 'stroke-dashoffset': r2(len) }); e.__len = len; return e }
+function draw(e, k) { e.setAttribute('stroke-dashoffset', r2(e.__len * (1 - clamp(k)))) }
+
+/* ═══════════════════════ defs ═══════════════════════ */
+const defs = el('defs', {}, svg)
+defs.innerHTML = `
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".3" stop-color="#E9B52D"/><stop offset=".75" stop-color="#B88738"/><stop offset="1" stop-color="#8f6630"/></linearGradient>
+<linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A77E61"/><stop offset=".35" stop-color="#E9B52D"/><stop offset=".55" stop-color="#FFF6D6"/><stop offset=".75" stop-color="#E9B52D"/><stop offset="1" stop-color="#B88738"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A6"/><stop offset=".45" stop-color="#E9B52D"/><stop offset="1" stop-color="#B88738"/></linearGradient>
+<linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF3D9"/><stop offset="1" stop-color="#E8D9AE"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A77E61"/><stop offset=".55" stop-color="#D6A875"/><stop offset="1" stop-color="#7d5640"/></linearGradient>
+<linearGradient id="stoneDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d4a36"/><stop offset="1" stop-color="#4A201A"/></linearGradient>
+<linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#642A24"/><stop offset=".5" stop-color="#4A201A"/><stop offset="1" stop-color="#260C09"/></linearGradient>
+<radialGradient id="sun" cx=".42" cy=".38" r=".72"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#E9B52D"/><stop offset="1" stop-color="#B88738"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#E9B52D" stop-opacity=".75"/><stop offset=".4" stop-color="#E9B52D" stop-opacity=".22"/><stop offset="1" stop-color="#E9B52D" stop-opacity="0"/></radialGradient>
+<radialGradient id="haloW"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".95"/><stop offset=".35" stop-color="#E9B52D" stop-opacity=".35"/><stop offset="1" stop-color="#E9B52D" stop-opacity="0"/></radialGradient>
+<radialGradient id="bgBur" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#4A201A"/><stop offset=".6" stop-color="#260C09"/><stop offset="1" stop-color="#0d0302"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A6" stop-opacity=".9"/><stop offset="1" stop-color="#E9B52D" stop-opacity="0"/></linearGradient>
+<linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="0"><stop offset="0" stop-color="#FFF6D6" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6D6" stop-opacity="0"/></linearGradient>
+<pattern id="nemes" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#4A201A"/><rect width="40" height="10" fill="url(#gold)"/></pattern>
+<pattern id="nemesV" width="16" height="40" patternUnits="userSpaceOnUse"><rect width="16" height="40" fill="#4A201A"/><rect width="8" height="40" fill="#E9B52D"/></pattern>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glowL" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .75 0 0 0 .06 0"/></filter>
+<clipPath id="clip3"><circle id="clip3c" cx="960" cy="300" r="1500"/></clipPath>
+<clipPath id="clip4"><circle id="clip4c" cx="960" cy="540" r="0"/></clipPath>
+<clipPath id="clip5"><polygon id="clip5p" points="0,0 0,0 0,1080 0,1080"/></clipPath>
+`
+
+/* ═══════════════════════ text phrases (HTML) ═══════════════════════ */
+function phrase(parts, css) {
+  const box = document.createElement('div')
+  box.className = 'phrase'
+  Object.assign(box.style, css)
+  const chars = []
+  let idx = 0
+  for (const p of parts) {
+    if (p === '\n') { box.appendChild(document.createElement('br')); continue }
+    const wrap = document.createElement('span')
+    if (p.hl) wrap.className = 'hl'
+    for (const ch of p.t) {
+      const s = document.createElement('span')
+      s.className = 'c'
+      s.textContent = ch === ' ' ? ' ' : ch
+      wrap.appendChild(s)
+      chars.push({ s, hl: !!p.hl, i: idx++ })
+    }
+    box.appendChild(wrap)
+  }
+  stage.appendChild(box)
+  return { box, chars }
+}
+function showPhrase(P, t, tIn, tOut, o = {}) {
+  const stagger = o.stagger ?? 0.03, hlDelay = o.hlDelay ?? 0.25
+  const visible = t > tIn - 0.1 && t < tOut + 0.8
+  P.box.style.display = visible ? 'block' : 'none'
+  if (!visible) return
+  const plain = P.chars.filter((c) => !c.hl).length
+  P.chars.forEach((c, n) => {
+    let st = tIn + c.i * stagger
+    if (c.hl) st = tIn + plain * stagger + hlDelay + (c.i - plain) * 0.04
+    const k = eo((t - st) / (c.hl ? 0.6 : 0.5))
+    const out = eio((t - tOut - (c.i % 12) * 0.015) / 0.45)
+    let y = (1 - k) * 46 - out * 36
+    let sc = c.hl ? lerp(1.9, 1, eback(prog(t, st, st + 0.6))) : 1
+    const blur = (1 - k) * 10 + out * 8
+    c.s.style.opacity = r2(k * (1 - out))
+    c.s.style.transform = `translateY(${r2(y)}px) scale(${r2(sc)})`
+    c.s.style.filter = blur > 0.2 ? `blur(${r2(blur)}px)` : 'none'
+  })
+}
+
+/* ═══════════════════════ layers ═══════════════════════ */
+const S1 = el('g', {}, svg), S2 = el('g', {}, svg), S3 = el('g', { 'clip-path': 'url(#clip3)' }, svg)
+const S4 = el('g', { 'clip-path': 'url(#clip4)' }, svg), S5 = el('g', { 'clip-path': 'url(#clip5)' }, svg), S6 = el('g', {}, svg)
+const FX = el('g', {}, svg)
+
+/* ─────────────── shared: stepped pyramid (the logo's "A") ─────────────── */
+// local: base centre (0,0); width ≈ 250, height ≈ 200; central A-notch cut via mask
+let maskN = 0
+function stepPyramid(parent) {
+  const id = 'notch' + maskN++
+  const m = el('mask', { id, maskUnits: 'userSpaceOnUse', x: -300, y: -300, width: 600, height: 400 }, defs)
+  el('rect', { x: -300, y: -300, width: 600, height: 400, fill: '#fff' }, m)
+  el('path', { d: 'M0 -92L-30 0H30Z', fill: '#000' }, m)
+  el('rect', { x: -40, y: -58, width: 80, height: 7, fill: '#fff' }, m) // A crossbar
+  const g = el('g', { mask: `url(#${id})` }, parent)
+  const layers = []
+  for (let j = 0; j < 5; j++) {
+    const hw = 48 + j * 19, y = -164 + j * 33
+    const lg = el('g', {}, g)
+    el('path', { d: `M${-hw} ${y + 28}L${-hw + 6} ${y}H${hw - 6}L${hw} ${y + 28}Z`, fill: 'url(#bar)' }, lg)
+    el('path', { d: `M${-hw + 6} ${y + 2}H${hw - 6}`, stroke: '#FFF6D6', 'stroke-width': 2, opacity: .7 }, lg)
+    layers.push(lg)
+  }
+  const cap = el('path', { d: 'M0 -204L-34 -170H34Z', fill: 'url(#bar)' }, g)
+  layers.reverse() // bottom → top build order
+  return { g, layers, cap }
+}
+
+/* ═════════════════════════════════════════════════════════════
+   SCENE 1 — THE BIRTH OF A VISION (0–8)
+   ═════════════════════════════════════════════════════════════ */
+el('rect', { width: 1920, height: 1080, fill: '#000' }, S1)
+const s1bg = el('rect', { width: 1920, height: 1080, fill: 'url(#bgBur)', opacity: 0 }, S1)
+const cam1 = el('g', {}, S1)
+const sky1 = el('g', { opacity: 0 }, cam1)
+el('rect', { width: 1920, height: 762, fill: 'url(#skyGrad)' }, sky1)
+defs.insertAdjacentHTML('beforeend', '<linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0302"/><stop offset=".55" stop-color="#4A201A"/><stop offset="1" stop-color="#9a5a3a"/></linearGradient><linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4632"/><stop offset=".35" stop-color="#4A201A"/><stop offset="1" stop-color="#0d0302"/></linearGradient>')
+const sun1 = el('g', {}, cam1)
+const sun1Halo = el('circle', { r: 300, fill: 'url(#halo)' }, sun1)
+const sun1Rays = el('g', { stroke: C.gr, 'stroke-width': 2, opacity: .7, 'stroke-linecap': 'round' }, sun1)
+const rays1 = Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * TAU; return drawable(el('path', { d: `M${r2(Math.cos(a) * 150)} ${r2(Math.sin(a) * 150)}L${r2(Math.cos(a) * (i % 2 ? 205 : 240))} ${r2(Math.sin(a) * (i % 2 ? 205 : 240))}` }, sun1Rays)) })
+const sun1Disk = el('circle', { r: 0, fill: 'url(#sun)' }, sun1)
+const sun1Ring1 = drawable(el('circle', { r: 128, fill: 'none', stroke: C.gr, 'stroke-width': 2.5, transform: 'rotate(-90)' }, sun1))
+const sun1Ring2 = drawable(el('circle', { r: 112, fill: 'none', stroke: '#FFF6D6', 'stroke-width': 1.2, opacity: .7, transform: 'rotate(90)' }, sun1))
+const star = el('path', { d: 'M0 -26L5 -5L26 0L5 5L0 26L-5 5L-26 0L-5 -5Z', fill: '#FFF3C4', filter: 'url(#glow)' }, cam1)
+const ground1 = el('rect', { x: -200, y: 760, width: 2320, height: 520, fill: 'url(#ground)', opacity: 0 }, cam1)
+const lines1 = el('g', { fill: 'none', stroke: C.gr, 'stroke-width': 2 }, cam1)
+const horizonL = drawable(el('path', { d: 'M960 760H-100' }, lines1)), horizonR = drawable(el('path', { d: 'M960 760H2020' }, lines1))
+const dunes1 = ['M-100 820C300 790 600 845 960 815C1300 788 1600 836 2020 806', 'M-100 900C260 870 640 930 1000 896C1360 866 1640 918 2020 886', 'M-100 1000C300 970 700 1030 1060 996C1400 966 1700 1010 2020 986'].map((d, i) => drawable(el('path', { d, opacity: .55 - i * .12, 'stroke-width': 1.6 }, lines1)))
+const persp1 = [-700, 0, 520, 1400, 1920, 2620].map((x) => drawable(el('path', { d: `M960 760L${x} 1080`, opacity: .16, 'stroke-width': 1.2 }, lines1)))
+
+function buildPyr(parent, ax, ay, hw, by, N, start, gap, id) {
+  defs.insertAdjacentHTML('beforeend', `<linearGradient id="pl${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${ay}" x2="0" y2="${by}"><stop offset="0" stop-color="#FFF1C8"/><stop offset=".45" stop-color="#D6A875"/><stop offset="1" stop-color="#A77E61"/></linearGradient><linearGradient id="ps${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${ay}" x2="0" y2="${by}"><stop offset="0" stop-color="#B88738"/><stop offset=".5" stop-color="#7d4a36"/><stop offset="1" stop-color="#4A201A"/></linearGradient>`)
+  const g = el('g', {}, parent)
+  const half = (y) => hw * (y - ay) / (by - ay)
+  const ridge = (y) => ax + (y - ay) / (by - ay) * hw * 0.2
+  const h = (by - ay) / N
+  const layers = []
+  for (let i = 0; i < N; i++) {
+    const y0 = by - i * h, y1 = by - (i + 1) * h
+    const lg = el('g', {}, g)
+    el('polygon', { points: [[ax - half(y0), y0], [ridge(y0), y0], [ridge(y1), y1], [ax - half(y1), y1]].map((p) => p.map(r2).join(',')).join(' '), fill: `url(#pl${id})` }, lg)
+    el('polygon', { points: [[ridge(y0), y0], [ax + half(y0), y0], [ax + half(y1), y1], [ridge(y1), y1]].map((p) => p.map(r2).join(',')).join(' '), fill: `url(#ps${id})` }, lg)
+    el('path', { d: `M${r2(ax - half(y1))} ${r2(y1)}H${r2(ax + half(y1))}`, stroke: C.mah, 'stroke-width': 1, opacity: .45 }, lg)
+    layers.push({ g: lg, t0: start + i * gap })
+  }
+  const outline = drawable(el('path', { d: `M${ax - hw} ${by}L${ax} ${ay}L${ax + hw} ${by}M${ax} ${ay}L${ax + hw * 0.2} ${by}`, fill: 'none', stroke: C.gr, 'stroke-width': 2.2 }, g))
+  const capG = el('path', { d: `M${ax} ${ay}L${ax - hw * .09} ${ay + (by - ay) * .09}H${ax + hw * .09}Z`, fill: 'url(#gold)', opacity: 0 }, g)
+  return { layers, outline, capG, end: start + N * gap + 0.35 }
+}
+const pyrC = buildPyr(cam1, 960, 392, 360, 760, 10, 3.0, 0.11, 'c')
+const pyrL = buildPyr(cam1, 560, 548, 250, 760, 7, 3.35, 0.11, 'l')
+const pyrR = buildPyr(cam1, 1360, 548, 250, 760, 7, 3.5, 0.11, 'r')
+const birds1 = [0, 1, 2].map(() => el('path', { fill: 'none', stroke: '#160604', 'stroke-width': 3, 'stroke-linecap': 'round' }, cam1))
+const sand1 = el('g', { fill: C.och }, cam1)
+const SAND = Array.from({ length: 80 }, () => ({ x: rnd() * 2000, y: 600 + rnd() * 480, r: .8 + rnd() * 2.2, v: 40 + rnd() * 120, a: .2 + rnd() * .5, n: null }))
+SAND.forEach((p) => (p.n = el('circle', { r: p.r }, sand1)))
+const P1 = phrase([{ t: 'EVERY LEGACY BEGINS WITH A ' }, { t: 'VISION.', hl: true }], { left: '0', width: '1920px', top: '96px', textAlign: 'center', fontSize: '60px' })
+
+// sun-dive transition streaks
+const streaks = el('g', { stroke: '#FFE9A6', 'stroke-linecap': 'round', opacity: 0 }, FX)
+const STREAK = Array.from({ length: 56 }, () => ({ a: rnd() * TAU, r0: 60 + rnd() * 200, len: 200 + rnd() * 700, w: .8 + rnd() * 2.8, n: null }))
+STREAK.forEach((s) => (s.n = el('line', { 'stroke-width': s.w }, streaks)))
+
+function scene1(t) {
+  S1.style.display = t < 8.2 ? 'inline' : 'none'
+  if (t >= 8.2) return
+  s1bg.setAttribute('opacity', r2(eo(prog(t, 1.0, 3.2))))
+  sky1.setAttribute('opacity', r2(eo(prog(t, 2.2, 4.6))))
+  // camera: slow push, then a dive into the sun
+  const dive = ei(prog(t, 7.25, 8.05))
+  const z = (1 + 0.06 * eio(prog(t, 2.5, 7.25))) * (1 + 2.8 * dive)
+  const oy = lerp(600, 420, prog(t, 7.0, 7.6))
+  cam1.setAttribute('transform', `translate(960 ${r2(oy)}) scale(${r2(z)}) translate(-960 ${r2(-oy)})`)
+  // star → sun
+  const sk = eback(prog(t, 0.6, 1.1))
+  const sFade = 1 - prog(t, 1.4, 2.0)
+  set(star, { transform: `translate(960 540) rotate(${r2(t * 40)}) scale(${r2(sk * (1 + prog(t, 1.2, 2.0) * 2.5))})`, opacity: r2(clamp(sk) * sFade) })
+  const grow = eo(prog(t, 1.25, 2.3))
+  let cx = 960, cy = 540, R = 120 * grow
+  const sink = eio(prog(t, 2.5, 3.5))
+  cy = lerp(cy, 712, sink); R = lerp(R, 95, sink)
+  const rise = eio(prog(t, 4.4, 7.2))
+  cy = lerp(cy, 410, rise); R = lerp(R, 168, rise)
+  set(sun1, { transform: `translate(${cx} ${r2(cy)})` })
+  set(sun1Disk, { r: r2(R) })
+  set(sun1Halo, { r: r2(R * 2.8), opacity: r2(grow * (0.7 + 0.3 * rise)) })
+  const ringK = prog(t, 1.4, 2.4)
+  draw(sun1Ring1, ringK); draw(sun1Ring2, prog(t, 1.6, 2.6))
+  set(sun1Ring1, { r: r2(R * 1.08) }); set(sun1Ring2, { r: r2(R * 0.92) })
+  sun1Rays.setAttribute('transform', `rotate(${r2(t * 6)}) scale(${r2(R / 120)})`)
+  rays1.forEach((ry, i) => draw(ry, prog(t, 1.6 + i * 0.02, 2.4 + i * 0.02)))
+  sun1Rays.setAttribute('opacity', r2(0.7 * (1 - 0.6 * sink + 0.6 * rise)))
+  // horizon + desert lines
+  draw(horizonL, eo(prog(t, 2.1, 3.1))); draw(horizonR, eo(prog(t, 2.1, 3.1)))
+  dunes1.forEach((d, i) => draw(d, eo(prog(t, 2.5 + i * 0.15, 3.6 + i * 0.15))))
+  persp1.forEach((d, i) => draw(d, eo(prog(t, 2.8 + i * 0.05, 3.8 + i * 0.05))))
+  ground1.setAttribute('opacity', r2(eo(prog(t, 2.6, 3.8))))
+  // pyramids construct layer by layer
+  for (const P of [pyrC, pyrL, pyrR]) {
+    P.layers.forEach((L) => {
+      const k = eback(prog(t, L.t0, L.t0 + 0.4))
+      set(L.g, { opacity: r2(clamp(prog(t, L.t0, L.t0 + 0.2))), transform: `translate(0 ${r2((1 - k) * -40)})` })
+    })
+    draw(P.outline, eo(prog(t, P.end - 0.1, P.end + 0.6)))
+    P.capG.setAttribute('opacity', r2(prog(t, P.end, P.end + 0.3)))
+  }
+  // birds
+  birds1.forEach((b, i) => {
+    const k = prog(t, 4.6 + i * 0.35, 8.0)
+    const x = lerp(1980, 700 - i * 140, k), y = 250 + i * 46 + Math.sin(k * 6 + i) * 14
+    const f = Math.sin(t * 13 + i * 2) * 8
+    set(b, { d: `M${r2(x - 16)} ${r2(y)}Q${r2(x - 8)} ${r2(y - 6 - f)} ${r2(x)} ${r2(y)}Q${r2(x + 8)} ${r2(y - 6 - f)} ${r2(x + 16)} ${r2(y)}`, opacity: r2(k > 0 && k < 1 ? 0.85 : 0) })
+  })
+  // drifting sand
+  const sandA = prog(t, 2.8, 4.2)
+  SAND.forEach((p) => set(p.n, { cx: r2(((p.x + t * p.v) % 2100) - 90), cy: r2(p.y + Math.sin(t + p.x) * 6), opacity: r2(p.a * sandA) }))
+}
+
+/* ═════════════════════════════════════════════════════════════
+   SCENE 2 — THE POWER OF COURAGE (8–16)
+   ═════════════════════════════════════════════════════════════ */
+el('rect', { width: 1920, height: 1080, fill: 'url(#bgBur)' }, S2)
+const wall2 = el('g', { fill: C.gold, opacity: .08 }, S2)
+for (let r = 0; r < 9; r++) for (let c = 0; c < 26; c++) glyph(wall2, GN[(r * 5 + c * 3) % GN.length], 40 + c * 74, 60 + r * 96, 34, C.gold)
+const floor2 = el('polygon', { points: '0,862 1920,862 1920,1080 0,1080', fill: '#1a0705' }, S2)
+el('path', { d: 'M0 862H1920', stroke: C.gold, 'stroke-width': 2, opacity: .6 }, S2)
+const rays2 = el('g', { opacity: 0, style: 'mix-blend-mode:screen' }, S2)
+const RAY2 = [-260, -140, -40, 60, 160, 280].map((dx, i) => el('polygon', { fill: 'url(#beam)', opacity: .25 + (i % 2) * .1 }, rays2))
+function column(parent, x0, x1) {
+  const g = el('g', {}, parent)
+  const w = x1 - x0, cx = (x0 + x1) / 2
+  el('rect', { x: x0, y: 230, width: w, height: 640, fill: 'url(#stone)' }, g)
+  for (const y of [300, 330, 760, 790]) el('rect', { x: x0, y, width: w, height: 10, fill: 'url(#goldH)' }, g)
+  for (let k = 0; k < 5; k++) glyph(g, GN[(k * 3 + Math.round(x0)) % GN.length], cx, 400 + k * 72, 40, C.mah, .55)
+  el('path', { d: `M${x0 - 40} 130C${x0 - 10} 170 ${x0} 210 ${x0} 232H${x1}C${x1} 210 ${x1 + 10} 170 ${x1 + 40} 130Z`, fill: 'url(#stone)', stroke: C.mah, 'stroke-width': 2 }, g)
+  el('rect', { x: x0 - 50, y: 104, width: w + 100, height: 28, fill: 'url(#goldH)' }, g)
+  el('rect', { x: x0 - 20, y: 862, width: w + 40, height: 24, fill: 'url(#stoneDark)' }, g)
+  el('rect', { x: x0 + w * .72, y: 232, width: w * .2, height: 630, fill: '#000', opacity: .18 }, g)
+  return g
+}
+const colL = column(S2, 50, 230), colR = column(S2, 1690, 1870)
+
+// Anubis (frontal, symmetrical) — local coords, placed at (1300, 590)
+const AN = el('g', { transform: 'translate(1300 590)' }, S2)
+const anHalo = el('circle', { cx: 0, cy: -300, r: 320, fill: 'url(#halo)', opacity: 0 }, AN)
+const anFill = el('g', { opacity: 0 }, AN)
+const anGold = el('g', {}, AN)
+const anLines = el('g', { fill: 'none', stroke: C.gr, 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, AN)
+const AN_SHAPES = {
+  body: 'M-190 300L-172 -92C-150 -142 -80 -160 0 -160C80 -160 150 -142 172 -92L190 300',
+  earL: 'M-56 -336L-94 -505L-20 -378',
+  earR: 'M56 -336L94 -505L20 -378',
+  head: 'M0 -398C-28 -398 -58 -384 -64 -350C-70 -318 -60 -290 -40 -268L-12 -206C-8 -197 0 -195 0 -195C0 -195 8 -197 12 -206L40 -268C60 -290 70 -318 64 -350C58 -384 28 -398 0 -398Z',
+  lapL: 'M-62 -346L-100 -290L-106 -110L-50 -110L-46 -250',
+  lapR: 'M62 -346L100 -290L106 -110L50 -110L46 -250',
+}
+const anFills = {
+  body: el('path', { d: AN_SHAPES.body + 'Z', fill: C.ink }, anFill),
+  lapL: el('path', { d: AN_SHAPES.lapL + 'Z', fill: 'url(#nemes)' }, anFill),
+  lapR: el('path', { d: AN_SHAPES.lapR + 'Z', fill: 'url(#nemes)' }, anFill),
+  neck: el('path', { d: 'M-34 -252L34 -252L46 -150L-46 -150Z', fill: C.ink }, anFill),
+  earL: el('path', { d: AN_SHAPES.earL + 'Z', fill: C.ink }, anFill),
+  earR: el('path', { d: AN_SHAPES.earR + 'Z', fill: C.ink }, anFill),
+  head: el('path', { d: AN_SHAPES.head, fill: C.ink }, anFill),
+}
+el('path', { d: 'M-58 -356L-84 -476L-34 -384Z', fill: C.rook }, anFill)
+el('path', { d: 'M58 -356L84 -476L34 -384Z', fill: C.rook }, anFill)
+const anOutlines = Object.values(AN_SHAPES).map((d) => drawable(el('path', { d }, anLines)))
+const anFace = ['M-50 -336L-10 -331', 'M50 -336L10 -331', 'M-8 -292L-4 -214', 'M8 -292L4 -214', 'M-42 -304L-24 -254', 'M42 -304L24 -254', 'M-30 -386L0 -366L30 -386']
+  .map((d) => drawable(el('path', { d, 'stroke-width': 2.2 }, anLines)))
+const anCollar = [[72, 16, 'url(#goldH)'], [94, 12, C.rook], [116, 16, 'url(#goldH)'], [140, 12, C.rook], [162, 16, 'url(#goldH)']]
+  .map(([r, w, c]) => el('path', { d: `M${-r} -150A${r} ${r * .72} 0 0 0 ${r} -150`, fill: 'none', stroke: c, 'stroke-width': w }, anGold))
+const anBelt = el('rect', { x: -186, y: 180, width: 372, height: 22, fill: 'url(#goldH)' }, anGold)
+const anEyes = [-28, 28].map((x) => el('path', { d: `M${x - 18} -318C${x - 10} -328 ${x + 10} -328 ${x + 18} -318C${x + 10} -310 ${x - 10} -310 ${x - 18} -318Z`, fill: '#FFE9A6', filter: 'url(#glow)', opacity: 0 }, AN))
+const anNose = el('ellipse', { cx: 0, cy: -203, rx: 11, ry: 7, fill: C.gold, opacity: 0 }, AN)
+const anArmL = el('path', { d: 'M-150 -110Q-210 60 -196 230', fill: 'none', stroke: C.ink, 'stroke-width': 48, 'stroke-linecap': 'round', opacity: 0 }, AN)
+const staffG = el('g', {}, AN)
+const staff = el('path', { d: 'M232 -560V420', stroke: 'url(#goldH)', 'stroke-width': 13, 'stroke-linecap': 'round' }, staffG)
+el('path', { d: 'M226 -560L196 -588L206 -600L240 -578L240 -552Z', fill: 'url(#gold)', stroke: C.mah, 'stroke-width': 2 }, staffG)
+el('path', { d: 'M232 412L218 440M232 412L246 440', stroke: C.gr, 'stroke-width': 8, 'stroke-linecap': 'round' }, staffG)
+const staffFlash = el('circle', { cx: 216, cy: -580, r: 30, fill: 'url(#haloW)', opacity: 0 }, staffG)
+const anArmR = el('path', { fill: 'none', stroke: C.ink, 'stroke-width': 48, 'stroke-linecap': 'round', opacity: 0 }, AN)
+const anFist = el('circle', { r: 28, fill: C.ink, stroke: C.gr, 'stroke-width': 3, opacity: 0 }, AN)
+// cobra (rises, then becomes the uraeus on Anubis' brow)
+const cobra = el('g', {}, S2)
+el('path', { d: 'M-30 60C-40 30 40 20 30 0C20 -20 -10 -10 0 -40', fill: 'none', stroke: 'url(#gold)', 'stroke-width': 16, 'stroke-linecap': 'round' }, cobra)
+el('path', { d: 'M0 -170C44 -170 70 -126 74 -72C78 -20 50 18 22 40L-22 40C-50 18 -78 -20 -74 -72C-70 -126 -44 -170 0 -170Z', fill: C.ink, stroke: C.gr, 'stroke-width': 4 }, cobra)
+for (let i = 0; i < 7; i++) el('path', { d: `M${-20 + Math.abs(i - 3) * 2} ${-120 + i * 20}H${20 - Math.abs(i - 3) * 2}`, stroke: i % 2 ? C.gold : C.gr, 'stroke-width': 9 }, cobra)
+el('ellipse', { cx: 0, cy: -182, rx: 26, ry: 30, fill: 'url(#gold)', stroke: C.mah, 'stroke-width': 2 }, cobra)
+const cobraEyes = el('g', { fill: '#FFF3C4', filter: 'url(#glow)' }, cobra)
+el('circle', { cx: -9, cy: -188, r: 3.5 }, cobraEyes); el('circle', { cx: 9, cy: -188, r: 3.5 }, cobraEyes)
+const P2 = phrase([{ t: 'GREATNESS IS BUILT' }, '\n', { t: 'THROUGH ' }, { t: 'COURAGE.', hl: true }], { left: '250px', top: '388px', fontSize: '78px' })
+
+function scene2(t) {
+  S2.style.display = t > 7.9 && t < 16.1 ? 'inline' : 'none'
+  if (S2.style.display === 'none') return
+  const zoomIn = 1 + 0.12 * (1 - eo(prog(t, 7.95, 9.0))) + 0.04 * prog(t, 9, 16)
+  S2.setAttribute('transform', `translate(960 540) scale(${r2(zoomIn)}) translate(-960 -540)`)
+  colL.setAttribute('transform', `translate(${r2(-420 * (1 - eo(prog(t, 8.15, 9.1))))} 0)`)
+  colR.setAttribute('transform', `translate(${r2(420 * (1 - eo(prog(t, 8.15, 9.1))))} 0)`)
+  // god rays
+  const raise = eback(prog(t, 13.0, 13.7))
+  rays2.setAttribute('opacity', r2(eo(prog(t, 8.6, 10)) * (0.5 + 0.5 * raise) + bump(t, 15.6, 0.5) * 0.6))
+  RAY2.forEach((r, i) => {
+    const sw = Math.sin(t * 0.6 + i) * 30
+    const dx = [-260, -140, -40, 60, 160, 280][i]
+    set(r, { points: `${1300 + dx * .2},-60 ${1300 + dx * .2 + 30},-60 ${r2(1300 + dx * 2.2 + 120 + sw)},1080 ${r2(1300 + dx * 2.2 - 60 + sw)},1080` })
+  })
+  // cobra: rise at centre floor, then glide to Anubis' brow
+  const up = eback(prog(t, 8.7, 9.6))
+  const go = eio(prog(t, 9.9, 10.7))
+  const cx = lerp(1300, 1300, go), cy = lerp(880, 590 - 382, go)
+  const cs = lerp(1.25, 0.24, go) * clamp(up)
+  const sway = Math.sin(t * 3) * 4 * (1 - go)
+  set(cobra, { transform: `translate(${cx} ${r2(cy)}) rotate(${r2(sway)}) scale(${r2(cs)} ${r2(cs * clamp(up))})`, opacity: r2(clamp(up * 3)) })
+  // Anubis constructed in stages
+  anOutlines.forEach((o, i) => draw(o, eio(prog(t, 10.0 + i * 0.08, 10.9 + i * 0.08))))
+  anFill.setAttribute('opacity', r2(eo(prog(t, 10.9, 11.4))))
+  anFace.forEach((o, i) => draw(o, eo(prog(t, 11.2 + i * 0.05, 11.7 + i * 0.05))))
+  anCollar.forEach((c, i) => { const k = eback(prog(t, 11.5 + i * 0.08, 11.95 + i * 0.08)); set(c, { opacity: r2(clamp(k)), transform: `translate(0 -150) scale(${r2(clamp(k, 0, 1.2))} 1) translate(0 150)` }) })
+  anBelt.setAttribute('opacity', r2(prog(t, 11.9, 12.2)))
+  anNose.setAttribute('opacity', r2(prog(t, 11.6, 11.9)))
+  const eye = eo(prog(t, 12.3, 12.7)) * (0.85 + 0.15 * Math.sin(t * 9))
+  anEyes.forEach((e) => e.setAttribute('opacity', r2(eye)))
+  anHalo.setAttribute('opacity', r2(prog(t, 11.0, 12.5) * 0.55 + bump(t, 13.5, 0.6) * 0.4))
+  for (const a of [anArmL, anArmR, anFist]) a.setAttribute('opacity', r2(prog(t, 10.9, 11.4)))
+  // royal staff raised
+  const lift = (1 - raise) * 150
+  staffG.setAttribute('transform', `translate(0 ${r2(lift)})`)
+  staffG.setAttribute('opacity', r2(prog(t, 10.9, 11.4)))
+  const hy = -20 + lift
+  set(anArmR, { d: `M150 -110Q218 ${r2(-30 + lift * .5)} 232 ${r2(hy)}` })
+  set(anFist, { cx: 232, cy: r2(hy) })
+  set(staffFlash, { opacity: r2(bump(t, 13.75, 0.35)), r: r2(30 + bump(t, 13.75, 0.35) * 90) })
+}
+
+/* temple-door transition (15.3 → 16.9) */
+const doors = el('g', {}, FX)
+function doorPanel(x0) {
+  const g = el('g', {}, doors)
+  el('rect', { x: x0, y: 0, width: 960, height: 1080, fill: 'url(#door)' }, g)
+  el('rect', { x: x0 + 40, y: 40, width: 880, height: 1000, fill: 'none', stroke: C.gold, 'stroke-width': 3, opacity: .7 }, g)
+  el('rect', { x: x0 + 56, y: 56, width: 848, height: 968, fill: 'none', stroke: C.gold, 'stroke-width': 1, opacity: .45 }, g)
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 9; r++) glyph(g, GN[(c * 7 + r * 3 + x0 / 60) % GN.length], x0 + 180 + c * 200, 150 + r * 100, 44, C.gold, .35)
+  return g
+}
+const doorL = doorPanel(0), doorR = doorPanel(960)
+const seam = el('rect', { x: 955, y: 0, width: 10, height: 1080, fill: '#FFE9A6', filter: 'url(#glowL)', opacity: 0 }, doors)
+function doorsFX(t) {
+  const show = t > 15.25 && t < 17.0
+  doors.style.display = show ? 'inline' : 'none'
+  if (!show) return
+  const close = ei(prog(t, 15.3, 15.95)), open = eio(prog(t, 16.15, 16.9))
+  const k = close * (1 - open)
+  doorL.setAttribute('transform', `translate(${r2(-960 * (1 - k))} 0)`)
+  doorR.setAttribute('transform', `translate(${r2(960 * (1 - k))} 0)`)
+  seam.setAttribute('opacity', r2(bump(t, 16.05, 0.22) * 1 + (k > 0.98 ? 0.4 : 0)))
+}
+
+/* ═════════════════════════════════════════════════════════════
+   SCENE 3 — THE STRENGTH OF UNITY (16–24)
+   ═════════════════════════════════════════════════════════════ */
+el('rect', { width: 1920, height: 1080, fill: 'url(#bgBur)' }, S3)
+const glow3 = el('ellipse', { cx: 960, cy: 860, rx: 700, ry: 160, fill: 'url(#halo)', opacity: 0 }, S3)
+el('rect', { x: 0, y: 862, width: 1920, height: 218, fill: '#1a0705' }, S3)
+const floor3 = drawable(el('path', { d: 'M960 862H0M960 862H1920', stroke: C.gold, 'stroke-width': 2 }, S3))
+const beams3 = el('g', { opacity: 0, style: 'mix-blend-mode:screen' }, S3)
+;[-1, 1].forEach((s) => el('polygon', { points: `${960 + s * 60},300 ${960 + s * 20},300 ${960 + s * 260},862 ${960 + s * 560},862`, fill: 'url(#beam)', opacity: .35 }, beams3))
+const wsun = el('image', { href: ASSET('winged_sun'), x: 460, y: 150, width: 1000, height: 312, opacity: 0 }, S3)
+// scarab
+const SC = el('g', {}, S3)
+function wing(side) {
+  const g = el('g', {}, SC)
+  const s = side
+  el('path', { d: `M${s * -36} -46C${s * -140} -120 ${s * -300} -140 ${s * -420} -110L${s * -400} -86L${s * -420} -68L${s * -392} -52L${s * -410} -34L${s * -380} -20L${s * -392} 0L${s * -360} 10L${s * -366} 30L${s * -330} 34L${s * -150} 22C${s * -100} 12 ${s * -60} 2 ${s * -36} 12Z`, fill: 'url(#goldH)', stroke: C.mah, 'stroke-width': 2.4 }, g)
+  for (let i = 0; i < 8; i++) el('path', { d: `M${s * -60} ${-20 + i * 3}L${s * (-400 + i * 8)} ${-96 + i * 16}`, stroke: C.mah, 'stroke-width': 1.5, opacity: .7 }, g)
+  return g
+}
+const wingL = wing(1), wingR = wing(-1)
+el('g', {}, SC).innerHTML = `
+  <circle cx="0" cy="-196" r="52" fill="url(#sun)" stroke="${C.mah}" stroke-width="2.5"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="${C.mah}" stroke-width="12"><path d="M-40 -80L-76 -120L-52 -150"/><path d="M40 -80L76 -120L52 -150"/><path d="M-60 0L-110 -6L-130 30"/><path d="M60 0L110 -6L130 30"/><path d="M-56 80L-100 110L-96 150"/><path d="M56 80L100 110L96 150"/></g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#E9B52D" stroke-width="6"><path d="M-40 -80L-76 -120L-52 -150"/><path d="M40 -80L76 -120L52 -150"/><path d="M-60 0L-110 -6L-130 30"/><path d="M60 0L110 -6L130 30"/><path d="M-56 80L-100 110L-96 150"/><path d="M56 80L100 110L96 150"/></g>
+  <path d="M0 -20L0 150C-46 148 -78 108 -78 58C-78 12 -50 -16 0 -20Z" fill="url(#gold)" stroke="${C.mah}" stroke-width="2.5"/>
+  <path d="M0 -20L0 150C46 148 78 108 78 58C78 12 50 -16 0 -20Z" fill="url(#gold)" stroke="${C.mah}" stroke-width="2.5"/>
+  <ellipse cx="0" cy="-58" rx="70" ry="40" fill="url(#gold)" stroke="${C.mah}" stroke-width="2.5"/>
+  <path d="M-50 -88Q-40 -124 0 -126Q40 -124 50 -88Z" fill="url(#gold)" stroke="${C.mah}" stroke-width="2.5"/>
+  <path d="M-22 40C-34 70 -34 110 -18 130" fill="none" stroke="#FFF6D6" stroke-width="3" opacity=".6"/>`
+// feathers → glyph frieze
+const FEATH = Array.from({ length: 16 }, (_, i) => {
+  const side = i % 2 ? 1 : -1, k = Math.floor(i / 2)
+  const g = el('g', { opacity: 0 }, S3)
+  const leaf = el('path', { d: 'M0 -16C7 -8 7 8 0 16C-7 8 -7 -8 0 -16Z', fill: 'url(#gold)', stroke: C.mah, 'stroke-width': 1 }, g)
+  const gl = glyph(g, GN[i % GN.length], 0, 0, 34, C.gr, 0)
+  return { g, leaf, gl, sx: 960 + side * (140 + k * 34), sy: 470 + (k % 3) * 18, tx: 960 + (i - 7.5) * 74, ty: 470, d: i * 0.04 }
+})
+// two groups of human silhouettes
+function person(parent) {
+  const g = el('g', {}, parent)
+  const legA = el('path', { stroke: C.ink, 'stroke-width': 13, 'stroke-linecap': 'round', fill: 'none' }, g)
+  const legB = el('path', { stroke: C.ink, 'stroke-width': 13, 'stroke-linecap': 'round', fill: 'none' }, g)
+  const armB = el('path', { stroke: C.ink, 'stroke-width': 11, 'stroke-linecap': 'round', fill: 'none' }, g)
+  el('path', { d: 'M-15 -148L17 -148L14 -84L-11 -84Z', fill: C.ink }, g)
+  el('path', { d: 'M-15 -86L17 -86L28 -44L-20 -44Z', fill: 'url(#gold)' }, g)
+  el('path', { d: 'M-16 -150A18 10 0 0 0 18 -150', fill: 'none', stroke: C.gr, 'stroke-width': 5 }, g)
+  el('ellipse', { cx: 4, cy: -172, rx: 15, ry: 17, fill: C.ink }, g)
+  el('path', { d: 'M-12 -186C-4 -194 14 -192 20 -182L14 -176L-2 -176L-6 -150L-16 -152C-20 -166 -18 -180 -12 -186Z', fill: '#2a0d08' }, g)
+  const armA = el('path', { stroke: C.ink, 'stroke-width': 11, 'stroke-linecap': 'round', fill: 'none' }, g)
+  return { g, legA, legB, armA, armB }
+}
+const PEOPLE = []
+for (const side of [-1, 1]) for (let i = 0; i < 5; i++) {
+  const p = person(S3)
+  PEOPLE.push({ ...p, side, i, tx: 960 + side * (100 + i * 92), sx: 960 + side * (1150 + i * 100), sc: 1.4 - i * 0.05 })
+}
+const P3 = phrase([{ t: 'POWER LIES IN THE ' }, { t: 'UNITY', hl: true }, { t: ' OF MANY.' }], { left: '0', width: '1920px', top: '930px', textAlign: 'center', fontSize: '58px' })
+
+function scene3(t) {
+  S3.style.display = t > 15.9 && t < 24.1 ? 'inline' : 'none'
+  if (S3.style.display === 'none') return
+  draw(floor3, eo(prog(t, 16.3, 17.3)))
+  // scarab appears, unfolds, ascends and becomes the winged sun
+  const app = eback(prog(t, 16.4, 17.1))
+  const up = eio(prog(t, 19.0, 20.1))
+  const sx = 960, sy = lerp(520, 300, up), ss = lerp(1, 0.5, up) * clamp(app, 0, 1.2)
+  set(SC, { transform: `translate(${sx} ${r2(sy)}) rotate(${r2((1 - clamp(app)) * -25)}) scale(${r2(ss)})`, opacity: r2(clamp(app * 2) * (1 - prog(t, 19.7, 20.2))) })
+  const unf = eback(prog(t, 17.1, 18.2))
+  set(wingL, { transform: `rotate(${r2(-80 * (1 - clamp(unf)))} -36 -40) scale(${r2(lerp(0.15, 1, clamp(unf, 0, 1.15)))} 1)` })
+  set(wingR, { transform: `rotate(${r2(80 * (1 - clamp(unf)))} 36 -40) scale(${r2(lerp(0.15, 1, clamp(unf, 0, 1.15)))} 1)` })
+  const ws = eback(prog(t, 19.75, 20.7))
+  set(wsun, { opacity: r2(prog(t, 19.7, 20.1)), transform: `translate(960 306) scale(${r2(lerp(0.25, 1, clamp(ws, 0, 1.1)))} ${r2(lerp(0.6, 1, clamp(ws)))}) translate(-960 -306)` })
+  beams3.setAttribute('opacity', r2(prog(t, 20.4, 21.6) * (0.7 + 0.3 * Math.sin(t * 2))))
+  // feathers fly out and become a frieze of symbols
+  FEATH.forEach((f) => {
+    const k = eio(prog(t, 18.2 + f.d, 19.7 + f.d))
+    const mid = 1 - Math.abs(k - 0.5) * 2
+    const x = lerp(f.sx, f.tx, k), y = lerp(f.sy, f.ty, k) - mid * 160
+    set(f.g, { transform: `translate(${r2(x)} ${r2(y)}) rotate(${r2((1 - k) * 360 * (f.tx > 960 ? 1 : -1))})`, opacity: r2(prog(t, 18.2 + f.d, 18.35 + f.d) * (1 - prog(t, 23.2, 23.6))) })
+    f.leaf.setAttribute('opacity', r2(1 - prog(k, 0.45, 0.8)))
+    f.gl.setAttribute('opacity', r2(prog(k, 0.45, 0.8)))
+  })
+  // people walk in from both sides and unite beneath the sun
+  PEOPLE.forEach((p) => {
+    const st = 19.4 + p.i * 0.12, en = 22.0 + p.i * 0.06
+    const k = eo(prog(t, st, en))
+    const x = lerp(p.sx, p.tx, k)
+    const walking = k > 0 && k < 0.995 ? 1 - prog(k, 0.85, 1) : 0
+    const ph = t * 9 + p.i
+    const swing = Math.sin(ph) * 0.42 * walking
+    const bob = -Math.abs(Math.sin(ph)) * 4 * walking
+    const L = 44
+    const leg = (a) => `M0 -44L${r2(Math.sin(a) * L)} ${r2(-44 + Math.cos(a) * L)}`
+    set(p.legA, { d: leg(swing) }); set(p.legB, { d: leg(-swing) })
+    const raise = eio(prog(t, 22.3 + p.i * 0.04, 22.9 + p.i * 0.04))
+    const armAng = lerp(0.12 - swing * 0.6, 2.55, raise), armAng2 = lerp(0.12 + swing * 0.6, 2.75, raise)
+    const arm = (a) => `M4 -140L${r2(4 + Math.sin(a) * 62)} ${r2(-140 + Math.cos(a) * 62)}`
+    set(p.armA, { d: arm(armAng) }); set(p.armB, { d: arm(armAng2) })
+    // facing: left group faces right (+), right group faces left (mirror)
+    set(p.g, { transform: `translate(${r2(x)} ${r2(862 + bob)}) scale(${r2(-p.side * p.sc)} ${r2(p.sc)})`, opacity: r2(prog(t, st, st + 0.2)) })
+  })
+  glow3.setAttribute('opacity', r2(eo(prog(t, 21.8, 23.0))))
+}
+
+/* iris transition (23.3 → 24.6) */
+const irisRing = el('circle', { fill: 'none', stroke: C.gr, 'stroke-width': 8, filter: 'url(#glow)', opacity: 0 }, FX)
+function irisFX(t) {
+  const close = ei(prog(t, 23.3, 23.95)), open = eo(prog(t, 24.0, 24.7))
+  const r3 = lerp(1500, 0, close), r4 = lerp(0, 1500, open)
+  set(document.getElementById('clip3c'), { r: r2(r3) })
+  set(document.getElementById('clip4c'), { r: r2(t < 24 ? 0 : r4) })
+  const showRing = t > 23.3 && t < 24.7
+  irisRing.style.display = showRing ? 'inline' : 'none'
+  if (t < 24) set(irisRing, { cx: 960, cy: 300, r: r2(r3), opacity: r2(close > 0 ? 1 : 0) })
+  else set(irisRing, { cx: 960, cy: 540, r: r2(r4), opacity: r2(1 - prog(t, 24.4, 24.7)) })
+}
+
+/* ═════════════════════════════════════════════════════════════
+   SCENE 4 — THE MAKING OF LEADERS (24–33)
+   ═════════════════════════════════════════════════════════════ */
+defs.insertAdjacentHTML('beforeend', '<linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0302"/><stop offset=".55" stop-color="#260C09"/><stop offset="1" stop-color="#4A201A"/></linearGradient>')
+el('rect', { width: 1920, height: 1080, fill: 'url(#sky4)' }, S4)
+const stars4 = el('g', { fill: '#FFF3C4' }, S4)
+const STARS = Array.from({ length: 70 }, () => ({ x: rnd() * 1920, y: rnd() * 700, r: .6 + rnd() * 1.6, p: rnd() * TAU, n: null }))
+STARS.forEach((s) => (s.n = el('circle', { cx: s.x, cy: s.y, r: s.r }, stars4)))
+const far4 = el('g', { opacity: .55 }, S4)
+el('path', { d: 'M-50 1080L260 760L560 1080ZM1300 1080L1640 720L1980 1080Z', fill: '#2a0d08' }, far4)
+const W4 = el('g', {}, S4)
+const N4 = 22, SH = 80
+const floorY = (n) => 1000 - n * SH
+const stepW = (k) => 980 - k * 26
+el('rect', { x: -100, y: 1000, width: 2120, height: 200, fill: '#1a0705' }, W4)
+const STEPS = []
+for (let k = 0; k < N4; k++) {
+  const w = stepW(k), y = floorY(k + 1)
+  const g = el('g', {}, W4)
+  el('rect', { x: 960 - w / 2, y, width: w, height: SH, fill: 'url(#stoneDark)' }, g)
+  el('rect', { x: 960 - w / 2, y, width: w, height: 8, fill: '#9a6a4a' }, g)
+  const lit = el('rect', { x: 960 - w / 2, y, width: w, height: SH, fill: '#E9B52D', opacity: 0 }, g)
+  const edge = el('path', { d: `M${960 - w / 2} ${y}H${960 + w / 2}`, stroke: C.gr, 'stroke-width': 3, opacity: .3 }, g)
+  STEPS.push({ g, lit, edge, k })
+}
+const summit = el('g', {}, W4)
+el('rect', { x: 960 - 300, y: floorY(N4) - 24, width: 600, height: 24, fill: 'url(#goldH)' }, summit)
+// obelisks
+function obelisk(x, baseY, h) {
+  const g = el('g', {}, W4)
+  el('path', { d: `M${x - 48} ${baseY}L${x - 32} ${baseY - h}H${x + 32}L${x + 48} ${baseY}Z`, fill: 'url(#stone)', stroke: C.mah, 'stroke-width': 2 }, g)
+  el('path', { d: `M${x - 32} ${baseY - h}L${x} ${baseY - h - 70}L${x + 32} ${baseY - h}Z`, fill: 'url(#gold)' }, g)
+  for (let i = 0; i < 12; i++) glyph(g, GN[(i * 5) % GN.length], x, baseY - 60 - i * ((h - 100) / 12), 30, C.mah, .6)
+  const shine = el('rect', { x: x - 50, y: baseY - h - 70, width: 100, height: 120, fill: '#FFF3C4', opacity: 0, filter: 'url(#soft)' }, g)
+  return { g, shine, baseY, h }
+}
+const obR = obelisk(1420, floorY(14), 1050), obL = obelisk(500, floorY(14), 900)
+// stone gate at step 5
+const gate = el('g', {}, W4)
+const gY = floorY(5), gW = stepW(5) / 2 + 12
+el('rect', { x: 960 - gW - 56, y: gY - 330, width: 56, height: 330, fill: 'url(#stone)', stroke: C.mah, 'stroke-width': 2 }, gate)
+el('rect', { x: 960 + gW, y: gY - 330, width: 56, height: 330, fill: 'url(#stone)', stroke: C.mah, 'stroke-width': 2 }, gate)
+el('rect', { x: 960 - gW - 80, y: gY - 370, width: (gW + 80) * 2, height: 44, fill: 'url(#goldH)', stroke: C.mah, 'stroke-width': 2 }, gate)
+const gateL = el('g', {}, gate), gateR = el('g', {}, gate)
+el('rect', { x: 960 - gW, y: gY - 326, width: gW, height: 326, fill: 'url(#door)', stroke: C.gold, 'stroke-width': 2 }, gateL)
+el('rect', { x: 960, y: gY - 326, width: gW, height: 326, fill: 'url(#door)', stroke: C.gold, 'stroke-width': 2 }, gateR)
+glyph(gateL, 'ankh', 960 - gW / 2, gY - 170, 90, C.gold, .7); glyph(gateR, 'eye', 960 + gW / 2, gY - 170, 90, C.gold, .7)
+// the climber (back view)
+const climber = el('g', {}, W4)
+const cLegA = el('path', { stroke: C.ink, 'stroke-width': 9, 'stroke-linecap': 'round' }, climber)
+const cLegB = el('path', { stroke: C.ink, 'stroke-width': 9, 'stroke-linecap': 'round' }, climber)
+el('path', { d: 'M-15 -64L15 -64L10 -28L-10 -28Z', fill: C.ink, stroke: C.gr, 'stroke-width': 1.5 }, climber)
+el('path', { d: 'M-11 -30L11 -30L14 -14L-14 -14Z', fill: 'url(#gold)' }, climber)
+el('circle', { cx: 0, cy: -76, r: 10, fill: C.ink, stroke: C.gr, 'stroke-width': 1.5 }, climber)
+const cArms = el('path', { stroke: C.ink, 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none' }, climber)
+// the leader (frontal pharaoh silhouette) + crown + Eye of Horus
+const LEADER_Y = floorY(N4) - 24
+const eyeG = el('g', { transform: `translate(${960 - 396} ${LEADER_Y - 900}) scale(1.98)`, fill: 'none', stroke: C.gr, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: 'url(#glow)', opacity: 0 }, W4)
+const EYE = ['M56 58C140 18 272 12 356 40', 'M66 124C116 72 244 62 334 112C282 154 148 164 66 124Z', 'M300 112L386 110', 'M170 150C168 182 164 208 150 238', 'M222 152C242 190 292 198 302 224C310 246 282 258 268 240C258 226 278 214 286 228'].map((d) => drawable(el('path', { d }, eyeG)))
+const pupil = el('circle', { cx: 200, cy: 112, r: 30, fill: C.gr, stroke: 'none', opacity: 0 }, eyeG)
+const leader = el('g', {}, W4)
+const leaderBody = el('g', {}, leader)
+leaderBody.innerHTML = `
+  <ellipse cx="0" cy="0" rx="130" ry="16" fill="#000" opacity=".35"/>
+  <path d="M-46 -6L-40 -150H-12L-16 -6ZM46 -6L40 -150H12L16 -6Z" fill="${C.ink}" stroke="${C.gr}" stroke-width="2"/>
+  <path d="M-64 -150L64 -150L84 -20L-84 -20Z" fill="url(#gold)" stroke="${C.mah}" stroke-width="2"/>
+  <path d="M-8 -150H8L12 -26H-12Z" fill="${C.mah}" opacity=".6"/>
+  <path d="M-92 -330C-70 -348 70 -348 92 -330L72 -150H-72Z" fill="${C.ink}" stroke="${C.gr}" stroke-width="2.5"/>
+  <path d="M-36 -350H36L30 -326H-30Z" fill="${C.ink}"/>
+  <ellipse cx="0" cy="-380" rx="32" ry="40" fill="${C.ink}" stroke="${C.gr}" stroke-width="2.5"/>
+  <path d="M-80 -300L50 -228M80 -300L-50 -228" stroke="${C.ink}" stroke-width="30" stroke-linecap="round"/>
+  <path d="M-80 -300L50 -228M80 -300L-50 -228" stroke="${C.gr}" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <path d="M-46 -236L-74 -392Q-82 -412 -64 -414" fill="none" stroke="url(#goldH)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M46 -236L72 -380M72 -380L56 -330M72 -380L74 -326M72 -380L90 -332" fill="none" stroke="${C.gr}" stroke-width="7" stroke-linecap="round"/>
+  <path d="M0 -394v22" stroke="${C.gr}" stroke-width="2"/>`
+const leaderCollar = [44, 58, 72].map((r, i) => el('path', { d: `M${-r} -340A${r} ${r * .7} 0 0 0 ${r} -340`, fill: 'none', stroke: i % 2 ? C.rook : 'url(#goldH)', 'stroke-width': 10, opacity: 0 }, leader))
+const crown = el('g', {}, leader)
+defs.insertAdjacentHTML('beforeend', '<clipPath id="nemesClip"><path d="M-34 -404C-30 -432 30 -432 34 -404L78 -312L54 -292L36 -344L-36 -344L-54 -292L-78 -312Z"/></clipPath>')
+const crownBands = el('g', { 'clip-path': 'url(#nemesClip)' }, crown)
+const BANDS = Array.from({ length: 7 }, (_, i) => el('rect', { x: -90, y: -436 + i * 21, width: 180, height: 21, fill: i % 2 ? C.mah : 'url(#gold)' }, crownBands))
+const crownOutline = drawable(el('path', { d: 'M-34 -404C-30 -432 30 -432 34 -404L78 -312L54 -292L36 -344L-36 -344L-54 -292L-78 -312Z', fill: 'none', stroke: C.gr, 'stroke-width': 3 }, crown))
+const uraeus = el('path', { d: GLYPH.cobra, fill: 'url(#gold)', transform: 'translate(-12 -458) scale(1)' }, crown)
+const crownFlash = el('circle', { cx: 0, cy: -400, r: 120, fill: 'url(#haloW)', opacity: 0 }, crown)
+// storm overlay
+const storm = el('g', { opacity: 0 }, S4)
+el('rect', { width: 1920, height: 1080, fill: C.och, opacity: .22 }, storm)
+const STORM = Array.from({ length: 140 }, () => ({ x: rnd() * 2200, y: rnd() * 1080, l: 30 + rnd() * 140, v: 1400 + rnd() * 1800, w: .8 + rnd() * 2.2, n: null }))
+STORM.forEach((s) => (s.n = el('line', { stroke: C.och, 'stroke-width': s.w, 'stroke-linecap': 'round', opacity: .6 }, storm)))
+const shade4 = el('rect', { x: 0, y: 820, width: 1920, height: 260, fill: 'url(#shadeB)', opacity: 0 }, S4)
+defs.insertAdjacentHTML('beforeend', '<linearGradient id="shadeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0302" stop-opacity="0"/><stop offset="1" stop-color="#0d0302" stop-opacity=".9"/></linearGradient>')
+const P4 = phrase([{ t: 'LEADERS', hl: true }, { t: ' ARE FORGED THROUGH CHALLENGES.' }], { left: '0', width: '1920px', top: '952px', textAlign: 'center', fontSize: '54px' })
+
+// climb progress (steps) — slows down through the sandstorm
+const climbS = (t) => {
+  const K = [[24.9, 0], [26.2, 7], [28.0, 13], [29.4, N4]]
+  if (t <= K[0][0]) return 0
+  for (let i = 1; i < K.length; i++) if (t <= K[i][0]) return lerp(K[i - 1][1], K[i][1], (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]))
+  return N4
+}
+function scene4(t) {
+  S4.style.display = t > 23.95 && t < 33.4 ? 'inline' : 'none'
+  if (S4.style.display === 'none') return
+  STARS.forEach((s) => s.n.setAttribute('opacity', r2(0.3 + 0.5 * (0.5 + 0.5 * Math.sin(t * 2 + s.p)))))
+  // staircase builds
+  STEPS.forEach((s) => {
+    const k = eo(prog(t, 24.1 + s.k * 0.03, 24.6 + s.k * 0.03))
+    set(s.g, { transform: `translate(${r2((s.k % 2 ? 1 : -1) * 500 * (1 - k))} 0)`, opacity: r2(clamp(k * 1.5)) })
+  })
+  const s = climbS(t)
+  const n = Math.min(Math.floor(s), N4 - 1), f = s - n
+  const smoothY = lerp(floorY(n), floorY(n + 1), f)
+  const fy = lerp(floorY(n), floorY(n + 1), eio(f)) - Math.sin(Math.PI * f) * 16 * (s < N4 ? 1 : 0)
+  STEPS.forEach((st) => {
+    const lit = clamp(s - st.k - 0.2)
+    st.lit.setAttribute('opacity', r2(lit * 0.32))
+    st.edge.setAttribute('opacity', r2(0.3 + lit * 0.7))
+  })
+  // camera follows upward, then settles on the summit
+  let shift = clamp(700 - smoothY, 0, 1460)
+  shift = lerp(shift, 1520, eio(prog(t, 29.4, 30.2)))
+  W4.setAttribute('transform', `translate(0 ${r2(shift)})`)
+  far4.setAttribute('transform', `translate(0 ${r2(shift * 0.18)})`)
+  stars4.setAttribute('transform', `translate(0 ${r2(shift * 0.06)})`)
+  // gate opens as the climber approaches
+  const op = eio(prog(t, 25.3, 25.9))
+  gateL.setAttribute('transform', `translate(${r2(-gW * op)} 0)`)
+  gateR.setAttribute('transform', `translate(${r2(gW * op)} 0)`)
+  // sandstorm
+  const stK = prog(t, 26.2, 26.6) * (1 - prog(t, 27.8, 28.3))
+  storm.setAttribute('opacity', r2(stK))
+  if (stK > 0) STORM.forEach((p) => { const x = ((p.x - (t - 26) * p.v) % 2300 + 2300) % 2300 - 200; set(p.n, { x1: r2(x), y1: r2(p.y), x2: r2(x + p.l), y2: r2(p.y + p.l * .08) }) })
+  // obelisks catch the light as the climber passes
+  for (const ob of [obR, obL]) ob.shine.setAttribute('opacity', r2(bump(t, 28.4, 0.5) * 0.8))
+  // climber
+  const lean = stK * -10
+  const step = Math.sin(f * Math.PI * 2)
+  set(cLegA, { d: `M-5 -26L-7 ${r2(-2 - Math.max(0, step) * 10)}` }); set(cLegB, { d: `M5 -26L7 ${r2(-2 - Math.max(0, -step) * 10)}` })
+  set(cArms, { d: `M-14 -60L-22 ${r2(-36 - step * 4)}M14 -60L22 ${r2(-36 + step * 4)}` })
+  const cs = lerp(1.6, 1.15, s / N4)
+  const morph = eio(prog(t, 29.6, 30.4))
+  set(climber, { transform: `translate(960 ${r2(fy)}) rotate(${r2(lean)}) scale(${r2(cs)})`, opacity: r2(prog(t, 24.7, 24.9) * (1 - morph)) })
+  // leader rises + crown + eye
+  const ls = lerp(0.18, 1, eback(prog(t, 29.7, 30.5)))
+  set(leader, { transform: `translate(960 ${LEADER_Y}) scale(${r2(ls)})`, opacity: r2(morph) })
+  BANDS.forEach((b, i) => { const k = eback(prog(t, 30.35 + i * 0.07, 30.75 + i * 0.07)); set(b, { transform: `translate(0 ${r2((1 - clamp(k, 0, 1.2)) * -160)})`, opacity: r2(clamp(k * 2)) }) })
+  draw(crownOutline, eo(prog(t, 30.9, 31.4)))
+  uraeus.setAttribute('opacity', r2(prog(t, 31.0, 31.3)))
+  crownFlash.setAttribute('opacity', r2(bump(t, 31.15, 0.3)))
+  leaderCollar.forEach((c, i) => c.setAttribute('opacity', r2(prog(t, 30.6 + i * 0.08, 30.9 + i * 0.08))))
+  eyeG.setAttribute('opacity', r2(prog(t, 30.5, 30.8) * 0.85))
+  EYE.forEach((e, i) => draw(e, eo(prog(t, 30.6 + i * 0.12, 31.4 + i * 0.12))))
+  pupil.setAttribute('opacity', r2(prog(t, 31.3, 31.7)))
+  shade4.setAttribute('opacity', r2(prog(t, 30.6, 31.2)))
+}
+
+/* diagonal light-wipe (32.5 → 33.25) */
+const wipeBand = el('polygon', { fill: '#FFE9A6', filter: 'url(#glowL)', opacity: 0 }, FX)
+function wipeFX(t) {
+  const k = eio(prog(t, 32.5, 33.25))
+  const x = lerp(-450, 2400, k)
+  set(document.getElementById('clip5p'), { points: `0,0 ${r2(x)},0 ${r2(x - 420)},1080 0,1080` })
+  set(wipeBand, { points: `${r2(x - 8)},0 ${r2(x + 26)},0 ${r2(x - 394)},1080 ${r2(x - 428)},1080`, opacity: r2(k > 0 && k < 1 ? 1 : 0) })
+}
+
+/* ═════════════════════════════════════════════════════════════
+   SCENE 5 — THE ARRIVAL OF A NEW ERA (33–40)
+   ═════════════════════════════════════════════════════════════ */
+el('rect', { width: 1920, height: 1080, fill: '#260C09' }, S5)
+el('rect', { width: 1920, height: 1080, fill: 'url(#bgBur)', opacity: .8 }, S5)
+const sun5 = el('g', { transform: 'translate(960 500)' }, S5)
+const sun5Halo = el('circle', { r: 480, fill: 'url(#halo)' }, sun5)
+const rays5 = el('g', { stroke: C.gr, 'stroke-linecap': 'round', opacity: .6 }, sun5)
+for (let i = 0; i < 36; i++) { const a = i / 36 * TAU; el('line', { x1: r2(Math.cos(a) * 190), y1: r2(Math.sin(a) * 190), x2: r2(Math.cos(a) * (i % 2 ? 250 : 300)), y2: r2(Math.sin(a) * (i % 2 ? 250 : 300)), 'stroke-width': i % 2 ? 1.5 : 3 }, rays5) }
+const sun5Disk = el('circle', { r: 0, fill: 'url(#sun)' }, sun5)
+const sun5Ring = el('circle', { r: 172, fill: 'none', stroke: '#FFF6D6', 'stroke-width': 2, opacity: .7 }, sun5)
+const orbitG = el('g', {}, S5)
+const ICONS = [['pyramids', 240, 108], ['anubis', 96, 192], ['scarab', 150, 158], ['ankh', 84, 143], ['eye_of_horus', 190, 128], ['winged_sun', 260, 81]]
+  .map(([n, w, h], i) => ({ n: el('image', { href: ASSET(n), x: -w / 2, y: -h / 2, width: w, height: h }, orbitG), i, a0: i / 6 * TAU }))
+const PART5 = el('g', { fill: C.gr }, S5)
+const PARTS = Array.from({ length: 100 }, () => ({ a: rnd() * TAU, r: 500 + rnd() * 600, d: rnd() * 0.8, s: 1 + rnd() * 2.5, n: null }))
+PARTS.forEach((p) => (p.n = el('circle', { r: p.s }, PART5)))
+const pyr5 = el('g', {}, S5)
+const SP5 = stepPyramid(pyr5)
+const burst = el('g', { opacity: 0 }, S5)
+for (let i = 0; i < 48; i++) { const a = i / 48 * TAU; el('line', { x1: 960, y1: 480, x2: r2(960 + Math.cos(a) * 1400), y2: r2(480 + Math.sin(a) * 1400), stroke: '#FFE9A6', 'stroke-width': i % 3 ? 2 : 6 }, burst) }
+const P5 = phrase([{ t: 'A NEW ERA. A GREATER ' }, { t: 'LEGACY.', hl: true }], { left: '0', width: '1920px', top: '930px', textAlign: 'center', fontSize: '60px' })
+function scene5(t) {
+  S5.style.display = t > 32.45 && t < 40.3 ? 'inline' : 'none'
+  if (S5.style.display === 'none') return
+  const sk = eback(prog(t, 33.1, 34.0))
+  sun5Disk.setAttribute('r', r2(150 * clamp(sk, 0, 1.2) * (1 - 0.3 * prog(t, 37.6, 39.2))))
+  sun5Halo.setAttribute('opacity', r2(clamp(sk) * (0.8 + 0.2 * Math.sin(t * 3))))
+  rays5.setAttribute('transform', `rotate(${r2(t * 14)}) scale(${r2(clamp(sk))})`)
+  sun5Ring.setAttribute('r', r2(172 * clamp(sk)))
+  // symbols orbit, then spiral into the centre
+  const conv = eio(prog(t, 37.4, 39.0))
+  const order = ICONS.map((ic) => {
+    const app = eback(prog(t, 33.9 + ic.i * 0.12, 34.6 + ic.i * 0.12))
+    const w = 0.75 + conv * 2.2
+    const a = ic.a0 + (t - 33.9) * w
+    const R = clamp(app, 0, 1.1) * (1 - conv)
+    const x = 960 + Math.cos(a) * 560 * R, y = 500 + Math.sin(a) * 250 * R
+    const depth = 0.82 + 0.18 * Math.sin(a)
+    const sc = clamp(app, 0, 1.15) * depth * (1 - 0.8 * conv)
+    set(ic.n, { transform: `translate(${r2(x)} ${r2(y)}) scale(${r2(sc)})`, opacity: r2(clamp(app * 2) * (1 - prog(conv, 0.75, 1)) * (0.65 + 0.35 * depth)) })
+    return { ic, z: Math.sin(a) }
+  }).sort((p, q) => p.z - q.z)
+  order.forEach((o) => orbitG.appendChild(o.ic.n))
+  PARTS.forEach((p) => {
+    const k = eio(prog(t, 37.4 + p.d, 39.1 + p.d * 0.3))
+    const r = p.r * (1 - k)
+    const a = p.a + k * 3
+    set(p.n, { cx: r2(960 + Math.cos(a) * r), cy: r2(520 + Math.sin(a) * r * 0.6), opacity: r2(k > 0 && k < 1 ? 0.8 : 0) })
+  })
+  // pieces converge into one geometric pyramid
+  SP5.layers.forEach((L, i) => {
+    const k = eo(prog(t, 38.3 + i * 0.12, 38.8 + i * 0.12))
+    const a = i * 1.3
+    set(L, { transform: `translate(${r2(Math.cos(a) * 700 * (1 - k))} ${r2(Math.sin(a) * 400 * (1 - k))})`, opacity: r2(clamp(k * 2)) })
+  })
+  SP5.cap.setAttribute('opacity', r2(prog(t, 39.0, 39.2)))
+  set(pyr5, { transform: `translate(960 ${r2(lerp(600, 590, prog(t, 38.3, 39.5)))}) scale(${r2(1.6 + 0.2 * prog(t, 39.2, 40))})` })
+  burst.setAttribute('opacity', r2(bump(t, 39.85, 0.4)))
+  burst.setAttribute('transform', `rotate(${r2(t * 20)} 960 480)`)
+}
+
+/* ═════════════════════════════════════════════════════════════
+   SCENE 6 — FINAL LOGO REVEAL (40–50)
+   ═════════════════════════════════════════════════════════════ */
+el('rect', { width: 1920, height: 1080, fill: '#260C09' }, S6)
+const glow6 = el('ellipse', { cx: 960, cy: 520, rx: 900, ry: 520, fill: 'url(#halo)', opacity: 0 }, S6)
+const dust6 = el('g', { fill: C.gr }, S6)
+const DUST6 = Array.from({ length: 70 }, () => ({ x: rnd() * 1920, y: rnd() * 1080, r: .6 + rnd() * 2, v: 10 + rnd() * 40, p: rnd() * TAU, n: null }))
+DUST6.forEach((d) => (d.n = el('circle', { r: d.r }, dust6)))
+const LOGO = el('g', {}, S6)
+const BASE = 600
+const baseLine = el('path', { stroke: 'url(#goldH)', 'stroke-width': 3, filter: 'url(#glow)', fill: 'none' }, LOGO)
+const tLE = el('text', { 'font-family': 'Cinzel', 'font-weight': 600, 'font-size': 246, fill: 'url(#cream)', y: BASE, 'letter-spacing': 6 }, LOGO); tLE.textContent = 'LE'
+const tD = el('text', { 'font-family': 'Cinzel', 'font-weight': 600, 'font-size': 246, fill: 'url(#cream)', y: BASE }, LOGO); tD.textContent = 'D'
+const tCS = el('text', { 'font-family': 'Cinzel', 'font-weight': 600, 'font-size': 104, fill: 'url(#gold)', y: BASE + 150, 'text-anchor': 'middle', x: 960, 'letter-spacing': 6 }, LOGO)
+const CS_CH = [...'CS 13.0'].map((ch) => { const s = el('tspan', {}, tCS); s.textContent = ch; return s })
+const pyrLogo = el('g', {}, LOGO)
+const SP6 = stepPyramid(pyrLogo)
+// sweep overlays
+const sweepG = el('g', { style: 'mix-blend-mode:screen', opacity: 0 }, LOGO)
+const sLE = el('text', { 'font-family': 'Cinzel', 'font-weight': 600, 'font-size': 246, fill: 'url(#sweep)', y: BASE, 'letter-spacing': 6 }, sweepG); sLE.textContent = 'LE'
+const sD = el('text', { 'font-family': 'Cinzel', 'font-weight': 600, 'font-size': 246, fill: 'url(#sweep)', y: BASE }, sweepG); sD.textContent = 'D'
+const sCS = el('text', { 'font-family': 'Cinzel', 'font-weight': 600, 'font-size': 104, fill: 'url(#sweep)', y: BASE + 150, 'text-anchor': 'middle', x: 960, 'letter-spacing': 6 }, sweepG); sCS.textContent = 'CS 13.0'
+const sPyr = el('g', {}, sweepG)
+// wings
+function wings(parent, side) {
+  const g = el('g', {}, parent)
+  for (let j = 0; j < 6; j++) {
+    const y0 = j * 13
+    el('path', { d: `M0 ${y0}C${side * 90} ${y0 - 46 + j * 5} ${side * 240} ${y0 - 58 + j * 10} ${side * (390 - j * 46)} ${y0 - 34 + j * 13}`, fill: 'none', stroke: j % 2 ? C.gold : C.gr, 'stroke-width': j === 0 ? 4 : 2.4, 'stroke-linecap': 'round' }, g)
+  }
+  for (let i = 0; i < 9; i++) el('path', { d: `M${side * (60 + i * 36)} ${-10 + i * 2}l${side * 10} ${30 - i}`, stroke: C.gold, 'stroke-width': 1.6, opacity: .7 }, g)
+  return g
+}
+const wingLg = wings(LOGO, -1), wingRg = wings(LOGO, 1)
+const ankh6 = el('path', { d: GLYPH.ankh, 'fill-rule': 'evenodd', fill: 'url(#gold)', filter: 'url(#glow)' }, LOGO)
+const tag6 = phrase([{ t: 'A NEW ERA. A GREATER LEGACY.' }], { left: '0', width: '1920px', top: '842px', textAlign: 'center', fontSize: '26px' })
+tag6.box.classList.add('tag')
+let LAY = null
+function layoutLogo() {
+  const wLE = tLE.getComputedTextLength(), wD = tD.getComputedTextLength(), aW = 250, gap = 14
+  const total = wLE + gap + aW + gap + wD
+  const x0 = 960 - total / 2
+  set(tLE, { x: r2(x0) }); set(sLE, { x: r2(x0) })
+  const aX = x0 + wLE + gap + aW / 2
+  set(tD, { x: r2(aX + aW / 2 + gap) }); set(sD, { x: r2(aX + aW / 2 + gap) })
+  sPyr.innerHTML = ''
+  const sp = stepPyramid(sPyr)
+  sp.layers.forEach((L) => L.querySelectorAll('path').forEach((p) => p.setAttribute('fill', 'url(#sweep)')))
+  sp.cap.setAttribute('fill', 'url(#sweep)')
+  sPyr.setAttribute('transform', `translate(${r2(aX)} ${BASE})`)
+  LAY = { x0, x1: x0 + total, aX, total, midY: BASE - 92 }
+  set(wingLg, { transform: `translate(${r2(x0 - 46)} ${LAY.midY})` })
+  set(wingRg, { transform: `translate(${r2(x0 + total + 46)} ${LAY.midY})` })
+}
+function scene6(t) {
+  S6.style.display = t > 39.6 ? 'inline' : 'none'
+  if (S6.style.display === 'none' || !LAY) { tag6.box.style.display = 'none'; return }
+  glow6.setAttribute('opacity', r2(0.25 + 0.35 * eo(prog(t, 40, 41.5)) + 0.25 * bump(t, 45.8, 0.8)))
+  DUST6.forEach((d) => set(d.n, { cx: r2(d.x + Math.sin(t * .5 + d.p) * 20), cy: r2(((d.y - t * d.v) % 1080 + 1080) % 1080), opacity: r2(0.5 * prog(t, 40, 41)) }))
+  // 1 · line draws from the centre outwards
+  const lk = eo(prog(t, 40.2, 41.0))
+  const hw = (LAY.total / 2 + 70) * lk
+  set(baseLine, { d: `M${r2(960 - hw)} ${BASE + 10}H${r2(960 + hw)}`, opacity: r2(lk > 0 ? 1 - 0.6 * prog(t, 43.2, 44) : 0) })
+  // 2 · five pyramid layers stack upward (large, centred)
+  SP6.layers.forEach((L, i) => {
+    const k = eback(prog(t, 41.0 + i * 0.2, 41.45 + i * 0.2))
+    set(L, { transform: `translate(0 ${r2((1 - clamp(k, 0, 1.2)) * -70)})`, opacity: r2(clamp(prog(t, 41.0 + i * 0.2, 41.15 + i * 0.2))) })
+  })
+  const capK = eback(prog(t, 42.0, 42.4))
+  set(SP6.cap, { opacity: r2(clamp(capK * 2)), transform: `translate(0 ${r2((1 - clamp(capK, 0, 1.2)) * -90)})` })
+  // 3 · it rises and becomes the "A"
+  const mv = eio(prog(t, 42.45, 43.2))
+  const px = lerp(960, LAY.aX, mv), py = lerp(BASE + 10, BASE, mv) - Math.sin(mv * Math.PI) * 50
+  const ps = lerp(1.75, 1, mv) * (1 + 0.04 * bump(t, 43.25, 0.2))
+  set(pyrLogo, { transform: `translate(${r2(px)} ${r2(py)}) scale(${r2(ps)})` })
+  // 4 · L, E and D slide into place
+  const le = eo(prog(t, 42.8, 43.6)), dd = eo(prog(t, 42.9, 43.7))
+  set(tLE, { transform: `translate(${r2(-320 * (1 - le))} 0)`, opacity: r2(le) })
+  set(tD, { transform: `translate(${r2(320 * (1 - dd))} 0)`, opacity: r2(dd) })
+  // 5 · CS 13.0 beneath
+  CS_CH.forEach((s, i) => { const k = eo(prog(t, 43.5 + i * 0.07, 44.0 + i * 0.07)); set(s, { opacity: r2(k) }) })
+  tCS.setAttribute('transform', `translate(0 ${r2((1 - eo(prog(t, 43.5, 44.2))) * 30)})`)
+  // 6 · wings extend
+  const wk = eback(prog(t, 44.1, 44.9))
+  set(wingLg, { transform: `translate(${r2(LAY.x0 - 46)} ${LAY.midY}) scale(${r2(clamp(wk, 0, 1.1))} 1)`, opacity: r2(clamp(wk * 2)) })
+  set(wingRg, { transform: `translate(${r2(LAY.x1 + 46)} ${LAY.midY}) scale(${r2(clamp(wk, 0, 1.1))} 1)`, opacity: r2(clamp(wk * 2)) })
+  // 7 · ankh
+  const ak = eback(prog(t, 44.8, 45.3))
+  set(ankh6, { transform: `translate(960 ${BASE + 214}) scale(${r2(2.1 * clamp(ak, 0, 1.2))}) translate(-12 -12)`, opacity: r2(clamp(ak * 2)) })
+  // 8 · golden light sweeps across
+  const sw = eio(prog(t, 45.3, 46.5))
+  const sx = lerp(LAY.x0 - 400, LAY.x1 + 100, sw)
+  set(document.getElementById('sweep'), { x1: r2(sx), x2: r2(sx + 300) })
+  sweepG.setAttribute('opacity', r2(sw > 0 && sw < 1 ? 1 : 0))
+  // 9 · hold, breathe, tagline, fade
+  const breathe = 1 + 0.012 * eio(prog(t, 46.5, 50))
+  const out = eio(prog(t, 49.3, 50))
+  set(LOGO, { transform: `translate(960 520) scale(${r2(breathe)}) translate(-960 -520)`, opacity: r2(1 - out) })
+  tag6.box.style.display = t > 46 ? 'block' : 'none'
+  const tg = eo(prog(t, 46.3, 47.3))
+  tag6.box.style.opacity = r2(tg * (1 - out))
+  tag6.box.style.letterSpacing = `${r2(lerp(0.9, 0.55, tg))}em`
+}
+
+/* ═══════════════════════ global overlays ═══════════════════════ */
+const flash = el('rect', { width: 1920, height: 1080, fill: '#FFF3C4', opacity: 0 }, svg)
+el('rect', { width: 1920, height: 1080, fill: 'url(#vig)' }, svg)
+el('rect', { width: 1920, height: 1080, filter: 'url(#grain)' }, svg)
+const black = el('rect', { width: 1920, height: 1080, fill: '#000', opacity: 0 }, svg)
+
+function streakFX(t) {
+  const k = prog(t, 7.35, 8.15)
+  streaks.style.display = k > 0 && k < 1 ? 'inline' : 'none'
+  if (!(k > 0 && k < 1)) return
+  streaks.setAttribute('opacity', r2(Math.sin(k * Math.PI)))
+  STREAK.forEach((s) => {
+    const r0 = s.r0 + k * 900, r1 = r0 + s.len * (0.3 + k)
+    set(s.n, { x1: r2(960 + Math.cos(s.a) * r0), y1: r2(420 + Math.sin(s.a) * r0), x2: r2(960 + Math.cos(s.a) * r1), y2: r2(420 + Math.sin(s.a) * r1) })
+  })
+}
+
+window.renderFrame = function (t) {
+  scene1(t); scene2(t); scene3(t); scene4(t); scene5(t); scene6(t)
+  streakFX(t); doorsFX(t); irisFX(t); wipeFX(t)
+  showPhrase(P1, t, 4.5, 7.15)
+  showPhrase(P2, t, 12.5, 15.2, { hlDelay: 0.35 })
+  showPhrase(P3, t, 21.0, 23.25, { hlDelay: 0.3 })
+  showPhrase(P4, t, 31.0, 32.45, { stagger: 0.025, hlDelay: 0 })
+  showPhrase(P5, t, 34.5, 37.3, { hlDelay: 0.3 })
+  flash.setAttribute('opacity', r2(Math.max(bump(t, 8.0, 0.45) * 0.95, bump(t, 16.05, 0.18) * 0.5, bump(t, 33.25, 0.3) * 0.55, bump(t, 40.0, 0.55) * 1, bump(t, 45.85, 0.35) * 0.25)))
+  black.setAttribute('opacity', r2(Math.max(1 - prog(t, 0, 0.4), prog(t, 49.6, 50))))
+}
+
+window.__ready = Promise.all([document.fonts.load('600 246px Cinzel'), document.fonts.load('700 40px Cinzel'), document.fonts.load('600 26px Cairo')]).then(() => document.fonts.ready).then(() => { layoutLogo(); window.renderFrame(0) })
+if (!window.__RENDERING__) {
+  window.__ready.then(() => {
+    const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${s})` }
+    fit(); addEventListener('resize', fit)
+    const t0 = performance.now()
+    const loop = () => { window.renderFrame(((performance.now() - t0) / 1000) % 50); requestAnimationFrame(loop) }
+    requestAnimationFrame(loop)
+  })
+}
+</script>
+</body>
+</html>
