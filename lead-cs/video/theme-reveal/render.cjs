@@ -9,6 +9,7 @@ const fs = require('fs')
 const path = require('path')
 const FPS = 30, SECONDS = 50
 const NOTEXT = process.argv.includes('--notext')
+const SCENE4 = process.argv.includes('--scene4') ? process.argv[process.argv.indexOf('--scene4') + 1] : 'trials'
 const root = __dirname, frames = path.join(root, NOTEXT ? '.frames-notext' : '.frames'), out = path.join(root, 'out')
 ;(async () => {
   const only = process.argv.includes('--frames') ? process.argv[process.argv.indexOf('--frames') + 1].split(',').map(Number) : null
@@ -18,7 +19,7 @@ const root = __dirname, frames = path.join(root, NOTEXT ? '.frames-notext' : '.f
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
-  await page.addInitScript((nt) => { window.__RENDERING__ = true; window.__NO_TEXT__ = nt }, NOTEXT)
+  await page.addInitScript(([nt, s4]) => { window.__RENDERING__ = true; window.__NO_TEXT__ = nt; window.__SCENE4__ = s4 }, [NOTEXT, SCENE4])
   await page.goto('file://' + path.join(root, 'reveal.html'))
   await page.evaluate(() => window.__ready)
   const list = only ?? Array.from({ length: FPS * SECONDS }, (_, i) => i)

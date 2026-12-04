@@ -541,16 +541,17 @@ function irisFX(t) {
 }
 
 /* ═════════════════════════════════════════════════════════════
-   SCENE 4 — THE MAKING OF LEADERS (24–33)
+   SCENE 4 (v1) — THE STAIRCASE (24–33)
    ═════════════════════════════════════════════════════════════ */
+const S4a = el('g', {}, S4)
 defs.insertAdjacentHTML('beforeend', '<linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0302"/><stop offset=".55" stop-color="#260C09"/><stop offset="1" stop-color="#4A201A"/></linearGradient>')
-el('rect', { width: 1920, height: 1080, fill: 'url(#sky4)' }, S4)
-const stars4 = el('g', { fill: '#FFF3C4' }, S4)
+el('rect', { width: 1920, height: 1080, fill: 'url(#sky4)' }, S4a)
+const stars4 = el('g', { fill: '#FFF3C4' }, S4a)
 const STARS = Array.from({ length: 70 }, () => ({ x: rnd() * 1920, y: rnd() * 700, r: .6 + rnd() * 1.6, p: rnd() * TAU, n: null }))
 STARS.forEach((s) => (s.n = el('circle', { cx: s.x, cy: s.y, r: s.r }, stars4)))
-const far4 = el('g', { opacity: .55 }, S4)
+const far4 = el('g', { opacity: .55 }, S4a)
 el('path', { d: 'M-50 1080L260 760L560 1080ZM1300 1080L1640 720L1980 1080Z', fill: '#2a0d08' }, far4)
-const W4 = el('g', {}, S4)
+const W4 = el('g', {}, S4a)
 const N4 = 22, SH = 80
 const floorY = (n) => 1000 - n * SH
 const stepW = (k) => 980 - k * 26
@@ -624,11 +625,11 @@ const crownOutline = drawable(el('path', { d: 'M-34 -404C-30 -432 30 -432 34 -40
 const uraeus = el('path', { d: GLYPH.cobra, fill: 'url(#gold)', transform: 'translate(-12 -458) scale(1)' }, crown)
 const crownFlash = el('circle', { cx: 0, cy: -400, r: 120, fill: 'url(#haloW)', opacity: 0 }, crown)
 // storm overlay
-const storm = el('g', { opacity: 0 }, S4)
+const storm = el('g', { opacity: 0 }, S4a)
 el('rect', { width: 1920, height: 1080, fill: C.och, opacity: .22 }, storm)
 const STORM = Array.from({ length: 140 }, () => ({ x: rnd() * 2200, y: rnd() * 1080, l: 30 + rnd() * 140, v: 1400 + rnd() * 1800, w: .8 + rnd() * 2.2, n: null }))
 STORM.forEach((s) => (s.n = el('line', { stroke: C.och, 'stroke-width': s.w, 'stroke-linecap': 'round', opacity: .6 }, storm)))
-const shade4 = el('rect', { x: 0, y: 820, width: 1920, height: 260, fill: 'url(#shadeB)', opacity: 0 }, S4)
+const shade4 = el('rect', { x: 0, y: 820, width: 1920, height: 260, fill: 'url(#shadeB)', opacity: 0 }, S4a)
 defs.insertAdjacentHTML('beforeend', '<linearGradient id="shadeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0302" stop-opacity="0"/><stop offset="1" stop-color="#0d0302" stop-opacity=".9"/></linearGradient>')
 const P4 = phrase([{ t: 'LEADERS', hl: true }, { t: ' ARE FORGED THROUGH CHALLENGES.' }], { left: '0', width: '1920px', top: '952px', textAlign: 'center', fontSize: '54px' })
 
@@ -639,9 +640,7 @@ const climbS = (t) => {
   for (let i = 1; i < K.length; i++) if (t <= K[i][0]) return lerp(K[i - 1][1], K[i][1], (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]))
   return N4
 }
-function scene4(t) {
-  S4.style.display = t > 23.95 && t < 33.4 ? 'inline' : 'none'
-  if (S4.style.display === 'none') return
+function scene4Stairs(t) {
   STARS.forEach((s) => s.n.setAttribute('opacity', r2(0.3 + 0.5 * (0.5 + 0.5 * Math.sin(t * 2 + s.p)))))
   // staircase builds
   STEPS.forEach((s) => {
@@ -693,6 +692,233 @@ function scene4(t) {
   EYE.forEach((e, i) => draw(e, eo(prog(t, 30.6 + i * 0.12, 31.4 + i * 0.12))))
   pupil.setAttribute('opacity', r2(prog(t, 31.3, 31.7)))
   shade4.setAttribute('opacity', r2(prog(t, 30.6, 31.2)))
+}
+
+/* ═════════════════════════════════════════════════════════════
+   SCENE 4 (v2) — THE TRIALS (24–33)
+   A lone traveller crosses the desert and is forged by three trials:
+   the sandstorm, the serpent Apep, and the great gate in the darkness.
+   ═════════════════════════════════════════════════════════════ */
+const S4b = el('g', {}, S4)
+defs.insertAdjacentHTML('beforeend', `
+<linearGradient id="sky4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0302"/><stop offset=".5" stop-color="#260C09"/><stop offset="1" stop-color="#642A24"/></linearGradient>
+<linearGradient id="dusk4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B52D" stop-opacity="0"/><stop offset=".55" stop-color="#E9B52D" stop-opacity=".1"/><stop offset="1" stop-color="#E9B52D" stop-opacity=".6"/></linearGradient>
+<linearGradient id="dune4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5038"/><stop offset=".2" stop-color="#4A201A"/><stop offset="1" stop-color="#160604"/></linearGradient>
+<linearGradient id="crest4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A201A"/><stop offset="1" stop-color="#0d0302"/></linearGradient>`)
+el('rect', { width: 1920, height: 1080, fill: 'url(#sky4b)' }, S4b)
+const tStars = el('g', { fill: '#FFF3C4' }, S4b)
+const T_STARS = Array.from({ length: 90 }, () => ({ x: rnd() * 1920, y: rnd() * 640, r: .6 + rnd() * 1.7, p: rnd() * TAU, n: null }))
+T_STARS.forEach((s) => (s.n = el('circle', { cx: s.x, cy: s.y, r: s.r }, tStars)))
+const tSetHalo = el('circle', { cx: 1480, cy: 860, r: 460, fill: 'url(#halo)' }, S4b)
+const tSetSun = el('circle', { cx: 1480, cy: 860, r: 140, fill: 'url(#sun)' }, S4b)
+const tDusk = el('rect', { x: 0, y: 300, width: 1920, height: 560, fill: 'url(#dusk4b)' }, S4b)
+const tFar = el('path', { d: 'M-200 1080L-200 770C200 712 520 752 820 728C1120 706 1420 768 1820 736C2220 706 2520 756 3020 726L3020 1080Z', fill: '#2a0d08' }, S4b)
+const tMid = el('path', { d: 'M-200 1080L-200 826C300 786 620 836 1020 806C1420 776 1820 836 2320 800C2720 776 3020 816 3420 796L3420 1080Z', fill: '#3a1410' }, S4b)
+const tWorld = el('g', {}, S4b)
+
+// the serpent Apep (rises from the sand, facing the traveller)
+const tSerp = el('g', {}, tWorld)
+const SERP_BODY = 'M280 60C210 -30 70 -10 46 -110C22 -212 150 -262 124 -360C112 -408 64 -428 22 -432'
+el('path', { d: SERP_BODY, fill: 'none', stroke: C.gr, 'stroke-width': 66, 'stroke-linecap': 'round' }, tSerp)
+el('path', { d: SERP_BODY, fill: 'none', stroke: C.ink, 'stroke-width': 58, 'stroke-linecap': 'round' }, tSerp)
+el('path', { d: SERP_BODY, fill: 'none', stroke: C.rook, 'stroke-width': 30, 'stroke-dasharray': '7 15', 'stroke-linecap': 'round' }, tSerp)
+el('path', { d: 'M20 -530C74 -530 98 -476 92 -424C86 -380 54 -358 20 -352C-14 -358 -46 -380 -52 -424C-58 -476 -34 -530 20 -530Z', fill: C.ink, stroke: C.gr, 'stroke-width': 4 }, tSerp)
+for (let i = 0; i < 5; i++) el('path', { d: `M${-6 + Math.abs(i - 2) * 3} ${-500 + i * 26}H${46 - Math.abs(i - 2) * 3}`, stroke: i % 2 ? C.gold : C.gr, 'stroke-width': 7 }, tSerp)
+el('path', { d: 'M-48 -484C-30 -500 10 -500 26 -480L22 -456C4 -446 -30 -446 -52 -458Z', fill: C.ink, stroke: C.gr, 'stroke-width': 3 }, tSerp)
+const tTongue = el('path', { d: 'M-52 -468L-86 -472L-96 -482M-86 -472L-98 -464', fill: 'none', stroke: C.gr, 'stroke-width': 3, 'stroke-linecap': 'round' }, tSerp)
+const tSerpEye = el('circle', { cx: -24, cy: -480, r: 7, fill: '#FFE9A6', filter: 'url(#glow)' }, tSerp)
+
+// the great gate (rises from the dunes as darkness falls)
+const tGate = el('g', {}, tWorld)
+el('polygon', { points: '-270,0 -238,-580 -92,-580 -72,0', fill: 'url(#stoneDark)', stroke: C.gold, 'stroke-width': 3 }, tGate)
+el('polygon', { points: '270,0 238,-580 92,-580 72,0', fill: 'url(#stoneDark)', stroke: C.gold, 'stroke-width': 3 }, tGate)
+el('rect', { x: -256, y: -612, width: 182, height: 34, fill: 'url(#goldH)' }, tGate)
+el('rect', { x: 74, y: -612, width: 182, height: 34, fill: 'url(#goldH)' }, tGate)
+for (const sx of [-1, 1]) for (let k = 0; k < 6; k++) glyph(tGate, GN[(k * 3 + (sx > 0 ? 2 : 0)) % GN.length], sx * 165, -510 + k * 80, 42, C.gold, .5)
+el('rect', { x: -100, y: -430, width: 200, height: 40, fill: 'url(#goldH)', stroke: C.mah, 'stroke-width': 2 }, tGate)
+el('image', { href: ASSET('winged_sun'), x: -95, y: -482, width: 190, height: 60 }, tGate)
+const tDoorGlow = el('rect', { x: -72, y: -392, width: 144, height: 392, fill: '#FFF3C4', opacity: 0 }, tGate)
+const tDoorL = el('g', {}, tGate), tDoorR = el('g', {}, tGate)
+el('rect', { x: -72, y: -392, width: 72, height: 392, fill: 'url(#door)', stroke: C.gold, 'stroke-width': 2 }, tDoorL)
+el('rect', { x: 0, y: -392, width: 72, height: 392, fill: 'url(#door)', stroke: C.gold, 'stroke-width': 2 }, tDoorR)
+glyph(tDoorL, 'ankh', -36, -210, 46, C.gold, .8); glyph(tDoorR, 'eye', 36, -210, 46, C.gold, .8)
+const tSeam = el('rect', { x: -3, y: -392, width: 6, height: 392, fill: '#FFE9A6', filter: 'url(#glow)', opacity: 0 }, tGate)
+
+// ground + foreground dunes
+el('path', { d: 'M-600 1080L-600 860H4600L4600 1080Z', fill: 'url(#dune4b)' }, tWorld)
+el('path', { d: 'M-600 860H4600', stroke: C.gold, 'stroke-width': 2, opacity: .45 }, tWorld)
+const tFore = el('path', { d: 'M-300 1080L-300 1006C200 966 420 1016 760 994C1100 972 1400 1024 1800 990C2200 958 2500 1008 2900 984C3300 960 3600 1004 4100 978L4100 1080Z', fill: '#120403' }, S4b)
+
+// the traveller (side view, facing right)
+const tGlow = el('ellipse', { rx: 170, ry: 230, fill: 'url(#halo)', opacity: .45 }, S4b)
+const TW = el('g', {}, S4b)
+const twLegB = el('path', { stroke: '#2a0d08', 'stroke-width': 13, 'stroke-linecap': 'round', fill: 'none' }, TW)
+const twArmB = el('path', { stroke: '#2a0d08', 'stroke-width': 11, 'stroke-linecap': 'round', fill: 'none' }, TW)
+const twLegF = el('path', { stroke: C.ink, 'stroke-width': 13, 'stroke-linecap': 'round', fill: 'none' }, TW)
+el('path', { d: 'M-15 -148L17 -148L14 -84L-11 -84Z', fill: C.ink, stroke: C.gr, 'stroke-width': 1.5 }, TW)
+el('path', { d: 'M-15 -86L17 -86L28 -44L-20 -44Z', fill: '#2a0d08', stroke: C.gr, 'stroke-width': 1.2 }, TW)
+const twKilt = el('path', { d: 'M-15 -86L17 -86L28 -44L-20 -44Z', fill: 'url(#gold)', opacity: 0 }, TW)
+const twCollar = el('path', { d: 'M-17 -150A19 11 0 0 0 19 -150', fill: 'none', stroke: C.gr, 'stroke-width': 7, opacity: 0 }, TW)
+el('ellipse', { cx: 4, cy: -172, rx: 15, ry: 17, fill: C.ink, stroke: C.gr, 'stroke-width': 1.5 }, TW)
+el('path', { d: 'M-12 -186C-4 -194 14 -192 20 -182L14 -176L-2 -176L-6 -150L-16 -152C-20 -166 -18 -180 -12 -186Z', fill: '#2a0d08' }, TW)
+const twNemes = el('path', { d: 'M-16 -190C-6 -200 16 -198 23 -184L20 -172L6 -172L4 -146L-22 -138C-24 -160 -22 -180 -16 -190Z', fill: 'url(#nemes)', stroke: C.gr, 'stroke-width': 1.5, opacity: 0 }, TW)
+const twArmF = el('path', { stroke: C.ink, 'stroke-width': 11, 'stroke-linecap': 'round', fill: 'none' }, TW)
+const twAnkh = el('path', { d: GLYPH.ankh, 'fill-rule': 'evenodd', fill: 'url(#gold)', filter: 'url(#glow)', opacity: 0 }, TW)
+const twGlint = el('circle', { cx: 2, cy: -120, r: 40, fill: 'url(#haloW)', opacity: 0 }, TW)
+
+// screen-space effects
+const tStorm = el('g', { opacity: 0 }, S4b)
+el('rect', { width: 1920, height: 1080, fill: C.och, opacity: .26 }, tStorm)
+const T_STORM = Array.from({ length: 170 }, () => ({ x: rnd() * 2300, y: rnd() * 1080, l: 40 + rnd() * 180, v: 1600 + rnd() * 2200, w: .8 + rnd() * 2.6, n: null }))
+T_STORM.forEach((p) => (p.n = el('line', { stroke: rnd() > .5 ? C.och : C.alm, 'stroke-width': p.w, 'stroke-linecap': 'round', opacity: .65 }, tStorm)))
+const tBurst = el('circle', { fill: 'none', stroke: C.gr, 'stroke-width': 6, filter: 'url(#glow)', opacity: 0 }, S4b)
+const tBeam = el('polygon', { fill: '#FFE9A6', filter: 'url(#glowL)', opacity: 0 }, S4b)
+const tHit = el('circle', { r: 60, fill: 'url(#haloW)', opacity: 0 }, S4b)
+const tDark = el('rect', { width: 1920, height: 1080, fill: '#000', opacity: 0 }, S4b)
+const tFlood = el('g', { opacity: 0, style: 'mix-blend-mode:screen' }, S4b)
+const T_RAYS = Array.from({ length: 26 }, (_, i) => el('polygon', { fill: 'url(#beam)', opacity: .5 + (i % 3) * .15 }, tFlood))
+const tWhite = el('rect', { width: 1920, height: 1080, fill: '#FFF6D6', opacity: 0 }, S4b)
+
+// the summit: the traveller emerges as a leader at sunrise
+const tSum = el('g', { opacity: 0 }, S4b)
+el('rect', { width: 1920, height: 1080, fill: 'url(#sky4b)' }, tSum)
+const tRise = el('g', {}, tSum)
+el('circle', { r: 760, fill: 'url(#halo)' }, tRise)
+const tRiseRays = el('g', { stroke: C.gr, 'stroke-linecap': 'round', opacity: .55 }, tRise)
+for (let i = 0; i < 40; i++) { const a = i / 40 * TAU; el('line', { x1: r2(Math.cos(a) * 320), y1: r2(Math.sin(a) * 320), x2: r2(Math.cos(a) * (i % 2 ? 420 : 520)), y2: r2(Math.sin(a) * (i % 2 ? 420 : 520)), 'stroke-width': i % 2 ? 2 : 4 }, tRiseRays) }
+el('circle', { r: 290, fill: 'url(#sun)' }, tRise)
+el('path', { d: 'M-200 1080L-200 900C300 860 620 800 960 786C1300 800 1620 860 2120 900L2120 1080Z', fill: 'url(#crest4b)' }, tSum)
+el('path', { d: 'M-200 900C300 860 620 800 960 786C1300 800 1620 860 2120 900', fill: 'none', stroke: C.gr, 'stroke-width': 3, opacity: .7 }, tSum)
+const tEyeG = el('g', { transform: 'translate(651 -8) scale(1.4)', fill: 'none', stroke: C.gr, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: 'url(#glow)' }, tSum)
+const T_EYE = ['M56 58C140 18 272 12 356 40', 'M66 124C116 72 244 62 334 112C282 154 148 164 66 124Z', 'M300 112L386 110', 'M170 150C168 182 164 208 150 238', 'M222 152C242 190 292 198 302 224C310 246 282 258 268 240C258 226 278 214 286 228'].map((d) => drawable(el('path', { d }, tEyeG)))
+const tPupil = el('circle', { cx: 200, cy: 112, r: 30, fill: C.gr, stroke: 'none', opacity: 0 }, tEyeG)
+const tLeader = el('g', {}, tSum)
+el('g', {}, tLeader).innerHTML = leaderBody.innerHTML
+const tCollar = [44, 58, 72].map((r, i) => el('path', { d: `M${-r} -340A${r} ${r * .7} 0 0 0 ${r} -340`, fill: 'none', stroke: i % 2 ? C.rook : 'url(#goldH)', 'stroke-width': 10, opacity: 0 }, tLeader))
+const tCrownBands = el('g', { 'clip-path': 'url(#nemesClip)' }, tLeader)
+const T_BANDS = Array.from({ length: 7 }, (_, i) => el('rect', { x: -90, y: -436 + i * 21, width: 180, height: 21, fill: i % 2 ? C.mah : 'url(#gold)' }, tCrownBands))
+const tCrownOutline = drawable(el('path', { d: 'M-34 -404C-30 -432 30 -432 34 -404L78 -312L54 -292L36 -344L-36 -344L-54 -292L-78 -312Z', fill: 'none', stroke: C.gr, 'stroke-width': 3 }, tLeader))
+const tUraeus = el('path', { d: GLYPH.cobra, fill: 'url(#gold)', transform: 'translate(-12 -458)' }, tLeader)
+const tCrownFlash = el('circle', { cx: 0, cy: -400, r: 140, fill: 'url(#haloW)', opacity: 0 }, tLeader)
+const tDust = el('g', { fill: C.gr }, tSum)
+const T_DUST = Array.from({ length: 60 }, () => ({ x: rnd() * 1920, y: rnd() * 1080, r: .7 + rnd() * 2, v: 30 + rnd() * 70, p: rnd() * TAU, n: null }))
+T_DUST.forEach((d) => (d.n = el('circle', { r: d.r }, tDust)))
+
+// traveller distance along the journey (stops for the serpent, charges at the gate)
+const T_KNOTS = [[24.0, 0], [25.0, 260], [26.75, 470], [26.95, 545], [28.2, 545], [29.35, 1060]]
+function tPos(t) {
+  if (t <= T_KNOTS[0][0]) return 0
+  for (let i = 1; i < T_KNOTS.length; i++) if (t <= T_KNOTS[i][0]) return lerp(T_KNOTS[i - 1][1], T_KNOTS[i][1], (t - T_KNOTS[i - 1][0]) / (T_KNOTS[i][0] - T_KNOTS[i - 1][0]))
+  return T_KNOTS[T_KNOTS.length - 1][1]
+}
+function scene4Trials(t) {
+  const pos = tPos(t), speed = (tPos(t + 0.02) - tPos(t - 0.02)) / 0.04
+  const cam = Math.min(pos, 900)
+  const flashT = 30.05
+  const after = t >= flashT
+  T_STARS.forEach((s) => s.n.setAttribute('opacity', r2(0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2 + s.p)))))
+  // night falls through the trials
+  const night = eio(prog(t, 24.0, 29.0))
+  set(tSetSun, { cy: r2(lerp(840, 1010, night)) }); set(tSetHalo, { cy: r2(lerp(840, 1010, night)), opacity: r2(1 - 0.7 * night) })
+  tDusk.setAttribute('opacity', r2(1 - 0.85 * night))
+  tFar.setAttribute('transform', `translate(${r2(-cam * 0.15)} 0)`)
+  tMid.setAttribute('transform', `translate(${r2(-cam * 0.45)} 0)`)
+  tWorld.setAttribute('transform', `translate(${r2(-cam)} 0)`)
+  tFore.setAttribute('transform', `translate(${r2(-cam * 1.35)} 0)`)
+  tStars.setAttribute('transform', `translate(${r2(-cam * 0.03)} 0)`)
+  // traveller
+  const wx = 760 + Math.max(0, pos - 900)
+  const grow = 1.75 + 0.25 * eback(prog(t, 26.7, 27.0)) + 0.25 * eback(prog(t, 28.05, 28.35))
+  const moving = clamp(speed / 160)
+  const ph = pos * 0.085
+  const swing = Math.sin(ph) * (0.32 + 0.22 * clamp((speed - 250) / 300)) * moving
+  const stK = prog(t, 25.0, 25.4) * (1 - prog(t, 26.4, 26.75))
+  const lean = 12 * stK + 8 * prog(t, 28.25, 28.5) * (1 - prog(t, 29.2, 29.4))
+  const bob = -Math.abs(Math.sin(ph)) * 5 * moving
+  const L = 44
+  const leg = (a) => `M0 -44L${r2(Math.sin(a) * L)} ${r2(-44 + Math.cos(a) * L)}`
+  set(twLegF, { d: leg(swing) }); set(twLegB, { d: leg(-swing) })
+  const raise = eio(prog(t, 27.35, 27.65)) * (1 - eio(prog(t, 28.1, 28.4)))
+  const reach = eio(prog(t, 29.25, 29.45))
+  let aF = lerp(0.1 - swing * 0.7, 2.45, raise)
+  aF = lerp(aF, 1.45, reach)
+  const aB = 0.1 + swing * 0.7
+  const arm = (a) => `M4 -140L${r2(4 + Math.sin(a) * 62)} ${r2(-140 + Math.cos(a) * 62)}`
+  set(twArmF, { d: arm(aF) }); set(twArmB, { d: arm(aB) })
+  const hx = 4 + Math.sin(aF) * 66, hy = -140 + Math.cos(aF) * 66
+  set(twAnkh, { transform: `translate(${r2(hx)} ${r2(hy)}) scale(1.4) translate(-12 -14)`, opacity: r2(prog(t, 27.25, 27.45) * (1 - prog(t, 28.3, 28.5))) })
+  set(TW, { transform: `translate(${r2(wx)} ${r2(860 + bob)}) rotate(${r2(lean)}) scale(${r2(grow)})`, opacity: r2(after ? 0 : 1) })
+  set(tGlow, { cx: r2(wx), cy: 680, rx: 240, ry: 320, opacity: r2(0.35 + 0.3 * prog(t, 26.7, 28.3)) })
+  // rewards: collar after the storm, gold kilt + headdress after the serpent
+  twCollar.setAttribute('opacity', r2(prog(t, 26.7, 26.95)))
+  twKilt.setAttribute('opacity', r2(prog(t, 28.05, 28.3)))
+  twNemes.setAttribute('opacity', r2(prog(t, 28.1, 28.35)))
+  twGlint.setAttribute('opacity', r2(Math.max(bump(t, 26.8, 0.25), bump(t, 28.15, 0.25))))
+  const bk = prog(t, 26.65, 27.3)
+  set(tBurst, { cx: r2(wx), cy: 650, r: r2(eo(bk) * 520), opacity: r2(bk > 0 && bk < 1 ? (1 - bk) : 0) })
+  // trial 1 · sandstorm
+  tStorm.setAttribute('opacity', r2(stK))
+  if (stK > 0) T_STORM.forEach((p) => { const x = ((p.x - (t - 25) * p.v) % 2400 + 2400) % 2400 - 250; set(p.n, { x1: r2(x), y1: r2(p.y), x2: r2(x + p.l), y2: r2(p.y - p.l * .06) }) })
+  // trial 2 · the serpent rises, the ankh's light drives it back
+  const rise = eback(prog(t, 26.95, 27.5)), recoil = ei(prog(t, 27.85, 28.4))
+  const sway = Math.sin(t * 3.2) * 4 * (1 - recoil)
+  const sx = 1810, sy = 860 + (1 - clamp(rise, 0, 1.1)) * 560 + recoil * 620
+  set(tSerp, { transform: `translate(${sx} ${r2(sy)}) rotate(${r2(sway + recoil * 22)}) scale(1.3)`, opacity: r2(prog(t, 26.95, 27.05)) })
+  tTongue.setAttribute('opacity', r2(Math.sin(t * 22) > 0.2 ? 1 : 0))
+  tSerpEye.setAttribute('opacity', r2(0.7 + 0.3 * Math.sin(t * 9)))
+  const beamK = bump(t, 27.8, 0.18)
+  const hxS = wx + hx * grow, hyS = 860 + hy * grow, txS = sx - cam - 26, tyS = sy - 611
+  const nx = -(tyS - hyS), ny = txS - hxS, nl = Math.hypot(nx, ny) || 1, bw = 10
+  set(tBeam, { points: `${r2(hxS + nx / nl * bw)},${r2(hyS + ny / nl * bw)} ${r2(txS + nx / nl * bw * 3)},${r2(tyS + ny / nl * bw * 3)} ${r2(txS - nx / nl * bw * 3)},${r2(tyS - ny / nl * bw * 3)} ${r2(hxS - nx / nl * bw)},${r2(hyS - ny / nl * bw)}`, opacity: r2(beamK) })
+  set(tHit, { cx: r2(txS), cy: r2(tyS), r: r2(60 + beamK * 120), opacity: r2(bump(t, 27.85, 0.25)) })
+  // trial 3 · darkness, the great gate rises, the doors burst open
+  tDark.setAttribute('opacity', r2(0.5 * prog(t, 28.2, 28.9) * (1 - prog(t, 29.5, 29.9))))
+  const gRise = eo(prog(t, 28.35, 29.0))
+  set(tGate, { transform: `translate(2000 ${r2(860 + (1 - gRise) * 640)})`, opacity: r2(prog(t, 28.35, 28.5)) })
+  tSeam.setAttribute('opacity', r2(prog(t, 28.8, 29.3) * 0.6 + bump(t, 29.45, 0.12) * 0.4))
+  const open = eio(prog(t, 29.5, 29.85))
+  tDoorL.setAttribute('transform', `translate(${r2(-72 * open)} 0) scale(${r2(1 - 0.85 * open)} 1)`)
+  tDoorR.setAttribute('transform', `translate(${r2(72 * open)} 0) scale(${r2(1 - 0.85 * open)} 1) translate(${r2(0)} 0)`)
+  tDoorGlow.setAttribute('opacity', r2(open))
+  const fl = prog(t, 29.5, 30.05)
+  tFlood.style.display = fl > 0 && !after ? 'inline' : 'none'
+  if (fl > 0 && !after) {
+    tFlood.setAttribute('opacity', r2(eio(fl)))
+    const dx = 2000 - cam, dy = 860 - 200
+    T_RAYS.forEach((r, i) => {
+      const a = (i / T_RAYS.length) * TAU + t * 0.3, w = 0.05 + (i % 3) * 0.02, R = 2600 * eo(fl)
+      set(r, { points: `${r2(dx)},${r2(dy)} ${r2(dx + Math.cos(a - w) * R)},${r2(dy + Math.sin(a - w) * R)} ${r2(dx + Math.cos(a + w) * R)},${r2(dy + Math.sin(a + w) * R)}` })
+    })
+  }
+  tWhite.setAttribute('opacity', r2(Math.max(ei(prog(t, 29.7, flashT)) * (after ? 0 : 1), after ? 1 - eo(prog(t, flashT, 30.7)) : 0)))
+  // summit: the leader emerges at sunrise
+  tSum.setAttribute('opacity', r2(after ? 1 : 0))
+  if (after) {
+    const sr = eio(prog(t, flashT, 31.8))
+    tRise.setAttribute('transform', `translate(960 ${r2(lerp(1060, 700, sr))})`)
+    tRiseRays.setAttribute('transform', `rotate(${r2(t * 8)})`)
+    const ls = lerp(0.5, 1, eback(prog(t, 30.1, 30.75)))
+    set(tLeader, { transform: `translate(960 790) scale(${r2(ls)})` })
+    T_BANDS.forEach((b, i) => { const k = eback(prog(t, 30.5 + i * 0.07, 30.9 + i * 0.07)); set(b, { transform: `translate(0 ${r2((1 - clamp(k, 0, 1.2)) * -160)})`, opacity: r2(clamp(k * 2)) }) })
+    draw(tCrownOutline, eo(prog(t, 31.0, 31.4)))
+    tUraeus.setAttribute('opacity', r2(prog(t, 31.05, 31.3)))
+    tCrownFlash.setAttribute('opacity', r2(bump(t, 31.2, 0.3)))
+    tCollar.forEach((c, i) => c.setAttribute('opacity', r2(prog(t, 30.7 + i * 0.08, 31.0 + i * 0.08))))
+    T_EYE.forEach((e, i) => draw(e, eo(prog(t, 30.8 + i * 0.12, 31.6 + i * 0.12))))
+    tPupil.setAttribute('opacity', r2(prog(t, 31.5, 31.8)))
+    T_DUST.forEach((d) => set(d.n, { cx: r2(d.x + Math.sin(t + d.p) * 16), cy: r2(((d.y - t * d.v) % 1080 + 1080) % 1080), opacity: r2(0.55 * prog(t, flashT, 30.8)) }))
+  }
+}
+
+/* switch between the two Scene 4 versions: window.__SCENE4__ = 'stairs' | 'trials' (default) */
+function scene4(t) {
+  S4.style.display = t > 23.95 && t < 33.4 ? 'inline' : 'none'
+  if (S4.style.display === 'none') return
+  const trials = (window.__SCENE4__ || 'trials') === 'trials'
+  S4a.style.display = trials ? 'none' : 'inline'
+  S4b.style.display = trials ? 'inline' : 'none'
+  if (trials) scene4Trials(t)
+  else scene4Stairs(t)
 }
 
 /* diagonal light-wipe (32.5 → 33.25) */

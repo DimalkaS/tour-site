@@ -340,13 +340,39 @@ add(impact(0.7, 2.0), 20.0, 0.7, rev=0.4)                       # winged sun app
 add(whoosh(0.7, 0.6, rising=False), 22.3, 0.4)                  # arms raise
 add(whoosh(0.7, 0.9), 23.25, 0.8)                               # iris close
 add(impact(0.9), 23.95, 0.85, rev=0.35)
-add(whoosh(0.6, 0.6, rising=False), 24.1, 0.5)                  # stairs build
-add(rumble(0.8, 1.0), 25.25, 0.8)                               # stone gate grinds open
-add(noise_bed(2.2, 500, 3500, 0.6) * env(int(2.2 * SR), 0.3, 0.5), 26.1, 0.22, pan=0.3)  # sandstorm
-add(shimmer(0.6, 0.6), 28.3, 1.0, rev=0.5)                      # obelisks gleam
-add(whoosh(0.8, 0.8), 29.6, 0.6)                                # transformation
-add(shimmer(1.0, 1.0), 30.35, 1.0, rev=0.6)                     # crown forms
-add(impact(0.7, 2.5), 31.15, 0.8, rev=0.45)
+import sys
+SCENE4 = sys.argv[1] if len(sys.argv) > 1 else 'trials'
+if SCENE4 == 'stairs':
+    add(whoosh(0.6, 0.6, rising=False), 24.1, 0.5)                  # stairs build
+    add(rumble(0.8, 1.0), 25.25, 0.8)                               # stone gate grinds open
+    add(noise_bed(2.2, 500, 3500, 0.6) * env(int(2.2 * SR), 0.3, 0.5), 26.1, 0.22, pan=0.3)  # sandstorm
+    add(shimmer(0.6, 0.6), 28.3, 1.0, rev=0.5)                      # obelisks gleam
+    add(whoosh(0.8, 0.8), 29.6, 0.6)                                # transformation
+    add(shimmer(1.0, 1.0), 30.35, 1.0, rev=0.6)                     # crown forms
+    add(impact(0.7, 2.5), 31.15, 0.8, rev=0.45)
+else:  # v2 · THE TRIALS
+    add(whoosh(0.6, 0.5, rising=False), 24.1, 0.4)              # iris opens on the desert
+    add(noise_bed(1.9, 350, 3200, 0.8) * env(int(1.9 * SR), 0.35, 0.45), 24.95, 0.34, pan=0.4)  # sandstorm howls
+    add(whoosh(1.2, 0.7, rising=False), 25.1, 0.4, rev=0.2)
+    add(impact(0.6, 2.0), 26.68, 0.7, rev=0.4)                  # storm breaks
+    add(shimmer(0.7, 0.9), 26.7, 1.0, rev=0.6)                  # reward: golden collar
+    add(rumble(0.7, 1.1), 26.9, 0.8)                            # the serpent rises
+    hs = int(0.7 * SR)
+    add(fft_filter(rng.standard_normal(hs), lo=3500, hi=9500) * env(hs, 0.08, 0.4), 27.3, 0.35, pan=0.5)  # hiss
+    add(whoosh(0.4, 0.7), 27.3, 0.5)                            # ankh raised
+    add(shimmer(0.4, 0.8, ('A6', 'D7', 'F#7')), 27.45, 1.0, rev=0.5)
+    add(impact(1.2, 2.5), 27.78, 0.9, rev=0.45)                 # beam of light strikes
+    add(rumble(0.7, 0.9), 27.9, 0.7)                            # serpent sinks into the sand
+    add(shimmer(0.7, 0.9), 28.05, 1.0, rev=0.6)                 # reward: gold kilt + headdress
+    add(rumble(0.8, 1.2), 28.3, 0.85)                           # the great gate rises
+    add(impact(0.6, 2.0), 28.98, 0.7, rev=0.4)
+    add(whoosh(0.9, 0.7), 28.4, 0.4)                            # charge toward the gate
+    add(impact(1.1, 2.5), 29.45, 0.9, rev=0.45)                 # doors burst open
+    add(whoosh(0.6, 1.0), 29.45, 0.8, rev=0.3)                  # light floods out
+    add(impact(1.3, 3.0), 30.05, 1.0, rev=0.55)                 # transformation
+    add(shimmer(1.4, 1.0), 30.1, 1.0, rev=0.7)
+    add(shimmer(0.8, 1.0), 30.5, 1.0, rev=0.6)                  # crown forms
+    add(impact(0.7, 2.5), 31.2, 0.8, rev=0.45)
 add(whoosh(0.8, 1.0), 32.45, 0.8)                               # light-wipe
 add(impact(0.9), 33.2, 0.8, rev=0.35)
 add(shimmer(0.8, 0.7), 33.9, 1.0, rev=0.6)                      # symbols appear
@@ -401,4 +427,4 @@ with wave.open(os.path.join(HERE, 'out', 'soundtrack.wav'), 'wb') as w:
     w.setsampwidth(2)
     w.setframerate(SR)
     w.writeframes(pcm.tobytes())
-print('soundtrack written', pcm.shape)
+print('soundtrack written', pcm.shape, 'scene4 =', SCENE4)
