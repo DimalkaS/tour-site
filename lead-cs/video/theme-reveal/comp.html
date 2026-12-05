@@ -1,0 +1,257 @@
+<!doctype html>
+<!--
+  LEAD CS 13.0 — cinematic trailer edit.
+  Re-cuts the rendered scene frames (.frames-notext) with speed ramps, punch-ins,
+  zoom-blur / whip / flash / glitch transitions, light leaks, camera shake,
+  letterbox bars and 3D extruded Egyptian titles. renderFrame(t) is async (waits for decode).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>LEAD CS 13.0 — Trailer cut</title>
+<style>
+  @font-face { font-family: Cinzel; font-weight: 700; src: url(../../node_modules/@fontsource/cinzel/files/cinzel-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: Cinzel; font-weight: 600; src: url(../../node_modules/@fontsource/cinzel/files/cinzel-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: Cairo; font-weight: 600; src: url(../../node_modules/@fontsource/cairo/files/cairo-latin-600-normal.woff2) format('woff2'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  .full { position: absolute; inset: 0; }
+  #cam { position: absolute; inset: 0; transform-origin: 960px 540px; }
+  #cam img { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #gA, #gB { mix-blend-mode: screen; opacity: 0; }
+  #gA { filter: sepia(1) saturate(5) hue-rotate(-12deg) brightness(.75); }
+  #gB { filter: sepia(1) saturate(3) hue-rotate(-40deg) brightness(.55); }
+  #leak { mix-blend-mode: screen; opacity: 0; }
+  #flash { background: #FFF3C4; opacity: 0; }
+  .bar { position: absolute; left: 0; right: 0; height: 72px; background: #000; z-index: 5; }
+  #vig { background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  #titles { perspective: 1500px; perspective-origin: 50% 50%; }
+  .t3d { position: absolute; text-align: center; transform-style: preserve-3d; display: none; }
+  .t3d .kick { font-family: Cairo, sans-serif; font-weight: 600; color: #F3E7BE; letter-spacing: .55em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 3px 18px rgba(0,0,0,.8); }
+  .t3d .sub { font-family: Cinzel, serif; font-weight: 600; color: #F3E7BE; letter-spacing: .32em; white-space: nowrap; text-shadow: 0 3px 18px rgba(0,0,0,.8); }
+  .t3d .word { font-family: Cinzel, serif; font-weight: 700; white-space: nowrap; line-height: 1; transform-style: preserve-3d; }
+  .t3d .ch { position: relative; display: inline-block; transform-style: preserve-3d; }
+  .t3d .ext { position: absolute; left: 0; top: 0; color: #4A201A; }
+  .t3d .face { position: relative; color: transparent; -webkit-background-clip: text; background-clip: text;
+    background-image: linear-gradient(105deg, transparent 40%, rgba(255,250,228,.98) 50%, transparent 60%), linear-gradient(180deg, #FFF6D6 0%, #E9B52D 45%, #B88738 80%, #8f6630 100%);
+    background-size: 400% 100%, 100% 100%; background-repeat: no-repeat; }
+  .t3d .orn { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 14px auto 0; }
+  .t3d .orn i { display: block; height: 2px; width: 160px; background: linear-gradient(90deg, rgba(233,181,45,0), #E9B52D); }
+  .t3d .orn i:last-child { transform: scaleX(-1); }
+  .t3d .orn svg { width: 26px; height: 26px; filter: drop-shadow(0 0 8px rgba(233,181,45,.8)); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam">
+    <img id="iA" alt="" /><img id="gA" alt="" /><img id="gB" alt="" />
+  </div>
+  <div id="leak" class="full"></div>
+  <div id="vig" class="full"></div>
+  <div id="titles" class="full"></div>
+  <div id="flash" class="full"></div>
+  <div id="barT" class="bar" style="top:0"></div>
+  <div id="barB" class="bar" style="bottom:0"></div>
+  <svg class="full" style="pointer-events:none;opacity:.06" width="1920" height="1080"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .8 0 0 0 1 0"/></filter><rect width="1920" height="1080" filter="url(#n)"/></svg>
+</div>
+<script>
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const lerp = (a, b, k) => a + (b - a) * k
+const prog = (t, a, b) => clamp((t - a) / (b - a))
+const eo = (k) => 1 - Math.pow(1 - clamp(k), 3)
+const ei = (k) => Math.pow(clamp(k), 3)
+const eio = (k) => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2 }
+const eback = (k) => { k = clamp(k); const c = 1.6; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2) }
+const bump = (t, c, w) => Math.max(0, 1 - Math.abs(t - c) / w)
+const r2 = (v) => Math.round(v * 100) / 100
+const $ = (id) => document.getElementById(id)
+const FPS = 30
+
+/* ═══════════ EDIT DECISION LIST (output timeline, seconds) ═══════════
+   src: [from, to] seconds in the 50 s master; speed = (to-from)/d
+   trans: how this shot comes in · z/o: punch-in zoom from→to around origin */
+const EDL = [
+  { d: 1.0, src: null },
+  { d: 0.1, src: [12.7, 12.8] },
+  { d: 0.4, src: null },
+  { d: 0.1, src: [6.8, 6.9] },
+  { d: 0.4, src: null },
+  { d: 0.1, src: [43.6, 43.7] },
+  { d: 1.9, src: null },
+  { d: 1.0, src: [1.0, 2.5], trans: 'flash' },
+  { d: 1.0, src: [2.8, 4.6], trans: 'zoomblur' },
+  { d: 2.5, src: [4.6, 7.1], z: [1.0, 1.12], o: [960, 520] },
+  { d: 0.5, src: [7.1, 8.1] },
+  { d: 1.0, src: [8.15, 9.4], trans: 'flash' },
+  { d: 1.0, src: [9.9, 11.4], trans: 'whip' },
+  { d: 0.5, src: [12.25, 12.75], trans: 'zoomblur', z: [1.8, 2.0], o: [1300, 280] },
+  { d: 2.0, src: [12.8, 14.4], trans: 'glitch', z: [1.06, 1.0], o: [1300, 500] },
+  { d: 0.5, src: [15.3, 16.0] },
+  { d: 1.0, src: [16.1, 17.1], trans: 'flash' },
+  { d: 1.0, src: [17.1, 18.3], z: [1.15, 1.0], o: [960, 520] },
+  { d: 0.5, src: [18.2, 19.4], trans: 'whip' },
+  { d: 1.0, src: [19.4, 20.8], trans: 'zoomblur' },
+  { d: 2.0, src: [21.0, 23.0], z: [1.0, 1.08], o: [960, 700] },
+  { d: 0.5, src: [23.25, 23.95] },
+  { d: 1.0, src: [24.2, 25.8], trans: 'flash' },
+  { d: 1.0, src: [25.8, 26.9], trans: 'whip' },
+  { d: 1.5, src: [26.9, 28.1], trans: 'glitch', z: [1.0, 1.1], o: [1100, 600] },
+  { d: 0.5, src: [28.3, 29.2] },
+  { d: 0.5, src: [29.25, 29.75], trans: 'zoomblur', z: [1.2, 1.35], o: [1100, 640] },
+  { d: 0.5, src: [29.75, 30.25] },
+  { d: 2.5, src: [30.2, 32.4], z: [1.12, 1.0], o: [960, 500] },
+  { d: 0.5, src: [32.5, 33.25] },
+  { d: 1.5, src: [33.3, 35.3], trans: 'flash' },
+  { d: 1.0, src: [35.3, 37.4], trans: 'whip' },
+  { d: 1.5, src: [37.4, 39.4], trans: 'zoomblur' },
+  { d: 0.5, src: [39.4, 40.1] },
+  { d: 6.5, src: [40.1, 46.6], trans: 'flash' },
+  { d: 3.0, src: [46.6, 48.6] },
+  { d: 1.0, src: [48.6, 49.6] },
+]
+let acc = 0
+for (const s of EDL) { s.t0 = acc; acc += s.d; s.t1 = acc }
+const TOTAL = acc
+window.EDL_INFO = EDL.map((s) => ({ t0: s.t0, t1: s.t1, trans: s.trans || 'cut', src: s.src }))
+
+// camera-shake events (output time, amplitude px)
+const SHAKES = [[1.0, 10], [4.0, 12], [9.0, 10], [12.69, 18], [13.96, 14], [14.0, 10], [20.0, 10], [23.125, 22], [24.0, 14], [25.0, 16], [28.0, 10], [32.5, 24], [37.7, 12]]
+
+/* ═══════════ 3D TITLES ═══════════ */
+const ANKH = '<svg viewBox="0 0 24 24"><path fill="#E9B52D" fill-rule="evenodd" d="M12 2C15 2 16.5 4.5 16.5 7C16.5 9 15 10.5 14 11L20 11L20 13.5L13.3 13.5L14 22L10 22L10.7 13.5L4 13.5L4 11L10 11C9 10.5 7.5 9 7.5 7C7.5 4.5 9 2 12 2ZM12 4C10.7 4 9.8 5.3 9.8 7C9.8 8.6 10.8 9.8 12 10.2C13.2 9.8 14.2 8.6 14.2 7C14.2 5.3 13.3 4 12 4Z"/></svg>'
+const extShadow = (depth, size) => Array.from({ length: depth }, (_, i) => {
+  const k = i / depth
+  const c = `rgb(${Math.round(lerp(150, 38, k))},${Math.round(lerp(98, 12, k))},${Math.round(lerp(42, 9, k))})`
+  return `${r2((i + 1) * size * 0.0045)}px ${r2((i + 1) * size * 0.0062)}px 0 ${c}`
+}).join(',') + `, ${r2(depth * size * 0.006)}px ${r2(depth * size * 0.01)}px ${r2(size * 0.12)}px rgba(0,0,0,.75)`
+function title3d({ kick, word, sub, x, y, size, w = 1800, noOrn = false }) {
+  const box = document.createElement('div')
+  box.className = 't3d'
+  Object.assign(box.style, { left: `${x - w / 2}px`, width: `${w}px`, top: `${y}px` })
+  if (kick) box.insertAdjacentHTML('beforeend', `<div class="kick" style="font-size:${Math.round(size * 0.17)}px;margin-bottom:${Math.round(size * 0.12)}px">${kick}</div>`)
+  const wd = document.createElement('div')
+  wd.className = 'word'
+  wd.style.fontSize = `${size}px`
+  wd.style.letterSpacing = '.08em'
+  const chars = []
+  for (const ch of word) {
+    const s = document.createElement('span')
+    s.className = 'ch'
+    const g = ch === ' ' ? ' ' : ch
+    s.innerHTML = `<span class="ext" style="text-shadow:${extShadow(16, size)}">${g}</span><span class="face">${g}</span>`
+    wd.appendChild(s)
+    chars.push(s)
+  }
+  box.appendChild(wd)
+  box.insertAdjacentHTML('beforeend', `<div class="orn" style="${noOrn ? 'display:none' : ''}"><i></i>${ANKH}<i></i></div>`)
+  if (sub) box.insertAdjacentHTML('beforeend', `<div class="sub" style="font-size:${Math.round(size * 0.24)}px;margin-top:${Math.round(size * 0.1)}px">${sub}</div>`)
+  $('titles').appendChild(box)
+  return { box, wd, chars, faces: [...wd.querySelectorAll('.face')], kick: box.querySelector('.kick'), sub: box.querySelector('.sub'), orn: box.querySelector('.orn') }
+}
+const TITLES = [
+  { o: title3d({ kick: 'LEAD CS 13.0', word: 'THE RISE OF A LEGACY', x: 960, y: 420, size: 104 }), t0: 2.15, t1: 3.92 },
+  { o: title3d({ kick: 'EVERY LEGACY BEGINS WITH A', word: 'VISION', x: 960, y: 110, size: 150 }), t0: 6.2, t1: 8.4 },
+  { o: title3d({ kick: 'GREATNESS IS BUILT THROUGH', word: 'COURAGE', x: 600, y: 380, size: 140, w: 1100 }), t0: 11.55, t1: 13.45 },
+  { o: title3d({ kick: 'POWER LIES IN THE', word: 'UNITY', sub: 'OF MANY', x: 960, y: 830, size: 92, noOrn: true }), t0: 17.65, t1: 19.45 },
+  { o: title3d({ word: 'LEADERS', sub: 'ARE FORGED THROUGH CHALLENGES', x: 960, y: 800, size: 118 }), t0: 25.15, t1: 27.4 },
+  { o: title3d({ word: 'A NEW ERA', x: 960, y: 820, size: 118 }), t0: 28.25, t1: 30.35 },
+  { o: title3d({ word: 'A GREATER LEGACY', x: 960, y: 868, size: 62 }), t0: 39.2, t1: 42.7 },
+]
+function animTitle(T, t) {
+  const { o, t0, t1 } = T
+  const on = t > t0 - 0.05 && t < t1 + 0.05
+  o.box.style.display = on ? 'block' : 'none'
+  if (!on) return
+  const span = t1 - t0
+  const p = prog(t, t0, t1)
+  o.box.style.transform = `rotateY(${r2(lerp(-16, 7, eio(p)))}deg) rotateX(${r2(lerp(10, -2, eio(p)))}deg) scale(${r2(lerp(0.98, 1.06, p))})`
+  const n = o.chars.length
+  o.chars.forEach((c, i) => {
+    const st = t0 + i * Math.min(0.05, 0.6 / n)
+    const k = eback(prog(t, st, st + 0.55))
+    const out = ei(prog(t, t1 - 0.38 + (n - i) * 0.008, t1))
+    const rx = (1 - clamp(k, 0, 1.2)) * -105
+    const z = (1 - clamp(k, 0, 1.1)) * -700 + out * 650
+    c.style.transform = `translateY(${r2((1 - clamp(k, 0, 1.1)) * 70)}px) translateZ(${r2(z)}px) rotateX(${r2(rx)}deg)`
+    c.style.opacity = r2(clamp(prog(t, st, st + 0.18)) * (1 - out))
+    c.style.filter = out > 0.02 ? `blur(${r2(out * 10)}px)` : 'none'
+  })
+  const sx = lerp(130, -40, eio(prog(t, t0 + 0.45, t0 + 0.45 + Math.min(1.1, span * 0.55))))
+  o.faces.forEach((f, i) => { f.style.backgroundPosition = `${r2(sx + i * 3)}% 0, 0 0` })
+  const fade = 1 - prog(t, t1 - 0.3, t1)
+  if (o.kick) { const k = eo(prog(t, t0, t0 + 0.6)); o.kick.style.opacity = r2(k * fade); o.kick.style.letterSpacing = `${r2(lerp(1.1, 0.55, k))}em` }
+  if (o.sub) { const k = eo(prog(t, t0 + 0.45, t0 + 1.0)); o.sub.style.opacity = r2(k * fade); o.sub.style.transform = `translateY(${r2((1 - k) * 20)}px)` }
+  const ok = eo(prog(t, t0 + 0.3, t0 + 0.9))
+  o.orn.style.opacity = r2(ok * fade); o.orn.style.transform = `scaleX(${r2(ok)})`
+}
+
+/* ═══════════ FRAME RENDER ═══════════ */
+const imgs = [$('iA'), $('gA'), $('gB')]
+let lastSrc = ''
+function segAt(t) { for (const s of EDL) if (t < s.t1) return s; return EDL[EDL.length - 1] }
+function nextOf(s) { return EDL[EDL.indexOf(s) + 1] }
+
+window.renderFrame = async function (t) {
+  const s = segAt(t)
+  const local = t - s.t0, lp = clamp(local / s.d)
+  // which master frame
+  let src = null
+  if (s.src) {
+    const st = s.src[0] + (s.src[1] - s.src[0]) * lp
+    src = `.frames-notext/f${String(Math.min(1499, Math.max(0, Math.round(st * FPS)))).padStart(4, '0')}.jpg`
+  }
+  if (src && src !== lastSrc) { imgs.forEach((im) => (im.src = src)); lastSrc = src; await Promise.all(imgs.map((im) => im.decode().catch(() => {}))) }
+  imgs.forEach((im) => (im.style.display = src ? 'block' : 'none'))
+
+  // camera: punch-in, transitions, shake
+  let z = 1, ox = 960, oy = 540, tx = 0, ty = 0, blur = 0, rot = 0
+  if (s.z) { z = lerp(s.z[0], s.z[1], eio(lp)); ox = s.o[0]; oy = s.o[1] }
+  const tin = s.trans || 'cut'
+  if (tin === 'zoomblur') { const k = eo(prog(local, 0, 0.28)); z *= lerp(1.55, 1, k); blur += (1 - k) * 18 }
+  if (tin === 'whip') { const k = eo(prog(local, 0, 0.22)); tx += (1 - k) * 900; blur += (1 - k) * 26 }
+  const nx = nextOf(s)
+  if (nx && nx.trans) {
+    const before = s.t1 - t
+    if (nx.trans === 'zoomblur') { const k = ei(prog(0.2 - before, 0, 0.2)); z *= 1 + k * 0.45; blur += k * 16 }
+    if (nx.trans === 'whip') { const k = ei(prog(0.16 - before, 0, 0.16)); tx -= k * 900; blur += k * 24 }
+  }
+  for (const [ts, amp] of SHAKES) {
+    const d = t - ts
+    if (d >= 0 && d < 0.6) { const a = amp * Math.exp(-d * 7); tx += Math.sin(d * 90) * a; ty += Math.cos(d * 73) * a * 0.7; rot += Math.sin(d * 60) * a * 0.03 }
+  }
+  $('cam').style.transformOrigin = `${ox}px ${oy}px`
+  $('cam').style.transform = `translate(${r2(tx)}px, ${r2(ty)}px) rotate(${r2(rot)}deg) scale(${r2(z)})`
+  $('iA').style.filter = blur > 0.3 ? `blur(${r2(blur)}px)` : 'none'
+
+  // glitch hit (first 5 frames of a glitch shot)
+  const gk = tin === 'glitch' && local < 0.18 ? 1 - local / 0.18 : 0
+  $('gA').style.opacity = r2(gk * 0.7); $('gB').style.opacity = r2(gk * 0.7)
+  $('gA').style.transform = `translate(${r2(gk * 26 * (Math.floor(local * 60) % 2 ? 1 : -1))}px, 0)`
+  $('gB').style.transform = `translate(${r2(-gk * 34)}px, ${r2(gk * 6)}px)`
+
+  // flashes + light leaks at transitions, flash-frames in the cold open
+  let fl = 0, leak = 0.06 + 0.04 * Math.sin(t * 1.3)
+  for (const e of EDL) {
+    if (e.trans === 'flash') fl = Math.max(fl, bump(t, e.t0, 0.16) * 0.95)
+    if (e.trans === 'zoomblur' || e.trans === 'whip') leak = Math.max(leak, bump(t, e.t0, 0.35) * 0.55)
+    if (e.trans === 'flash') leak = Math.max(leak, bump(t, e.t0 + 0.1, 0.5) * 0.6)
+  }
+  if (t < 2.2) fl = Math.max(fl, [1.0, 1.5, 2.0].reduce((m, c) => Math.max(m, bump(t, c, 0.07) * 0.5), 0))
+  $('flash').style.opacity = r2(fl)
+  const lx = 30 + 40 * Math.sin(t * 0.7), ly = 40 + 20 * Math.cos(t * 0.5)
+  $('leak').style.background = `radial-gradient(ellipse at ${r2(lx)}% ${r2(ly)}%, rgba(233,181,45,.55), rgba(184,135,56,.18) 30%, rgba(0,0,0,0) 60%), radial-gradient(ellipse at ${r2(100 - lx)}% 90%, rgba(214,168,117,.35), rgba(0,0,0,0) 50%)`
+  $('leak').style.opacity = r2(leak)
+
+  // letterbox bars slide in after the cold open
+  const bk = eo(prog(t, 3.9, 4.4)) * (1 - prog(t, TOTAL - 0.6, TOTAL))
+  $('barT').style.height = $('barB').style.height = `${r2(72 * bk)}px`
+
+  TITLES.forEach((T) => animTitle(T, t))
+  // final fade to black
+  $('stage').style.filter = t > TOTAL - 0.5 ? `brightness(${r2(1 - prog(t, TOTAL - 0.5, TOTAL))})` : 'none'
+}
+window.TOTAL = TOTAL
+window.__ready = Promise.all([document.fonts.load('700 120px Cinzel'), document.fonts.load('600 40px Cinzel'), document.fonts.load('600 20px Cairo')]).then(() => document.fonts.ready)
+</script>
+</body>
+</html>
